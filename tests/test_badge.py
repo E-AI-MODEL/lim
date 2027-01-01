@@ -14,7 +14,9 @@ class Badge(unittest.TestCase):
     def test_asset(self):
         svg = badge_svg(self.report)
         self.assertEqual(svg,(self.root/"assets/lim-badge.svg").read_text())
-        self.assertEqual(ElementTree.fromstring(svg).get("height"),"20")
+        self.assertEqual(ElementTree.fromstring(svg).get("height"),"18")
+        self.assertLessEqual(int(ElementTree.fromstring(svg).get("width")),84)
+        self.assertIn("Δ 2/12",svg)
         self.assertIn("2/12 changed",svg)
         self.assertNotIn("workflow-ci",svg)
 
