@@ -1,1 +1,31 @@
-# lim
+# LIM
+
+**Track what changes in a process, what returns to normal, and what cannot be observed.**
+
+LIM compares timestamped configurations and execution observations deterministically. It works offline on supplied records and does not need a large language model. The core is domain-independent; EAIwork is a first integrated application, not a scope restriction.
+
+- **Structural drift:** a change persists throughout the observed tail.
+- **Progressive drift:** successive states keep changing without returning.
+- **Instability:** a process repeatedly returns to earlier states.
+- **Temporary, signal, stable, unknown:** distinct outcomes, not interchangeable with confirmed drift.
+
+## Run
+
+Python 3.11+ (standard library).
+
+```sh
+python -m unittest
+python longitudinal.py < captured-traces.jsonl
+python observed_panel.py < visible-panels.jsonl
+```
+
+Each input line contains one chronologically ordered JSON array. For EAIwork traces, use `longitudinal.capture` to wrap the exact trace with scope, method, observation ID and timestamp. The generic `observed_panel` adapter accepts visible field values with those same boundaries and a canonical SHA-256 receipt; see [external_teachable_machine.py](external_teachable_machine.py). The original pair API `lim.py` and earlier research API `drift.py` remain available.
+
+## Research and evidence
+
+- [Three-pattern detector, 100 label-separated simulated cases and live external UI probe](SERIES.md)
+- [Earlier longitudinal experiment](LONGITUDINAL.md)
+- [Earlier benchmark](BENCHMARK.md)
+- [Initial pilot](PILOT.md)
+
+A result is bounded by the observation method. LIM cannot infer hidden system states, policy compliance, or educational impact solely from changed outputs, and a matching output does not establish an unchanged process.
