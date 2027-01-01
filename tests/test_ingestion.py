@@ -23,6 +23,11 @@ class IngestionTests(unittest.TestCase):
         r=receipt_projection({"worker":"w","version":"1.0","sourceSha256":"a"*64,"inputs":"private","outputs":"private"})
         self.assertEqual(r["observed/worker_identity"],"w")
         self.assertNotIn("private",json.dumps(r))
+    def test_reviewed_legacy_publish_plugin(self):
+        raw=b"name: Upload a Build Artifact\nruns:\n  # runner plugin\n  plugin: 'publish'\n"
+        self.assertEqual(action_projection(raw),{"declared/runtime/action":"runner-plugin","declared/entrypoint/action":None})
+        for bad in (b"runs:\n  plugin: arbitrary\n",b"runs:\n  plugin: publish\n  using: node20\n",b"runs:\n  plugin: publish\n  plugin: publish\n"):
+            with self.assertRaises(ValueError):action_projection(bad)
     def test_archive_atomic_duplicate_conflict_and_replay(self):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d)/"archive";archive=Archive(root,{TEST["id"]:TEST})

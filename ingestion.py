@@ -114,7 +114,7 @@ class PublicGitHub:
 
 
 def action_projection(raw):
-    # Strictly parse only the runs.using and runs.main scalar values.
+    # Strictly parse runs.using, runs.main and the reviewed legacy runs.plugin.
     # A full YAML parser is unnecessary for this narrow published format. Reject
     # duplicate, quoted/multiline/expanded or non-simple values rather than guessing.
     lines=raw.decode("utf-8").splitlines()
@@ -124,16 +124,21 @@ def action_projection(raw):
     for line in lines[runs[0]+1:]:
         if not line.strip() or line.lstrip().startswith("#"):continue
         if line==line.lstrip():break
-        match=re.fullmatch(r"  (using|main):\s*([A-Za-z0-9_./-]+)\s*",line)
+        match=re.fullmatch(r"  (using|main|plugin):\s*([A-Za-z0-9_./-]+)\s*",line)
         if match:
             key,value=match.groups()
             if key in use:raise ValueError("duplicate action field")
             use[key]=value
-        elif re.match(r"  (using|main):",line):
+        elif re.match(r"  (using|main|plugin):",line):
             # simple single/double quoted scalar allowed, no YAML escapes or tags
-            match=re.fullmatch(r"""  (using|main):\s*(['"])([A-Za-z0-9_./-]+)\2\s*""",line)
+            match=re.fullmatch(r"""  (using|main|plugin):\s*(['"])([A-Za-z0-9_./-]+)\2\s*""",line)
             if not match or match[1] in use:raise ValueError("unsupported scalar")
             use[match[1]]=match[3]
+    if "plugin" in use:
+        # upload-artifact v1.0.0 declared the first-party runner publish plugin.
+        # This is not a file entrypoint and must never be treated as node runtime.
+        if set(use)!={"plugin"} or use["plugin"]!="publish":raise ValueError("unsupported legacy plugin declaration")
+        return {"declared/runtime/action":"runner-plugin","declared/entrypoint/action":None}
     if "using" not in use:raise ValueError("runtime not observed")
     if use["using"] not in ("node12","node16","node20","node24","docker","composite"):
         raise ValueError("unsupported runtime")
@@ -206,8 +211,9 @@ def validate_record(r,sources):
     fields=r["fields"]
     if source["kind"]=="github_action_releases":
         if set(fields)!={"declared/runtime/action","declared/entrypoint/action"}:raise ValueError("unapproved action field")
-        if fields["declared/runtime/action"] not in ("node12","node16","node20","node24","docker","composite"):raise ValueError("invalid runtime")
+        if fields["declared/runtime/action"] not in ("node12","node16","node20","node24","docker","composite","runner-plugin"):raise ValueError("invalid runtime")
         entry=fields["declared/entrypoint/action"]
+        if fields["declared/runtime/action"]=="runner-plugin" and entry is not None:raise ValueError("plugin is not a file entrypoint")
         if entry is not None and (not safe_id(entry) or ".." in entry.split("/")):raise ValueError("invalid entrypoint")
     elif source["kind"]=="github_factory_receipts":
         if set(fields)!=set(receipt_projection({})):raise ValueError("unapproved receipt field")
