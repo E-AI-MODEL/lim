@@ -1,0 +1,301 @@
+{
+  "boundaries": "500 exporter-generated simulated traces; action metadata from four pinned releases (not execution); 25 actual earlier Teachable Machine researcher-controlled UI readings (not vendor drift). Semantic search series remain contract-separated, no cross-provider equivalence or alignment claim. Synthetic ingestion timestamps for action replay are not actual release dates.",
+  "checkout_action": [
+    {
+      "commit": "11bd71901bbe5b1630ceea73d27597364c9af683",
+      "fields": {
+        "declared/entrypoint/action": "dist/index.js",
+        "declared/runtime/action": "node20"
+      },
+      "source_sha256": "5349b6eea0a1797a9a993c48db9d95b33d27ee1b6227ceced0c9cbf8e655c939",
+      "tag": "v4.2.2"
+    },
+    {
+      "commit": "08c6903cd8c0fde910a37f88322edcfb5dd907a8",
+      "fields": {
+        "declared/entrypoint/action": "dist/index.js",
+        "declared/runtime/action": "node24"
+      },
+      "source_sha256": "11b63452f6e43ffb5ab8bfdaaafb8a915b354318e3ad9bce4eb0686b9e380f90",
+      "tag": "v5.0.0"
+    },
+    {
+      "commit": "1af3b93b6815bc44a9784bd300feb67ff0d1eeb3",
+      "fields": {
+        "declared/entrypoint/action": "dist/index.js",
+        "declared/runtime/action": "node24"
+      },
+      "source_sha256": "11b63452f6e43ffb5ab8bfdaaafb8a915b354318e3ad9bce4eb0686b9e380f90",
+      "tag": "v6.0.0"
+    },
+    {
+      "commit": "8e8c483db84b4bee98b60c0593521ed34d9990e8",
+      "fields": {
+        "declared/entrypoint/action": "dist/index.js",
+        "declared/runtime/action": "node24"
+      },
+      "source_sha256": "11b63452f6e43ffb5ab8bfdaaafb8a915b354318e3ad9bce4eb0686b9e380f90",
+      "tag": "v6.0.1"
+    }
+  ],
+  "counts": {
+    "eaiwork_index_parity": 500,
+    "eaiwork_trace_parity": 500,
+    "visible_index_parity": 25,
+    "visible_panel_parity": 25
+  },
+  "eaiwork_mapped_fields": 22545,
+  "eaiwork_unknown_fields": 3815,
+  "teachable_machine_panel": [
+    {
+      "at": "2027-01-01T03:12:17.125Z",
+      "case": "progressive",
+      "fields": {
+        "visible/release_label/image-training": "2.4.19 # e1ad96",
+        "visible/training_batch_size/image-training": 16,
+        "visible/training_epochs/image-training": 50,
+        "visible/training_learning_rate/image-training": 0.001
+      }
+    },
+    {
+      "at": "2027-01-01T03:12:17.341Z",
+      "case": "progressive",
+      "fields": {
+        "visible/release_label/image-training": "2.4.19 # e1ad96",
+        "visible/training_batch_size/image-training": 16,
+        "visible/training_epochs/image-training": 60,
+        "visible/training_learning_rate/image-training": 0.001
+      }
+    },
+    {
+      "at": "2027-01-01T03:12:17.551Z",
+      "case": "progressive",
+      "fields": {
+        "visible/release_label/image-training": "2.4.19 # e1ad96",
+        "visible/training_batch_size/image-training": 16,
+        "visible/training_epochs/image-training": 70,
+        "visible/training_learning_rate/image-training": 0.001
+      }
+    },
+    {
+      "at": "2027-01-01T03:12:17.751Z",
+      "case": "progressive",
+      "fields": {
+        "visible/release_label/image-training": "2.4.19 # e1ad96",
+        "visible/training_batch_size/image-training": 16,
+        "visible/training_epochs/image-training": 80,
+        "visible/training_learning_rate/image-training": 0.001
+      }
+    },
+    {
+      "at": "2027-01-01T03:12:17.962Z",
+      "case": "progressive",
+      "fields": {
+        "visible/release_label/image-training": "2.4.19 # e1ad96",
+        "visible/training_batch_size/image-training": 16,
+        "visible/training_epochs/image-training": 90,
+        "visible/training_learning_rate/image-training": 0.001
+      }
+    },
+    {
+      "at": "2027-01-01T03:12:18.169Z",
+      "case": "structural",
+      "fields": {
+        "visible/release_label/image-training": "2.4.19 # e1ad96",
+        "visible/training_batch_size/image-training": 16,
+        "visible/training_epochs/image-training": 50,
+        "visible/training_learning_rate/image-training": 0.001
+      }
+    },
+    {
+      "at": "2027-01-01T03:12:18.371Z",
+      "case": "structural",
+      "fields": {
+        "visible/release_label/image-training": "2.4.19 # e1ad96",
+        "visible/training_batch_size/image-training": 16,
+        "visible/training_epochs/image-training": 75,
+        "visible/training_learning_rate/image-training": 0.001
+      }
+    },
+    {
+      "at": "2027-01-01T03:12:18.605Z",
+      "case": "structural",
+      "fields": {
+        "visible/release_label/image-training": "2.4.19 # e1ad96",
+        "visible/training_batch_size/image-training": 16,
+        "visible/training_epochs/image-training": 75,
+        "visible/training_learning_rate/image-training": 0.001
+      }
+    },
+    {
+      "at": "2027-01-01T03:12:18.810Z",
+      "case": "structural",
+      "fields": {
+        "visible/release_label/image-training": "2.4.19 # e1ad96",
+        "visible/training_batch_size/image-training": 16,
+        "visible/training_epochs/image-training": 75,
+        "visible/training_learning_rate/image-training": 0.001
+      }
+    },
+    {
+      "at": "2027-01-01T03:12:19.044Z",
+      "case": "structural",
+      "fields": {
+        "visible/release_label/image-training": "2.4.19 # e1ad96",
+        "visible/training_batch_size/image-training": 16,
+        "visible/training_epochs/image-training": 75,
+        "visible/training_learning_rate/image-training": 0.001
+      }
+    },
+    {
+      "at": "2027-01-01T03:12:19.271Z",
+      "case": "instability",
+      "fields": {
+        "visible/release_label/image-training": "2.4.19 # e1ad96",
+        "visible/training_batch_size/image-training": 16,
+        "visible/training_epochs/image-training": 50,
+        "visible/training_learning_rate/image-training": 0.001
+      }
+    },
+    {
+      "at": "2027-01-01T03:12:19.509Z",
+      "case": "instability",
+      "fields": {
+        "visible/release_label/image-training": "2.4.19 # e1ad96",
+        "visible/training_batch_size/image-training": 16,
+        "visible/training_epochs/image-training": 100,
+        "visible/training_learning_rate/image-training": 0.001
+      }
+    },
+    {
+      "at": "2027-01-01T03:12:19.756Z",
+      "case": "instability",
+      "fields": {
+        "visible/release_label/image-training": "2.4.19 # e1ad96",
+        "visible/training_batch_size/image-training": 16,
+        "visible/training_epochs/image-training": 50,
+        "visible/training_learning_rate/image-training": 0.001
+      }
+    },
+    {
+      "at": "2027-01-01T03:12:19.967Z",
+      "case": "instability",
+      "fields": {
+        "visible/release_label/image-training": "2.4.19 # e1ad96",
+        "visible/training_batch_size/image-training": 16,
+        "visible/training_epochs/image-training": 100,
+        "visible/training_learning_rate/image-training": 0.001
+      }
+    },
+    {
+      "at": "2027-01-01T03:12:20.205Z",
+      "case": "instability",
+      "fields": {
+        "visible/release_label/image-training": "2.4.19 # e1ad96",
+        "visible/training_batch_size/image-training": 16,
+        "visible/training_epochs/image-training": 50,
+        "visible/training_learning_rate/image-training": 0.001
+      }
+    },
+    {
+      "at": "2027-01-01T03:12:20.403Z",
+      "case": "temporary",
+      "fields": {
+        "visible/release_label/image-training": "2.4.19 # e1ad96",
+        "visible/training_batch_size/image-training": 16,
+        "visible/training_epochs/image-training": 50,
+        "visible/training_learning_rate/image-training": 0.001
+      }
+    },
+    {
+      "at": "2027-01-01T03:12:20.626Z",
+      "case": "temporary",
+      "fields": {
+        "visible/release_label/image-training": "2.4.19 # e1ad96",
+        "visible/training_batch_size/image-training": 16,
+        "visible/training_epochs/image-training": 75,
+        "visible/training_learning_rate/image-training": 0.001
+      }
+    },
+    {
+      "at": "2027-01-01T03:12:20.832Z",
+      "case": "temporary",
+      "fields": {
+        "visible/release_label/image-training": "2.4.19 # e1ad96",
+        "visible/training_batch_size/image-training": 16,
+        "visible/training_epochs/image-training": 75,
+        "visible/training_learning_rate/image-training": 0.001
+      }
+    },
+    {
+      "at": "2027-01-01T03:12:21.039Z",
+      "case": "temporary",
+      "fields": {
+        "visible/release_label/image-training": "2.4.19 # e1ad96",
+        "visible/training_batch_size/image-training": 16,
+        "visible/training_epochs/image-training": 50,
+        "visible/training_learning_rate/image-training": 0.001
+      }
+    },
+    {
+      "at": "2027-01-01T03:12:21.237Z",
+      "case": "temporary",
+      "fields": {
+        "visible/release_label/image-training": "2.4.19 # e1ad96",
+        "visible/training_batch_size/image-training": 16,
+        "visible/training_epochs/image-training": 50,
+        "visible/training_learning_rate/image-training": 0.001
+      }
+    },
+    {
+      "at": "2027-01-01T03:12:21.433Z",
+      "case": "stable",
+      "fields": {
+        "visible/release_label/image-training": "2.4.19 # e1ad96",
+        "visible/training_batch_size/image-training": 16,
+        "visible/training_epochs/image-training": 50,
+        "visible/training_learning_rate/image-training": 0.001
+      }
+    },
+    {
+      "at": "2027-01-01T03:12:21.659Z",
+      "case": "stable",
+      "fields": {
+        "visible/release_label/image-training": "2.4.19 # e1ad96",
+        "visible/training_batch_size/image-training": 16,
+        "visible/training_epochs/image-training": 50,
+        "visible/training_learning_rate/image-training": 0.001
+      }
+    },
+    {
+      "at": "2027-01-01T03:12:21.856Z",
+      "case": "stable",
+      "fields": {
+        "visible/release_label/image-training": "2.4.19 # e1ad96",
+        "visible/training_batch_size/image-training": 16,
+        "visible/training_epochs/image-training": 50,
+        "visible/training_learning_rate/image-training": 0.001
+      }
+    },
+    {
+      "at": "2027-01-01T03:12:22.057Z",
+      "case": "stable",
+      "fields": {
+        "visible/release_label/image-training": "2.4.19 # e1ad96",
+        "visible/training_batch_size/image-training": 16,
+        "visible/training_epochs/image-training": 50,
+        "visible/training_learning_rate/image-training": 0.001
+      }
+    },
+    {
+      "at": "2027-01-01T03:12:22.262Z",
+      "case": "stable",
+      "fields": {
+        "visible/release_label/image-training": "2.4.19 # e1ad96",
+        "visible/training_batch_size/image-training": 16,
+        "visible/training_epochs/image-training": 50,
+        "visible/training_learning_rate/image-training": 0.001
+      }
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "commit": "11bd71901bbe5b1630ceea73d27597364c9af683",
+    "git_blob_sha1": "6842eb843b7258993656f41f9c358f5c5331fbe7",
+    "metadata": {
+      "runs": {
+        "main": "dist/index.js",
+        "using": "node20"
+      }
+    },
+    "raw_sha256": "5349b6eea0a1797a9a993c48db9d95b33d27ee1b6227ceced0c9cbf8e655c939",
+    "tag": "v4.2.2"
+  },
+  {
+    "commit": "08c6903cd8c0fde910a37f88322edcfb5dd907a8",
+    "git_blob_sha1": "767c416494ebd353bb13c8e2a97af6c539648576",
+    "metadata": {
+      "runs": {
+        "main": "dist/index.js",
+        "using": "node24"
+      }
+    },
+    "raw_sha256": "11b63452f6e43ffb5ab8bfdaaafb8a915b354318e3ad9bce4eb0686b9e380f90",
+    "tag": "v5.0.0"
+  },
+  {
+    "commit": "1af3b93b6815bc44a9784bd300feb67ff0d1eeb3",
+    "git_blob_sha1": "767c416494ebd353bb13c8e2a97af6c539648576",
+    "metadata": {
+      "runs": {
+        "main": "dist/index.js",
+        "using": "node24"
+      }
+    },
+    "raw_sha256": "11b63452f6e43ffb5ab8bfdaaafb8a915b354318e3ad9bce4eb0686b9e380f90",
+    "tag": "v6.0.0"
+  },
+  {
+    "commit": "8e8c483db84b4bee98b60c0593521ed34d9990e8",
+    "git_blob_sha1": "767c416494ebd353bb13c8e2a97af6c539648576",
+    "metadata": {
+      "runs": {
+        "main": "dist/index.js",
+        "using": "node24"
+      }
+    },
+    "raw_sha256": "11b63452f6e43ffb5ab8bfdaaafb8a915b354318e3ad9bce4eb0686b9e380f90",
+    "tag": "v6.0.1"
+  }
+]

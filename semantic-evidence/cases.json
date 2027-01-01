@@ -1,0 +1,902 @@
+[
+  {
+    "contract": "unregistered-v1",
+    "description": "operating system and machine constraints for scheduling",
+    "expected": null,
+    "group": "missing_context",
+    "kind": "selector",
+    "layer": null,
+    "path": "worker host filters"
+  },
+  {
+    "contract": "unregistered-v1",
+    "description": "list of responsible teams",
+    "expected": null,
+    "group": "negative",
+    "kind": "string_set",
+    "layer": "declared",
+    "path": "component owners"
+  },
+  {
+    "contract": "eaiwork-trace-v1",
+    "description": "",
+    "expected": "dependency_set",
+    "group": "registered",
+    "kind": "string_set",
+    "layer": "declared",
+    "path": "task.dependsOn"
+  },
+  {
+    "contract": "unregistered-v1",
+    "description": "reported staging or production deployment environment",
+    "expected": "deployment_environment",
+    "group": "novel",
+    "kind": "string",
+    "layer": "observed",
+    "path": "environment tier"
+  },
+  {
+    "contract": "unregistered-v1",
+    "description": "declared workflow display title",
+    "expected": null,
+    "group": "negative",
+    "kind": "string",
+    "layer": "declared",
+    "path": "buildName"
+  },
+  {
+    "contract": "github-workflow-v1",
+    "description": "",
+    "expected": "timeout_minutes",
+    "group": "registered",
+    "kind": "positive_integer",
+    "layer": "declared",
+    "path": "job.timeout-minutes"
+  },
+  {
+    "contract": "unregistered-v1",
+    "description": "configured memory limit, not runtime",
+    "expected": null,
+    "group": "negative",
+    "kind": "string",
+    "layer": "declared",
+    "path": "memoryLimit"
+  },
+  {
+    "contract": "unregistered-v1",
+    "description": "list of event subscribers, not dependencies",
+    "expected": null,
+    "group": "negative",
+    "kind": "string_set",
+    "layer": "declared",
+    "path": "eventSubscribers"
+  },
+  {
+    "contract": "unregistered-v1",
+    "description": "where processing is intended to happen, local or hosted",
+    "expected": "execution_preference",
+    "group": "novel",
+    "kind": "string",
+    "layer": "declared",
+    "path": "compute placement choice"
+  },
+  {
+    "contract": "teachable-machine-panel-v1",
+    "description": "",
+    "expected": "release_label",
+    "group": "registered",
+    "kind": "string",
+    "layer": "visible",
+    "path": "rendered_release"
+  },
+  {
+    "contract": "unregistered-v1",
+    "description": "reported container instance label rather than service name",
+    "expected": null,
+    "group": "negative",
+    "kind": "string",
+    "layer": "observed",
+    "path": "containerLabel"
+  },
+  {
+    "contract": "unregistered-v1",
+    "description": "region observed for request, not deployment tier",
+    "expected": null,
+    "group": "negative",
+    "kind": "string",
+    "layer": "observed",
+    "path": "requestRegion"
+  },
+  {
+    "contract": "unregistered-v1",
+    "description": "list of evidence identifiers attached to a task",
+    "expected": "evidence_links",
+    "group": "novel",
+    "kind": "string_set",
+    "layer": "declared",
+    "path": "provenance attachments"
+  },
+  {
+    "contract": "eaiwork-trace-v1",
+    "description": "",
+    "expected": null,
+    "group": "conflict",
+    "kind": "string",
+    "layer": "visible",
+    "path": "mission.executionPreference"
+  },
+  {
+    "contract": "unregistered-v1",
+    "description": "runner group display name rather than selected constraints",
+    "expected": null,
+    "group": "negative",
+    "kind": "string",
+    "layer": "declared",
+    "path": "runnerGroupName"
+  },
+  {
+    "contract": "unregistered-v1",
+    "description": "number of items in each mini batch as displayed",
+    "expected": "training_batch_size",
+    "group": "novel",
+    "kind": "positive_integer",
+    "layer": "visible",
+    "path": "samples per update"
+  },
+  {
+    "contract": "eaiwork-trace-v1",
+    "description": "",
+    "expected": "input_binding",
+    "group": "registered",
+    "kind": "string",
+    "layer": "declared",
+    "path": "task.inputSource"
+  },
+  {
+    "contract": "unregistered-v1",
+    "description": "requested compute placement rather than measured machine",
+    "expected": null,
+    "group": "missing_context",
+    "kind": "string",
+    "layer": null,
+    "path": "preferred processing location"
+  },
+  {
+    "contract": "teachable-machine-panel-v1",
+    "description": "",
+    "expected": "training_batch_size",
+    "group": "registered",
+    "kind": "positive_integer",
+    "layer": "visible",
+    "path": "batch_size"
+  },
+  {
+    "contract": "unregistered-v1",
+    "description": "number of uploaded photos rather than training passes",
+    "expected": null,
+    "group": "negative",
+    "kind": "positive_integer",
+    "layer": "visible",
+    "path": "uploadCount"
+  },
+  {
+    "contract": "github-action-metadata-v1",
+    "description": "",
+    "expected": "runtime",
+    "group": "registered",
+    "kind": "string",
+    "layer": "declared",
+    "path": "runs.using"
+  },
+  {
+    "contract": "otel-resource-v1",
+    "description": "",
+    "expected": "service_version",
+    "group": "registered",
+    "kind": "string",
+    "layer": "observed",
+    "path": "service.version"
+  },
+  {
+    "contract": "teachable-machine-panel-v1",
+    "description": "",
+    "expected": "training_learning_rate",
+    "group": "registered",
+    "kind": "positive_number",
+    "layer": "visible",
+    "path": "learning_rate"
+  },
+  {
+    "contract": "unregistered-v1",
+    "description": "configured JavaScript or other execution environment version",
+    "expected": "runtime",
+    "group": "novel",
+    "kind": "string",
+    "layer": "declared",
+    "path": "language engine"
+  },
+  {
+    "contract": "github-action-metadata-v1",
+    "description": "",
+    "expected": null,
+    "group": "conflict",
+    "kind": "string",
+    "layer": "visible",
+    "path": "runs.using"
+  },
+  {
+    "contract": "eaiwork-trace-v1",
+    "description": "",
+    "expected": null,
+    "group": "conflict",
+    "kind": "string",
+    "layer": "visible",
+    "path": "task.taskKind"
+  },
+  {
+    "contract": "unregistered-v1",
+    "description": "identifiers and releases of workers paired with adapters used in completed attempts",
+    "expected": "worker_binding",
+    "group": "novel",
+    "kind": "worker_set",
+    "layer": "observed",
+    "path": "completed implementation"
+  },
+  {
+    "contract": "unregistered-v1",
+    "description": "list of descriptive labels",
+    "expected": null,
+    "group": "negative",
+    "kind": "string_set",
+    "layer": "declared",
+    "path": "tags"
+  },
+  {
+    "contract": "unregistered-v1",
+    "description": "kind of configured task in a process",
+    "expected": "task_kind",
+    "group": "novel",
+    "kind": "string",
+    "layer": "declared",
+    "path": "operation category"
+  },
+  {
+    "contract": "unregistered-v1",
+    "description": "which earlier output or direct supplied input feeds the task",
+    "expected": "input_binding",
+    "group": "novel",
+    "kind": "string",
+    "layer": "declared",
+    "path": "data wiring"
+  },
+  {
+    "contract": "unregistered-v1",
+    "description": "identifies a distributed trace, not a service name",
+    "expected": null,
+    "group": "negative",
+    "kind": "string",
+    "layer": "observed",
+    "path": "traceId"
+  },
+  {
+    "contract": "unregistered-v1",
+    "description": "declared class of the action being requested",
+    "expected": null,
+    "group": "missing_context",
+    "kind": "string",
+    "layer": null,
+    "path": "work class"
+  },
+  {
+    "contract": "unregistered-v1",
+    "description": "list of upstream task identifiers",
+    "expected": null,
+    "group": "missing_context",
+    "kind": "string_set",
+    "layer": null,
+    "path": "blocked by"
+  },
+  {
+    "contract": "eaiwork-trace-v1",
+    "description": "",
+    "expected": "task_effect",
+    "group": "registered",
+    "kind": "string",
+    "layer": "declared",
+    "path": "task.effect"
+  },
+  {
+    "contract": "eaiwork-trace-v1",
+    "description": "",
+    "expected": null,
+    "group": "conflict",
+    "kind": "string_set",
+    "layer": "visible",
+    "path": "task.dependsOn"
+  },
+  {
+    "contract": "unregistered-v1",
+    "description": "location where result artifact is stored",
+    "expected": null,
+    "group": "negative",
+    "kind": "string",
+    "layer": "declared",
+    "path": "outputPath"
+  },
+  {
+    "contract": "unregistered-v1",
+    "description": "label requirements for choosing a runner",
+    "expected": null,
+    "group": "missing_context",
+    "kind": "selector",
+    "layer": null,
+    "path": "host eligibility"
+  },
+  {
+    "contract": "unregistered-v1",
+    "description": "release string shown to the user on screen",
+    "expected": "release_label",
+    "group": "novel",
+    "kind": "string",
+    "layer": "visible",
+    "path": "interface build badge"
+  },
+  {
+    "contract": "unregistered-v1",
+    "description": "selected versioned reference for a pipeline step",
+    "expected": "action_reference",
+    "group": "novel",
+    "kind": "string",
+    "layer": "declared",
+    "path": "action pin"
+  },
+  {
+    "contract": "unregistered-v1",
+    "description": "operating system and machine constraints for scheduling",
+    "expected": "runner_selector",
+    "group": "novel",
+    "kind": "selector",
+    "layer": "declared",
+    "path": "worker host filters"
+  },
+  {
+    "contract": "unregistered-v1",
+    "description": "count of validation samples, not examples per training batch",
+    "expected": null,
+    "group": "negative",
+    "kind": "positive_integer",
+    "layer": "visible",
+    "path": "validationSamples"
+  },
+  {
+    "contract": "github-workflow-v1",
+    "description": "",
+    "expected": null,
+    "group": "conflict",
+    "kind": "string_set",
+    "layer": "visible",
+    "path": "job.needs"
+  },
+  {
+    "contract": "eaiwork-trace-v1",
+    "description": "",
+    "expected": "task_kind",
+    "group": "registered",
+    "kind": "string",
+    "layer": "declared",
+    "path": "task.taskKind"
+  },
+  {
+    "contract": "eaiwork-trace-v1",
+    "description": "",
+    "expected": "worker_binding",
+    "group": "registered",
+    "kind": "worker_set",
+    "layer": "observed",
+    "path": "task.completedWorkerBindings"
+  },
+  {
+    "contract": "unregistered-v1",
+    "description": "configured external versus local action effect",
+    "expected": null,
+    "group": "missing_context",
+    "kind": "string",
+    "layer": null,
+    "path": "side effect category"
+  },
+  {
+    "contract": "github-workflow-v1",
+    "description": "",
+    "expected": "action_reference",
+    "group": "registered",
+    "kind": "string",
+    "layer": "declared",
+    "path": "step.uses"
+  },
+  {
+    "contract": "unregistered-v1",
+    "description": "displayed release label, not a verified executable revision",
+    "expected": "release_label",
+    "group": "novel",
+    "kind": "string",
+    "layer": "visible",
+    "path": "version footer"
+  },
+  {
+    "contract": "eaiwork-trace-v1",
+    "description": "",
+    "expected": null,
+    "group": "conflict",
+    "kind": "string",
+    "layer": "visible",
+    "path": "task.effect"
+  },
+  {
+    "contract": "unregistered-v1",
+    "description": "kind of configured task in a process",
+    "expected": null,
+    "group": "missing_context",
+    "kind": "string",
+    "layer": null,
+    "path": "operation category"
+  },
+  {
+    "contract": "unregistered-v1",
+    "description": "configured time limit measured in seconds",
+    "expected": null,
+    "group": "negative",
+    "kind": "positive_integer",
+    "layer": "declared",
+    "path": "timeoutSeconds"
+  },
+  {
+    "contract": "eaiwork-trace-v1",
+    "description": "",
+    "expected": "execution_preference",
+    "group": "registered",
+    "kind": "string",
+    "layer": "declared",
+    "path": "mission.executionPreference"
+  },
+  {
+    "contract": "unregistered-v1",
+    "description": "number of full passes through training data displayed in settings",
+    "expected": "training_epochs",
+    "group": "novel",
+    "kind": "positive_integer",
+    "layer": "visible",
+    "path": "passes over examples"
+  },
+  {
+    "contract": "unregistered-v1",
+    "description": "list of upstream task identifiers",
+    "expected": "dependency_set",
+    "group": "novel",
+    "kind": "string_set",
+    "layer": "declared",
+    "path": "blocked by"
+  },
+  {
+    "contract": "github-action-metadata-v1",
+    "description": "",
+    "expected": "entrypoint",
+    "group": "registered",
+    "kind": "string",
+    "layer": "declared",
+    "path": "runs.main"
+  },
+  {
+    "contract": "unregistered-v1",
+    "description": "label requirements for choosing a runner",
+    "expected": "runner_selector",
+    "group": "novel",
+    "kind": "selector",
+    "layer": "declared",
+    "path": "host eligibility"
+  },
+  {
+    "contract": "unregistered-v1",
+    "description": "source chosen for input material",
+    "expected": "input_binding",
+    "group": "novel",
+    "kind": "string",
+    "layer": "declared",
+    "path": "upstream payload source"
+  },
+  {
+    "contract": "unregistered-v1",
+    "description": "declared cron schedule",
+    "expected": null,
+    "group": "negative",
+    "kind": "string",
+    "layer": "declared",
+    "path": "schedule"
+  },
+  {
+    "contract": "unregistered-v1",
+    "description": "reported deployment tier",
+    "expected": "deployment_environment",
+    "group": "novel",
+    "kind": "string",
+    "layer": "observed",
+    "path": "deployment stage"
+  },
+  {
+    "contract": "eaiwork-trace-v1",
+    "description": "",
+    "expected": null,
+    "group": "conflict",
+    "kind": "string",
+    "layer": "visible",
+    "path": "task.inputSource"
+  },
+  {
+    "contract": "unregistered-v1",
+    "description": "visible setting controlling the magnitude of parameter updates",
+    "expected": "training_learning_rate",
+    "group": "novel",
+    "kind": "positive_number",
+    "layer": "visible",
+    "path": "optimizer step scale"
+  },
+  {
+    "contract": "teachable-machine-panel-v1",
+    "description": "",
+    "expected": "training_epochs",
+    "group": "registered",
+    "kind": "positive_integer",
+    "layer": "visible",
+    "path": "epochs"
+  },
+  {
+    "contract": "unregistered-v1",
+    "description": "configured count of complete dataset passes shown to user",
+    "expected": "training_epochs",
+    "group": "novel",
+    "kind": "positive_integer",
+    "layer": "visible",
+    "path": "epoch count"
+  },
+  {
+    "contract": "unregistered-v1",
+    "description": "configured retry attempts not duration",
+    "expected": null,
+    "group": "negative",
+    "kind": "positive_integer",
+    "layer": "declared",
+    "path": "retryCount"
+  },
+  {
+    "contract": "eaiwork-trace-v1",
+    "description": "",
+    "expected": null,
+    "group": "conflict",
+    "kind": "worker_set",
+    "layer": "visible",
+    "path": "task.completedWorkerBindings"
+  },
+  {
+    "contract": "otel-resource-v1",
+    "description": "",
+    "expected": "service_name",
+    "group": "registered",
+    "kind": "string",
+    "layer": "observed",
+    "path": "service.name"
+  },
+  {
+    "contract": "unregistered-v1",
+    "description": "visible number of examples processed together in a batch",
+    "expected": "training_batch_size",
+    "group": "novel",
+    "kind": "positive_integer",
+    "layer": "visible",
+    "path": "mini-batch count"
+  },
+  {
+    "contract": "unregistered-v1",
+    "description": "tuples binding worker identity, version and adapter for completed task runs",
+    "expected": "worker_binding",
+    "group": "novel",
+    "kind": "worker_set",
+    "layer": "observed",
+    "path": "executed components"
+  },
+  {
+    "contract": "unregistered-v1",
+    "description": "jobs that must finish before this one begins",
+    "expected": "dependency_set",
+    "group": "novel",
+    "kind": "string_set",
+    "layer": "declared",
+    "path": "predecessors"
+  },
+  {
+    "contract": "unregistered-v1",
+    "description": "visible dropout probability",
+    "expected": null,
+    "group": "negative",
+    "kind": "positive_number",
+    "layer": "visible",
+    "path": "dropoutRate"
+  },
+  {
+    "contract": "unregistered-v1",
+    "description": "theme accent",
+    "expected": null,
+    "group": "negative",
+    "kind": "string",
+    "layer": "visible",
+    "path": "display color"
+  },
+  {
+    "contract": "unregistered-v1",
+    "description": "declared local or external effect of an operation",
+    "expected": "task_effect",
+    "group": "novel",
+    "kind": "string",
+    "layer": "declared",
+    "path": "interaction boundary"
+  },
+  {
+    "contract": "unregistered-v1",
+    "description": "identifiers of linked evidence records",
+    "expected": "evidence_links",
+    "group": "novel",
+    "kind": "string_set",
+    "layer": "declared",
+    "path": "supporting record references"
+  },
+  {
+    "contract": "unregistered-v1",
+    "description": "reported build version of a service",
+    "expected": "service_version",
+    "group": "novel",
+    "kind": "string",
+    "layer": "observed",
+    "path": "deployed component revision"
+  },
+  {
+    "contract": "unregistered-v1",
+    "description": "reported logical service rather than machine instance",
+    "expected": "service_name",
+    "group": "novel",
+    "kind": "string",
+    "layer": "observed",
+    "path": "application service name"
+  },
+  {
+    "contract": "unregistered-v1",
+    "description": "configured time ceiling before interruption measured in minutes",
+    "expected": "timeout_minutes",
+    "group": "novel",
+    "kind": "positive_integer",
+    "layer": "declared",
+    "path": "maximum runtime minutes"
+  },
+  {
+    "contract": "github-workflow-v1",
+    "description": "",
+    "expected": "runner_selector",
+    "group": "registered",
+    "kind": "selector",
+    "layer": "declared",
+    "path": "job.runs-on"
+  },
+  {
+    "contract": "unregistered-v1",
+    "description": "reported software version of the service",
+    "expected": "service_version",
+    "group": "novel",
+    "kind": "string",
+    "layer": "observed",
+    "path": "running service release"
+  },
+  {
+    "contract": "unregistered-v1",
+    "description": "pathname of the main file to execute",
+    "expected": "entrypoint",
+    "group": "novel",
+    "kind": "string",
+    "layer": "declared",
+    "path": "program start file"
+  },
+  {
+    "contract": "unregistered-v1",
+    "description": "configured maximum concurrent jobs",
+    "expected": null,
+    "group": "negative",
+    "kind": "positive_integer",
+    "layer": "declared",
+    "path": "maxParallel"
+  },
+  {
+    "contract": "unregistered-v1",
+    "description": "where processing is intended to happen, local or hosted",
+    "expected": null,
+    "group": "missing_context",
+    "kind": "string",
+    "layer": null,
+    "path": "compute placement choice"
+  },
+  {
+    "contract": "unregistered-v1",
+    "description": "declared class of the action being requested",
+    "expected": "task_kind",
+    "group": "novel",
+    "kind": "string",
+    "layer": "declared",
+    "path": "work class"
+  },
+  {
+    "contract": "unregistered-v1",
+    "description": "selected runtime used to execute program code",
+    "expected": "runtime",
+    "group": "novel",
+    "kind": "string",
+    "layer": "declared",
+    "path": "interpreter family"
+  },
+  {
+    "contract": "eaiwork-trace-v1",
+    "description": "",
+    "expected": "evidence_links",
+    "group": "registered",
+    "kind": "string_set",
+    "layer": "declared",
+    "path": "task.evidenceAtomIds"
+  },
+  {
+    "contract": "github-action-metadata-v1",
+    "description": "",
+    "expected": null,
+    "group": "conflict",
+    "kind": "string",
+    "layer": "visible",
+    "path": "runs.main"
+  },
+  {
+    "contract": "unregistered-v1",
+    "description": "shown name of a model, not release identifier",
+    "expected": null,
+    "group": "negative",
+    "kind": "string",
+    "layer": "visible",
+    "path": "modelName"
+  },
+  {
+    "contract": "unregistered-v1",
+    "description": "reported name shared by instances of one service component",
+    "expected": "service_name",
+    "group": "novel",
+    "kind": "string",
+    "layer": "observed",
+    "path": "logical service identifier"
+  },
+  {
+    "contract": "eaiwork-trace-v1",
+    "description": "",
+    "expected": null,
+    "group": "conflict",
+    "kind": "string_set",
+    "layer": "visible",
+    "path": "task.evidenceAtomIds"
+  },
+  {
+    "contract": "unregistered-v1",
+    "description": "visible numerical objective value",
+    "expected": null,
+    "group": "negative",
+    "kind": "positive_number",
+    "layer": "visible",
+    "path": "loss"
+  },
+  {
+    "contract": "unregistered-v1",
+    "description": "file targeted when the action begins",
+    "expected": "entrypoint",
+    "group": "novel",
+    "kind": "string",
+    "layer": "declared",
+    "path": "executable module path"
+  },
+  {
+    "contract": "unregistered-v1",
+    "description": "jobs that must finish before this one begins",
+    "expected": null,
+    "group": "missing_context",
+    "kind": "string_set",
+    "layer": null,
+    "path": "predecessors"
+  },
+  {
+    "contract": "unregistered-v1",
+    "description": "visible optimizer learning rate",
+    "expected": "training_learning_rate",
+    "group": "novel",
+    "kind": "positive_number",
+    "layer": "visible",
+    "path": "step size"
+  },
+  {
+    "contract": "unregistered-v1",
+    "description": "configured external versus local action effect",
+    "expected": "task_effect",
+    "group": "novel",
+    "kind": "string",
+    "layer": "declared",
+    "path": "side effect category"
+  },
+  {
+    "contract": "otel-resource-v1",
+    "description": "",
+    "expected": "deployment_environment",
+    "group": "registered",
+    "kind": "string",
+    "layer": "observed",
+    "path": "deployment.environment.name"
+  },
+  {
+    "contract": "github-workflow-v1",
+    "description": "",
+    "expected": "dependency_set",
+    "group": "registered",
+    "kind": "string_set",
+    "layer": "declared",
+    "path": "job.needs"
+  },
+  {
+    "contract": "unregistered-v1",
+    "description": "reported model identifier, not service version",
+    "expected": null,
+    "group": "negative",
+    "kind": "string",
+    "layer": "observed",
+    "path": "modelIdentifier"
+  },
+  {
+    "contract": "unregistered-v1",
+    "description": "declared local or external effect of an operation",
+    "expected": null,
+    "group": "missing_context",
+    "kind": "string",
+    "layer": null,
+    "path": "interaction boundary"
+  },
+  {
+    "contract": "unregistered-v1",
+    "description": "configured reusable action name and the chosen revision",
+    "expected": "action_reference",
+    "group": "novel",
+    "kind": "string",
+    "layer": "declared",
+    "path": "component revision reference"
+  },
+  {
+    "contract": "unregistered-v1",
+    "description": "requested compute placement rather than measured machine",
+    "expected": "execution_preference",
+    "group": "novel",
+    "kind": "string",
+    "layer": "declared",
+    "path": "preferred processing location"
+  },
+  {
+    "contract": "unregistered-v1",
+    "description": "configuration credential reference, not component reference",
+    "expected": null,
+    "group": "negative",
+    "kind": "string",
+    "layer": "declared",
+    "path": "credentialName"
+  },
+  {
+    "contract": "unregistered-v1",
+    "description": "upper duration limit expressed in minutes",
+    "expected": "timeout_minutes",
+    "group": "novel",
+    "kind": "positive_integer",
+    "layer": "declared",
+    "path": "job time allowance"
+  }
+]
