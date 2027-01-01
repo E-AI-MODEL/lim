@@ -1,0 +1,5 @@
+[
+ {"contract":"teachable-machine-panel-v1","path":"epochs","concept":"training_epochs","layer":"visible","kind":"positive_integer"},
+ {"contract":"teachable-machine-panel-v1","path":"training.epochs","concept":"training_epochs","layer":"visible","kind":"positive_integer"},
+ {"contract":"teachable-machine-panel-v1","path":"rendered_release","concept":"service_version","layer":"visible","kind":"string"}
+]
