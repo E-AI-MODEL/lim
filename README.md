@@ -29,3 +29,17 @@ Each input line contains one chronologically ordered JSON array. For EAIwork tra
 - [Initial pilot](PILOT.md)
 
 A result is bounded by the observation method. LIM cannot infer hidden system states, policy compliance, or educational impact solely from changed outputs, and a matching output does not establish an unchanged process.
+
+## LIM vector index
+
+The [vector module](VECTOR.md) stores compact, source-bound process projections and automatically reconnects earlier measurements by a LIM2 code prefix. It groups equal observed states and retrieves similar state clusters without loading full reports.
+
+```sh
+python lim_vector.py --db lim.sqlite ingest < captured-traces.jsonl
+python lim_vector.py --db lim.sqlite lookup LIM2.<system>.<method>
+python lim_vector.py --db lim.sqlite history LIM2.<system>.<method>
+python lim_vector.py --db lim.sqlite nearest LIM2.<system>.<method>.<fingerprint>
+python lim_vector.py --db lim.sqlite read LIM2.<system>.<method>.<fingerprint>.<measurement>
+```
+
+[Measured space and lookup performance](vector-evidence/benchmark.json) uses the same normalized fields in the vector and text baselines. Tool-configuration observations only; no personal identifiers or claims about learning or internal model behavior.
