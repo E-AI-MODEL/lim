@@ -6,7 +6,7 @@
 
 ## 0.5.1: file changes in release reports
 
-Reports show files that were added or removed between two revisions, and keep them separate from files that could not be read. [States and compatibility](MULTI_SOURCE.md#added-and-removed-files). LIM is licensed under Apache 2.0 from this release.
+Reports show files that were added or removed between two revisions, and keep them separate from files that could not be read. [States and compatibility](MULTI_SOURCE.md#added-and-removed-files). LIM is licensed under Apache 2.0. Both are first available in the v0.6.0 release, because 0.5.1 was not released separately.
 
 ## 0.3.1: readable change and goal criteria
 
