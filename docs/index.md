@@ -9,6 +9,7 @@ Begin with [the README](../README.md) or inspect the live [observation archive](
 | Review a release or declared control | [Worked examples](REVIEW.md) |
 | Use LIM in your own project | [Project guide](PROJECT.md) |
 | Product decisions and next steps | [Roadmap](ROADMAP.md) |
+| Changes per version, breaking changes first | [Changelog](../CHANGELOG.md) |
 | Architecture and data boundaries | [Architecture](architecture.md) |
 | Collector, provenance and archive | [Ingestion](../INGESTION.md) |
 | Cross-domain observation and revision panels | [Public repeat panels](../PANEL.md) |

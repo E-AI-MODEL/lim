@@ -89,9 +89,13 @@ def main():
         if cmd=="release":x.add_argument("--current",required=True);x.add_argument("--previous")
     args=p.parse_args()
     try:
+        if args.command!="init" and not Path(args.config).is_file():
+            raise ValueError("no configuration at "+args.config+"; run project init --detect, review lim.proposed.json, then run project init --approve")
         if args.command=="init":
             if args.detect:
-                print("Review proposed sources, then run project init --approve:",draft_config(args.directory,"file" if args.local else "git"))
+                skipped=[]
+                print("Review proposed sources, then run project init --approve:",draft_config(args.directory,"file" if args.local else "git",skipped))
+                for p in skipped:print("Skipped, unsupported filename: "+json.dumps(p),file=sys.stderr)
                 # Explicit approval is a separate operator action; no captures or overwrite.
             elif args.approve:
                 print("Approved configuration:",approve_config(args.directory))
@@ -106,17 +110,18 @@ def main():
         else:
             if is_multi(args.config):
                 root,c,h=load_multi(args.config);rows=verified_batches(local_output(root,args.ledger),c,h)
-                result=report_multi(c,h,rows) if rows else None
+                if not rows:raise ValueError("nothing to verify: no observations in "+args.ledger)
+                result=report_multi(c,h,rows)
                 status="not_assessed"
                 if args.goals is not None:
                     from project_alignment import load_goals,evaluate_alignment
                     contract,goal_sha=load_goals(root,args.goals)
-                    if result is None:raise ValueError("capture project before evaluating goal contract")
                     status=evaluate_alignment(c,h,rows,result,contract,goal_sha)["status"]
                 print(json.dumps({"verified_batches":len(rows),"replayed_records":sum(v["status"]=="captured" for r in rows for v in r["sources"].values()),"alignment":status}));return
             if args.goals is not None:raise ValueError("goal contracts require a lim-project-v2 configuration")
             root,c,h,a=load(args.config);rows=verify_ledger(local_output(root,args.ledger),h);codes=replay(rows)
-            if rows:make_report(c,h,rows,codes=codes)
+            if not rows:raise ValueError("nothing to verify: no observations in "+args.ledger)
+            make_report(c,h,rows,codes=codes)
             print(json.dumps({"verified_records":len(rows),"replayed_records":len(codes)}))
     except (ValueError,OSError,TypeError,KeyError,RuntimeError) as e:
         print("LIM project: "+str(e),file=sys.stderr);raise SystemExit(2)

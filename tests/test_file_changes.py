@@ -1,11 +1,16 @@
 """A file that did not exist in a commit is a fact. A file that could not be read is not."""
+from contextlib import redirect_stderr, redirect_stdout
 import importlib.util
+import io
 import json
+import os
 from pathlib import Path
+import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from xml.etree import ElementTree
-from eai_lim.project import capture, generate_report, release
+from eai_lim.project import capture, generate_report, main, release
 from project_alignment import state_for
 from project_config import hash_json, typed
 from project_manifests import inventory
@@ -163,6 +168,48 @@ class FileChanges(unittest.TestCase):
         release(config, LEDGER, OUT, "v1.1.0", "v1.0.0")
         with self.assertRaisesRegex(ValueError, "--ledger"):
             release(config, LEDGER, OUT, "v1.1.0", "v1.0.0")
+
+    def cli(self, *args):
+        out, err = io.StringIO(), io.StringIO()
+        before = os.getcwd()
+        os.chdir(self.root)
+        try:
+            with patch.object(sys, "argv", ["project", *args]), redirect_stdout(out), redirect_stderr(err):
+                try:
+                    main()
+                    code = 0
+                except SystemExit as exc:
+                    code = exc.code
+        finally:
+            os.chdir(before)
+        return code, out.getvalue(), err.getvalue()
+
+    def test_unusual_workflow_names_do_not_block_detection(self):
+        flow(self.root, "Code scan.yml"); flow(self.root, "b\u00fcild.yml"); save(self.root, "v1.0.0")
+        code, _, err = self.cli("init", "--detect")
+        self.assertEqual(code, 0)
+        self.assertIn(r"b\u00fcild.yml", err)
+        self.assertEqual(self.cli("init", "--approve")[0], 0)
+        flow(self.root, "Code scan.yml", "pull_request"); save(self.root, "v1.1.0")
+        self.assertEqual(self.cli("release", "--previous", "v1.0.0", "--current", "v1.1.0")[0], 0)
+        report = json.loads((self.root/".lim/report/report.json").read_text())
+        self.assertEqual(self.sources(report)["workflow-Code-scan"]["status"], "change_detected")
+        # The skipped name stays visible as a limit of the comparison.
+        self.assertFalse(report["file_changes"]["inventory_complete"])
+
+    def test_missing_configuration_ledger_and_stale_lock_explain_themselves(self):
+        save(self.root, "v1.0.0")
+        code, _, err = self.cli("capture")
+        self.assertEqual(code, 2); self.assertIn("init --detect", err)
+        approve(self.root, "git")
+        code, _, err = self.cli("verify")
+        self.assertEqual(code, 2); self.assertIn("nothing to verify", err)
+        (self.root/".lim").mkdir(); lock = self.root/".lim/observations.jsonl.lock"; lock.touch()
+        code, _, err = self.cli("capture")
+        self.assertEqual(code, 2); self.assertIn("locked", err); self.assertTrue(lock.exists())
+        lock.unlink()
+        self.assertEqual(self.cli("capture")[0], 0)
+        self.assertEqual(self.cli("verify")[0], 0)
 
 
 class Goals(unittest.TestCase):

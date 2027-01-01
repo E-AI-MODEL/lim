@@ -45,10 +45,16 @@ def verify_ledger(path,config_sha):
             if len(rows)>MAX_RECORDS:raise ValueError("project ledger record cap")
     return rows
 
+def acquire(lock):
+    try:fd=os.open(lock,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600)
+    except FileExistsError as exc:
+        raise ValueError("ledger is locked by another run; if no LIM run is active, remove "+str(lock)) from exc
+    os.close(fd)
+
 def append(path,config_sha,new):
     path=Path(path);path.parent.mkdir(parents=True,exist_ok=True)
     lock=path.with_suffix(path.suffix+".lock")
-    fd=os.open(lock,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600);os.close(fd);tmp=None
+    acquire(lock);tmp=None
     try:
         rows=verify_ledger(path,config_sha)
         if rows and datetime.fromisoformat(new["observed_at"])<=datetime.fromisoformat(rows[-1]["observed_at"]):raise ValueError("capture must follow previous observation")

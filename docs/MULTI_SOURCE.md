@@ -67,7 +67,7 @@ A commit tree can prove that a file did not exist in that revision. LIM keeps th
 
 Each Git batch also stores the names of the known manifest and workflow files in that commit. The report uses them to show files that were added or removed outside the reviewed sources. Their contents are not read. If a name cannot be recorded, or a link replaces the workflow folder, the report says that the list is incomplete.
 
-A local file that is missing stays unavailable, because there is no commit tree to prove why. An explicit expectation for an absent file stays unknown. Ledgers from LIM 0.5 and earlier stay valid, without the file list. LIM 0.5 and earlier cannot read a ledger that contains these new records.
+A local file that is missing stays unavailable, because there is no commit tree to prove why. An explicit expectation for an absent file stays unknown. Ledgers from LIM 0.5 and earlier stay valid, without the file list. LIM 0.5.0 and earlier cannot read a ledger that contains these new records. LIM 0.6.0 cannot read one that lists a filename with a space. [Changelog](../CHANGELOG.md).
 
 A map with a credential-shaped key such as `db_password` is still withheld as a whole. The exception is a value that can only be a version range, so a package named `pbkdf2-password` no longer hides the other dependencies.
 
