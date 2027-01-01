@@ -1,0 +1,5 @@
+{"id":"manual-swap-v1","complete":true,"steps":[
+  {"action":"choose","state":"es:en"},
+  {"action":"swap","state":"en:es"},
+  {"action":"swap","state":"es:en"}
+]}
