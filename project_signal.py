@@ -162,12 +162,13 @@ def badge_svg(report, *, as_of=None):
         label, color = "baseline", COLORS["baseline"]
     else:
         label = f"{changed}/{known} changed"
-    width = 46 + 7 * len(label)
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="20" viewBox="0 0 {width} 20" role="img" aria-labelledby="title">
+    short = f"Δ {changed}/{known}" if label.endswith(" changed") else label
+    width = 39 + 7 * len(short)
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="18" viewBox="0 0 {width} 18" role="img" aria-labelledby="title">
 <title id="title">LIM snapshot: {label}</title>
-<rect width="{width}" height="20" rx="3" fill="{color}"/>
-<path fill="#555" d="M3 0H35V20H3Q0 20 0 17V3Q0 0 3 0Z"/>
+<rect width="{width}" height="18" rx="3" fill="{color}"/>
+<path fill="#555" d="M3 0H31V18H3Q0 18 0 15V3Q0 0 3 0Z"/>
 <g fill="#fff" font-family="Verdana,DejaVu Sans,sans-serif" font-size="11" text-anchor="middle">
-<text x="17.5" y="14">LIM</text><text x="{(width+35)/2}" y="14">{label}</text>
+<text x="15.5" y="13">LIM</text><text x="{(width+31)/2}" y="13">{short}</text>
 </g></svg>
 """
