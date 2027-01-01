@@ -10,6 +10,10 @@ MAX_CONFIG=128_000
 MAX_SOURCE=2_000_000
 NAME=re.compile(r"[A-Za-z0-9][A-Za-z0-9_.:/@+-]{0,127}\Z")
 SECRET=re.compile(r"(?:^|[_.-])(password|passwd|secret|token|apikey|api_key|credential|private_key|authorization)(?:$|[_.-])",re.I)
+# A key such as "pbkdf2-password" is a package name when its value can only be a
+# version range. Any other value under a credential-shaped key withholds the map.
+_ATOM=r"(?:[~^<>=]{1,2}\s?v?\d{1,9}(?:\.(?:\d{1,9}|x|\*)){0,2}|v?\d{1,9}\.\d{1,9}\.(?:\d{1,9}|x|\*)|\d{1,9}\.(?:x|\*))(?:-(?:alpha|beta|rc|next|canary)(?:\.?\d{1,9}){0,3})?"
+VERSION_RANGE=re.compile(r"(?:\*|latest|next|workspace:[*^~]|"+_ATOM+r"(?:(?: \|\| | - | )"+_ATOM+r"){0,7})\Z")
 TYPES={"string","integer","number","boolean","string_set","string_map","digest"}
 DIGEST=re.compile(r"sha256:[0-9a-f]{64}\Z")
 
@@ -82,7 +86,7 @@ def typed(value,typ):
     if typ=="string_set":
         return sorted(set(value)) if isinstance(value,list) and len(value)<=100 and all(clean_str(v) for v in value) else None
     if typ=="string_map":
-        return dict(sorted(value.items())) if isinstance(value,dict) and len(value)<=100 and all(clean_str(k) and not SECRET.search(k) and clean_str(v) for k,v in value.items()) else None
+        return dict(sorted(value.items())) if isinstance(value,dict) and len(value)<=100 and all(clean_str(k) and clean_str(v) and (not SECRET.search(k) or VERSION_RANGE.match(v)) for k,v in value.items()) else None
     raise ValueError("unapproved field type")
 
 def registry(obj):

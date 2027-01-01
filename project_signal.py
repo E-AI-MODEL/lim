@@ -5,9 +5,11 @@ import json
 
 # These are observations, not severity levels. Amber denotes insufficient evidence only.
 COLORS={"baseline":"#60758b","unchanged":"#60758b","change_detected":"#2573a9",
-        "persistent_drift":"#2573a9","instability":"#536ba7","unknown":"#986320"}
+        "persistent_drift":"#2573a9","instability":"#536ba7","unknown":"#986320",
+        "added":"#2573a9","removed":"#2573a9","not_present":"#60758b"}
 LABELS={"baseline":"Baseline only","unchanged":"No change","change_detected":"Change observed",
-        "persistent_drift":"Retained change","instability":"Variable history","unknown":"Incomplete data"}
+        "persistent_drift":"Retained change","instability":"Variable history","unknown":"Incomplete data",
+        "added":"File added","removed":"File removed","not_present":"File not in these versions"}
 INK="#162d42"; MUTED="#4f6477"; GRID="#d6e0e9"; BLUE="#2573a9"; BG="#ffffff"
 
 def esc(v):return escape(str(v),quote=True)
@@ -25,7 +27,7 @@ def public_state(report,as_of=None):
 def aggregate_at(sources,i):
     points=[s["timeline"][i] for s in sources]
     changed=sum(x["changed"] for x in points);known=sum(x["known"] for x in points);total=sum(x["total"] for x in points)
-    return changed,known,total,any(x["gap"] or not x["captured"] for x in points)
+    return changed,known,total,any(x["gap"] or not (x["captured"] or x.get("absent")) for x in points)
 
 def changed_fields(report):
     """Structured changes for private reports; callers must opt into public value disclosure."""
@@ -35,6 +37,25 @@ def changed_fields(report):
             if row["comparison"]=="changed":
                 out.append({"source":source["id"],"field":row["field"],"baseline":row["baseline"],
                             "observed":row["observed"],"pattern":row["window_pattern"]})
+    return out
+
+def file_counts(report):
+    """Reports written before file changes existed have no such entry."""
+    changes=report.get("file_changes") or {}
+    return len(changes.get("added",[])),len(changes.get("removed",[]))
+
+def files_text(report):
+    counts=dict(zip(("added","removed"),file_counts(report)))
+    return " · ".join(f"{n} file{'s' if n!=1 else ''} {k}" for k,n in counts.items() if n)
+
+def unestablished(report):
+    """Fields without a comparison although the file exists, so readers can see what is missing."""
+    out=[]
+    for source in report["sources"]:
+        for row in source.get("fields",[]):
+            if row["comparison"]!="unknown":continue
+            sides=[label for label,value in (("baseline",row["baseline"]),("latest",row["observed"])) if value is None]
+            out.append((source["id"]+"/"+row["field"]," and ".join(sides)))
     return out
 
 def _cell(value):
@@ -51,7 +72,8 @@ def report_markdown(report):
     for s in report["sources"]:
         x=s["timeline"][-1]
         lid=s["captures"][-1]["lim_id"] if x["captured"] else "not observed"
-        out.append(f"| {s['id']} | {LABELS[s['status']]} | {x['changed']}/{x['known']} ({pct(x['distance'])}) | {x['known']}/{x['total']} | `{lid}` |")
+        compared=f"{x['changed']}/{x['known']} ({pct(x['distance'])}) | {x['known']}/{x['total']}" if x["total"] else "— | —"
+        out.append(f"| {s['id']} | {LABELS[s['status']]} | {compared} | `{lid}` |")
     alignment=report.get("alignment")
     if alignment:
         r=alignment["required"]
@@ -63,13 +85,34 @@ def report_markdown(report):
             kind=item["evidence"]["evidence_kind"] if item.get("evidence") else "unavailable"
             out.append(f"| {_cell(item['label'])} | {item['state']} | {_cell(item['expected'])} | {_cell(item.get('observed'))} | {kind} |")
         out+=["",alignment["scope"],""]
-    changes=changed_fields(report)
+    changes=changed_fields(report);files=report.get("file_changes")
     out+=["","## What changed (private report)",""]
+    if files and (files["added"] or files["removed"]):
+        out+=["| File | Change | Reviewed source |","|---|---|---|"]
+        for kind in ("added","removed"):
+            for row in files[kind]:
+                out.append(f"| {_cell(row['path'])} | {kind} | {_cell(row['source']) if row['source'] else 'none, fields were not read'} |")
+        out.append("")
+        sides={"added":"observed","removed":"baseline"}
+        rows=[(s,f) for s in report["sources"] if s["status"] in sides for f in s["fields"] if f[sides[s["status"]]] is not None]
+        if rows:
+            out+=["| Field in an added or removed file | Baseline | Observed |","|---|---|---|"]
+            for s,f in rows:
+                old,new=("no file",_cell(f["observed"])) if s["status"]=="added" else (_cell(f["baseline"]),"no file")
+                out.append(f"| {_cell(s['id']+'/'+f['field'])} | {old} | {new} |")
+            out.append("")
     if changes:
         out+=["| Source / field | Baseline | Observed |","|---|---|---|"]
         for row in changes:
             out.append(f"| {_cell(row['source']+'/'+row['field'])} | {_cell(row['baseline'])} | {_cell(row['observed'])} |")
+    elif files_text(report):out.append("In files present in both versions, no comparable selected field differed.")
     else:out.append("No differences in comparable selected fields were established.")
+    if files and not files["inventory_complete"]:out+=["","The list of known manifest filenames is incomplete. Files outside the reviewed sources may have been added or removed."]
+    missing=unestablished(report)
+    if missing:
+        out+=["","## Not established","","No comparable value was recorded for these fields. The file may not declare the field, or LIM could not read it.","","| Source / field | No value in |","|---|---|"]
+        out+=[f"| {_cell(field)} | {sides} |" for field,sides in missing[:40]]
+        if len(missing)>40:out.append(f"| {len(missing)-40} more in report.json | |")
     out+=["","Full values, including unknown fields and source evidence, are in report.json.","",report["classification_scope"],""]
     return "\n".join(out)
 
@@ -81,11 +124,11 @@ def signal_svg(report,*,as_of=None,example=False):
     sources=report["sources"];n=len(sources);overdue,_=public_state(report,as_of)
     latest=report["batches"]-1;changed,known,total,gap=aggregate_at(sources,latest)
     ratio=changed/known if known else None
-    incomplete=overdue or known<total or gap or any(s["status"]=="unknown" for s in sources)
+    files=files_text(report);incomplete=overdue or known<total or gap or any(s["status"]=="unknown" for s in sources)
     git_axis=report.get("axis")=="git_revision_order"
     # For long reports prioritize changed/incomplete sources, with explicit omitted count.
     indexed=list(enumerate(sources,1))
-    indexed.sort(key=lambda t:(t[1]["status"] not in ("unknown","change_detected","persistent_drift","instability"),t[0]))
+    indexed.sort(key=lambda t:(t[1]["status"] not in ("unknown","change_detected","persistent_drift","instability","added","removed"),t[0]))
     shown=indexed[:5];alignment=report.get("alignment");offset=80 if alignment else 0
     h=370+offset+len(shown)*68+(34 if n>len(shown) else 0)+36
     p=[f'<svg xmlns="http://www.w3.org/2000/svg" width="640" height="{h}" viewBox="0 0 640 {h}" role="img" aria-labelledby="title detail">',
@@ -98,7 +141,7 @@ def signal_svg(report,*,as_of=None,example=False):
        f'<text x="26" y="128" fill="{INK}" font-size="44" font-weight="700">{changed} / {known}</text>',
        f'<text x="614" y="111" text-anchor="end" fill="{INK}" font-size="23" font-weight="600">fields changed</text>',
        f'<text x="614" y="137" text-anchor="end" fill="{MUTED}" font-size="18">Coverage {known}/{total} · {pct(ratio)}</text>',
-       f'<text x="26" y="166" fill="{COLORS["unknown"] if incomplete else MUTED}" font-size="19">{("STALE AT RENDER" if overdue else "Incomplete evidence" if incomplete else "Measured change, not a fault rating")}</text>',
+       f'<text x="26" y="166" fill="{COLORS["unknown"] if incomplete else MUTED}" font-size="19">{("STALE AT RENDER" if overdue else "Incomplete evidence"+(" · "+files if files else "") if incomplete else files+" · not a fault rating" if files else "Measured change, not a fault rating")}</text>',
        f'<line x1="26" y1="182" x2="614" y2="182" stroke="{GRID}"/>',
        f'<text x="26" y="{210+offset}" fill="{INK}" font-size="21" font-weight="600">{("GIT REVISION ORDER" if git_axis else "MEASUREMENT ORDER")}</text>']
     if alignment:
@@ -133,7 +176,7 @@ def signal_svg(report,*,as_of=None,example=False):
         color=COLORS[source["status"]];label=LABELS[source["status"]]
         p.extend([
             f'<text x="26" y="{yy}" fill="{INK}" font-size="23" font-weight="600">{esc(_short(source["id"],26))}</text>',
-            f'<text x="614" y="{yy}" text-anchor="end" fill="{INK}" font-size="21" font-weight="600">{x["changed"]}/{x["known"]}</text>',
+            f'<text x="614" y="{yy}" text-anchor="end" fill="{INK}" font-size="21" font-weight="600">{f"{x['changed']}/{x['known']}" if x["total"] else "—"}</text>',
             f'<text x="26" y="{yy+25}" fill="{color}" font-size="18">{label}</text>',
             f'<rect x="410" y="{yy+10}" width="204" height="10" rx="5" fill="#e1e9ef"/>',
             f'<rect x="410" y="{yy+10}" width="{204*(x["distance"] or 0):.2f}" height="10" rx="5" fill="{BLUE}"/>' if x["known"] else "",
@@ -154,15 +197,20 @@ def badge_svg(report, *, as_of=None):
     sources = report["sources"]
     changed, known, total, gap = aggregate_at(sources, report["batches"]-1)
     color = BLUE
+    added, removed = file_counts(report)
     if public_state(report, as_of)[0]:
         label, color = "stale", COLORS["unknown"]
-    elif gap or not known or known < total or any(s["status"]=="unknown" for s in sources):
+    elif gap or known < total or not (known or added or removed) or any(s["status"]=="unknown" for s in sources):
         label, color = "incomplete", COLORS["unknown"]
     elif any(s["status"]=="baseline" for s in sources):
         label, color = "baseline", COLORS["baseline"]
     else:
         label = f"{changed}/{known} changed"
     short = f"Δ {changed}/{known}" if label.endswith(" changed") else label
+    # A new or deleted file must stay visible, also when field coverage is incomplete.
+    if added or removed:
+        label += ", " + files_text(report).replace(" · ", ", ")
+        short += "".join(f" {sign}{n}" for sign, n in (("+", added), ("−", removed)) if n) + (" file" if added + removed == 1 else " files")
     width = 39 + 7 * len(short)
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="18" viewBox="0 0 {width} 18" role="img" aria-labelledby="title">
 <title id="title">LIM snapshot: {label}</title>

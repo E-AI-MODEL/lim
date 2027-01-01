@@ -58,12 +58,32 @@ def git_project_path(root,path):
     prefix=git(root,"rev-parse","--show-prefix").decode("utf-8").rstrip("\n")
     return repo_path(prefix+repo_path(path))
 
+def git_absent(root,rev,full):
+    """True only if the commit's tree proves the path does not exist.
+
+    An unreadable tree raises. A path below a symlink or submodule is not proof.
+    """
+    parts=repo_path(full).split("/")
+    for i in range(1,len(parts)+1):
+        entry=git(root,"ls-tree","-z","--full-tree",rev,"--","/".join(parts[:i]))
+        if not entry:return True
+        if i<len(parts) and not entry.startswith(b"040000 tree "):return False
+    return False
+
 REF=re.compile(r"[A-Za-z0-9][A-Za-z0-9._/-]{0,255}\Z")
 def commit(root,ref):
     if not isinstance(ref,str) or not REF.fullmatch(ref) or ".." in ref or "//" in ref:raise ValueError("invalid Git ref")
     rev=git(root,"rev-parse","--verify","--end-of-options",ref+"^{commit}").decode().strip()
     if not re.fullmatch(r"[0-9a-f]{40,64}",rev):raise ValueError("invalid resolved commit")
     return rev
+
+def release_commit(root,ref):
+    try:return commit(root,ref)
+    except ValueError as exc:
+        if str(exc)!="Git source/ref not available":raise
+        shallow=git(root,"rev-parse","--is-shallow-repository").decode().strip()=="true"
+        hint="this is a shallow clone, run: git fetch --unshallow --tags" if shallow else "check the name with: git tag --list"
+        raise ValueError("Git ref not found: "+ref+"; "+hint) from exc
 
 def prior_tag(root,current):
     """Nearest reachable version tag before current commit; no GitHub release assumption."""
