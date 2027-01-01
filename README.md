@@ -34,6 +34,16 @@ eai-lim project release --current v1.1.0 --previous v1.0.0
 
 LIM detects known local manifests and proposes a config, without automatically admitting sources or reading their contents. One project can compare multiple reviewed sources using one chained ledger. [Multi-source setup and examples](docs/MULTI_SOURCE.md).
 
+## Does the arrangement still support the goal?
+
+A retained change is not necessarily a problem. [Goal alignment](docs/ALIGNMENT.md) evaluates explicit, versioned criteria against verified observations, separately from drift:
+
+- met, unmet or unknown per criterion;
+- evidence type and exact LIM2 identity where available;
+- improved or regressed criterion relative to the baseline, without rewriting the ledger.
+
+An unmeasured runtime criterion stays unknown rather than turning a configuration check into proof of success.
+
 ## Quickstart
 
 Python 3.11+; install once:

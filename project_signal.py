@@ -52,6 +52,17 @@ def report_markdown(report):
         x=s["timeline"][-1]
         lid=s["captures"][-1]["lim_id"] if x["captured"] else "not observed"
         out.append(f"| {s['id']} | {LABELS[s['status']]} | {x['changed']}/{x['known']} ({pct(x['distance'])}) | {x['known']}/{x['total']} | `{lid}` |")
+    alignment=report.get("alignment")
+    if alignment:
+        r=alignment["required"]
+        out+=["","## Goal alignment (explicit criteria)","",f"Goal: {_cell(alignment['goal_title'])}",
+              f"Required criteria: {r['met']} met, {r['not_met']} unmet, {r['unknown']} unknown. Snapshot status: {alignment['status']}.",
+              f"Goal contract SHA-256: `{alignment['goal_sha256']}`.", "",
+              "| Criterion | State | Expected | Observed | Evidence type |","|---|---|---|---|---|"]
+        for item in alignment["criteria"]:
+            kind=item["evidence"]["evidence_kind"] if item.get("evidence") else "unavailable"
+            out.append(f"| {_cell(item['label'])} | {item['state']} | {_cell(item['expected'])} | {_cell(item.get('observed'))} | {kind} |")
+        out+=["",alignment["scope"],""]
     changes=changed_fields(report)
     out+=["","## What changed (private report)",""]
     if changes:
@@ -75,7 +86,8 @@ def signal_svg(report,*,as_of=None,example=False):
     # For long reports prioritize changed/incomplete sources, with explicit omitted count.
     indexed=list(enumerate(sources,1))
     indexed.sort(key=lambda t:(t[1]["status"] not in ("unknown","change_detected","persistent_drift","instability"),t[0]))
-    shown=indexed[:5];h=370+len(shown)*68+(34 if n>len(shown) else 0)+36
+    shown=indexed[:5];alignment=report.get("alignment");offset=80 if alignment else 0
+    h=370+offset+len(shown)*68+(34 if n>len(shown) else 0)+36
     p=[f'<svg xmlns="http://www.w3.org/2000/svg" width="640" height="{h}" viewBox="0 0 640 {h}" role="img" aria-labelledby="title detail">',
        '<title id="title">LIM configuration changes</title>',
        f'<desc id="detail">{esc(report["project"])}. {changed} of {known} comparable fields differ from baseline, coverage {known}/{total}. A recorded change is not a fault or a severity score.</desc>',
@@ -88,8 +100,15 @@ def signal_svg(report,*,as_of=None,example=False):
        f'<text x="614" y="137" text-anchor="end" fill="{MUTED}" font-size="18">Coverage {known}/{total} · {pct(ratio)}</text>',
        f'<text x="26" y="166" fill="{COLORS["unknown"] if incomplete else MUTED}" font-size="19">{("STALE AT RENDER" if overdue else "Incomplete evidence" if incomplete else "Measured change, not a fault rating")}</text>',
        f'<line x1="26" y1="182" x2="614" y2="182" stroke="{GRID}"/>',
-       f'<text x="26" y="210" fill="{INK}" font-size="21" font-weight="600">{("GIT REVISION ORDER" if git_axis else "MEASUREMENT ORDER")}</text>']
-    left,right,top,bottom=83,607,228,319
+       f'<text x="26" y="{210+offset}" fill="{INK}" font-size="21" font-weight="600">{("GIT REVISION ORDER" if git_axis else "MEASUREMENT ORDER")}</text>']
+    if alignment:
+        r=alignment["required"];req=sum(r.values());status=alignment["status"]
+        label={"criteria_met":"Required criteria met","not_supported":"Required criterion unmet","unknown":"Not established"}[status]
+        color=BLUE if status=="criteria_met" else COLORS["unknown"]
+        p.append(f'<rect x="26" y="190" width="588" height="66" rx="8" fill="#eef4f8" stroke="{GRID}"/>')
+        p.append(f'<text x="40" y="216" fill="{INK}" font-size="21" font-weight="700">Goal alignment · {label}</text>')
+        p.append(f'<text x="40" y="242" fill="{color}" font-size="19">{r["met"]}/{req} required met · {r["unknown"]} unknown · {r["not_met"]} unmet</text>')
+    left,right,top,bottom=83,607,228+offset,319+offset
     for v in (0,.5,1):
         y=bottom-v*(bottom-top)
         p.append(f'<line x1="{left}" y1="{y:.1f}" x2="{right}" y2="{y:.1f}" stroke="{GRID}" stroke-width="1.5"/>')
@@ -108,9 +127,9 @@ def signal_svg(report,*,as_of=None,example=False):
             p.append(f'<text x="{x:.1f}" y="{bottom+7}" fill="{COLORS["unknown"]}" font-size="18" text-anchor="middle">×</text>');lastpoint=None
         if i==first or i==latest:
             p.append(f'<text x="{x:.1f}" y="{bottom+22}" text-anchor="{("start" if i==first else "end")}" fill="{MUTED}" font-size="17">{("Rev" if git_axis else "Obs")} {i+1}</text>')
-    p.append(f'<line x1="26" y1="356" x2="614" y2="356" stroke="{GRID}"/>')
+    p.append(f'<line x1="26" y1="{356+offset}" x2="614" y2="{356+offset}" stroke="{GRID}"/>')
     for row,(index,source) in enumerate(shown):
-        x=source["timeline"][-1];yy=389+row*68
+        x=source["timeline"][-1];yy=389+offset+row*68
         color=COLORS[source["status"]];label=LABELS[source["status"]]
         p.extend([
             f'<text x="26" y="{yy}" fill="{INK}" font-size="23" font-weight="600">{esc(_short(source["id"],26))}</text>',
@@ -121,7 +140,7 @@ def signal_svg(report,*,as_of=None,example=False):
         ])
         if x["known"]<x["total"]:p.append(f'<text x="614" y="{yy+43}" text-anchor="end" fill="{COLORS["unknown"]}" font-size="16">{x["known"]}/{x["total"]} comparable</text>')
         p.append(f'<line x1="26" y1="{yy+41}" x2="614" y2="{yy+41}" stroke="{GRID}" opacity=".65"/>')
-    bottomtext=389+len(shown)*68
+    bottomtext=389+offset+len(shown)*68
     if n>len(shown):
         p.append(f'<text x="26" y="{bottomtext}" fill="{MUTED}" font-size="18">Showing {len(shown)}/{n} sources · full report below</text>')
         bottomtext+=30

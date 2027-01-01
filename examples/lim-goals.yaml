@@ -1,0 +1,53 @@
+# Example for the Fruitscan multi-source pilot, not a general conformance standard.
+# The human approves the goal and its necessary criteria before interpreting the result.
+schema: lim-goals-v1
+id: fruitscan-goal-pilot
+version: "1"
+title: Maintain product reference coverage and validation without recognition regressions.
+criteria:
+  - id: core-reference
+    label: Keep the three original reference products represented.
+    source: reference-scope
+    field: declared/scope
+    value_type: string_set
+    operator: contains_all
+    expected: [apple, banana, orange]
+    required: true
+    evidence_kind: declared_version_configuration
+  - id: product-engine-validation
+    label: Product engine validation is declared in the repository.
+    source: validation-workflow
+    field: declared/job-ids
+    value_type: string_set
+    operator: contains_all
+    expected: [product-engine]
+    required: true
+    evidence_kind: declared_version_configuration
+  - id: standalone-recognition
+    label: Standalone recognition regression test passes.
+    source: camera-benchmark
+    field: observed/standalone-regression-pass
+    value_type: boolean
+    operator: equals
+    expected: true
+    required: true
+    evidence_kind: observed_execution
+    required_context:
+      build: "$batch_revision"
+      surface: standalone
+      protocol: paired-recognition-regression-v1
+      comparator: 300cda942c72b8e574013f035b1ee94d039e3883
+  - id: mirror-recognition
+    label: Concurrent anatomy and product recognition regression test passes.
+    source: camera-benchmark
+    field: observed/mirror-regression-pass
+    value_type: boolean
+    operator: equals
+    expected: true
+    required: true
+    evidence_kind: observed_execution
+    required_context:
+      build: "$batch_revision"
+      surface: anatomiespiegel
+      protocol: paired-recognition-regression-v1
+      comparator: 300cda942c72b8e574013f035b1ee94d039e3883

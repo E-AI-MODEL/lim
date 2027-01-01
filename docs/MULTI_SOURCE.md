@@ -72,6 +72,10 @@ The commands generate `.lim/report/report.json`, `report.md` and `signal.svg`. T
 
 For automatic release-only refresh, adapt [this opt-in workflow](../.github/examples/lim-signal-on-release.yml). Create a separate `lim-signal` branch, replace the action pin with a reviewed commit, and set repository variable `LIM_PUBLISH_SIGNAL=true` only if you intend to expose project/source labels, counts and timestamps. Its narrowly scoped write job updates only `signal.svg` on that branch. It does not upload the report or ledger, merge, or alter the default branch. For example, embed `https://raw.githubusercontent.com/OWNER/REPO/lim-signal/signal.svg` in the README. A release-only comparison is a two-revision signal; use a retained private ledger and repeated captures for longitudinal analysis.
 
+## Optional goal contract
+
+[Evaluate alignment independently of drift](ALIGNMENT.md). A goal contract can be evaluated against the current verified ledger using `project report --goals lim-goals.yaml`; it does not change observation identifiers, sources or history.
+
 ## Limits
 
 Up to 32 sources, 64 selected fields each; each raw source at most 2 MB; effective config 128 KB; a batch at most 2 MB; single ledger at most 10,000 batches / 100 MB. Existing archive updates are verified and atomically replaced; at larger sizes this write cost should be benchmarked before changing the storage design. The existing public research collector is independent of this user-project interface; the collector's hard limit is 100 requests per run, not a limit on local project file reads.
