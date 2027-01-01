@@ -1,0 +1,65 @@
+{
+  "derived_from_prior_field050": {
+    "activation": {
+      "action": {
+        "unknown": 2
+      },
+      "all": {
+        "FN": 1,
+        "FP": 1
+      },
+      "both_displays": {
+        "unknown": 2
+      },
+      "one_display": {
+        "correct": 2
+      }
+    },
+    "size": {
+      "action": {
+        "unknown": 2
+      },
+      "all": {
+        "FN": 1,
+        "FP": 1
+      },
+      "both_displays": {
+        "unknown": 2
+      },
+      "one_display": {
+        "correct": 2
+      }
+    },
+    "unit": {
+      "action": {
+        "unknown": 2
+      },
+      "all": {
+        "FN": 1,
+        "FP": 1
+      },
+      "both_displays": {
+        "unknown": 2
+      },
+      "one_display": {
+        "correct": 2
+      }
+    }
+  },
+  "synthetic_exhaustive": {
+    "action": {
+      "unknown": 1638
+    },
+    "all": {
+      "FN": 12,
+      "FP": 3,
+      "correct": 1623
+    },
+    "both_displays": {
+      "unknown": 1638
+    },
+    "one_display": {
+      "correct": 1638
+    }
+  }
+}

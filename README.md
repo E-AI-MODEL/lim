@@ -69,6 +69,10 @@ A change can improve one criterion and leave another unresolved. A [versioned go
 
 Use `eai-lim observe` to check a delivered event stream against a receipt kept at capture. LIM separates movements from confirmed selections and reports unknown when evidence is incomplete. In the [0.5 field trial](research/field050/), the raw slider false alarm disappeared, but three of nine routes remained unresolved. Events lost before the first receipt can still cause false alarms and missed detours.
 
+**Cross-check observations (0.6).** `eai-lim crosscheck contract.json policy.json channels.json` compares a separately captured action sequence and reviewed display observations. In the [independent repeat](research/field060-independent/), the engine classified all nine observed routes correctly. When one display lost a step, a complete agreeing witness corrected all six derived errors, with no abstentions. When all channels lost the same event, three false alarms and three missed detours remained. Missing or contradictory witnesses can give `unknown`. A policy names the capture paths; it does not prove that they are independent or that hidden actions occurred.
+
+[Input contract and executable example](research/field060-independent/README.md#example).
+
 ## Public evidence
 
 | Collection | What you can inspect |
