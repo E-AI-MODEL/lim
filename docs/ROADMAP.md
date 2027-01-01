@@ -1,8 +1,12 @@
 # LIM product decisions
 
+## 0.6: compare several recordings
+
+`eai-lim crosscheck` compares an action log with separate display readings. It is experimental and does not change the release comparison. [Results and limits](FIELD_TRIALS.md). No further interface checks are planned before the test with independent users.
+
 ## 0.5.1: file changes in release reports
 
-Reports show files that were added or removed between two revisions, and keep them separate from files that could not be read. [States and compatibility](MULTI_SOURCE.md#added-and-removed-files). LIM is licensed under Apache 2.0 from this release. The next step is the test with independent users, before new interface checks.
+Reports show files that were added or removed between two revisions, and keep them separate from files that could not be read. [States and compatibility](MULTI_SOURCE.md#added-and-removed-files). LIM is licensed under Apache 2.0 from this release.
 
 ## 0.3.1: readable change and goal criteria
 
