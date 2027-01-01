@@ -3,7 +3,7 @@ import importlib
 import sys
 from . import __version__
 
-COMMANDS={"vector":"lim_vector","coordinates":"coordinate_index","semantics":"semantic_adapter",
+COMMANDS={"demo":"eai_lim.demo","vector":"lim_vector","coordinates":"coordinate_index","semantics":"semantic_adapter",
           "suggest":"minilm_suggest","ingest":"ingestion","project":"eai_lim.project"}
 
 def main():
@@ -11,7 +11,7 @@ def main():
     if args in (["--version"],["version"]):
         print(__version__);return 0
     if not args or args[0] in ("-h","--help"):
-        print("eai-lim "+__version__+"\nCommands: project, vector, coordinates, semantics, suggest, ingest\nUse <command> --help for options.")
+        print("eai-lim "+__version__+"\nCommands: demo, project, vector, coordinates, semantics, suggest, ingest\nUse <command> --help for options.")
         return 0
     if args[0] not in COMMANDS:
         print("Unknown command. Use eai-lim --help.",file=sys.stderr);return 2
