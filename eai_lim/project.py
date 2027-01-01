@@ -5,7 +5,7 @@ from pathlib import Path
 import sys
 import shutil
 from project_config import load_config,project_fields,relative_path,canonical
-from project_adapters import get_adapter,prior_tag,commit,GitAdapter
+from project_adapters import get_adapter,prior_tag,release_commit,GitAdapter
 from project_store import append,capture_record,verify_ledger,replay
 from project_report import make_report,markdown
 from project_config import parse,bounded_read,MAX_CONFIG
@@ -64,10 +64,10 @@ def release(path,ledger,out,current,previous=None,goals=None):
     root,c,h,a=load(path)
     if not isinstance(a,GitAdapter) or c["frequency"]!="release":raise ValueError("release comparison requires Git adapter and release frequency")
     dest=local_output(root,ledger)
-    if dest.exists():raise ValueError("release comparison needs a fresh ledger")
-    current=commit(root,current)
+    if dest.exists():raise ValueError("release needs a fresh ledger; remove "+str(ledger)+" or choose another path with --ledger")
+    current=release_commit(root,current)
     if previous is None:previous,_=prior_tag(root,current)
-    else:previous=commit(root,previous)
+    else:previous=release_commit(root,previous)
     if previous==current:raise ValueError("previous and current commit must differ")
     from project_adapters import git
     # First release is a single baseline capture; never invent a predecessor.
@@ -100,9 +100,9 @@ def main():
         elif args.command=="capture":
             r=capture(args.config,args.ledger,args.ref);print(json.dumps({"batch_sha256":r["record_sha256"],"observed_at":r["observed_at"],"sources":{k:v["status"] for k,v in r["sources"].items()}} if "sources" in r else {"observation_id":r["observation_id"],"source_sha256":r["source_sha256"],"observed_at":r["observed_at"]}))
         elif args.command=="report":
-            r=generate_report(args.config,args.ledger,args.out,args.goals);print(json.dumps(r.get("summary",{"sources":{s["id"]:s["status"] for s in r.get("sources",[])},"alignment":r.get("alignment",{}).get("status","not_assessed")}),sort_keys=True))
+            r=generate_report(args.config,args.ledger,args.out,args.goals);print(json.dumps(r.get("summary",{"files":{k:len(r.get("file_changes",{}).get(k,[])) for k in ("added","removed")},"sources":{s["id"]:s["status"] for s in r.get("sources",[])},"alignment":r.get("alignment",{}).get("status","not_assessed")}),sort_keys=True))
         elif args.command=="release":
-            r=release(args.config,args.ledger,args.out,args.current,args.previous,args.goals);print(json.dumps(r.get("summary",{"sources":{s["id"]:s["status"] for s in r.get("sources",[])},"alignment":r.get("alignment",{}).get("status","not_assessed")}),sort_keys=True))
+            r=release(args.config,args.ledger,args.out,args.current,args.previous,args.goals);print(json.dumps(r.get("summary",{"files":{k:len(r.get("file_changes",{}).get(k,[])) for k in ("added","removed")},"sources":{s["id"]:s["status"] for s in r.get("sources",[])},"alignment":r.get("alignment",{}).get("status","not_assessed")}),sort_keys=True))
         else:
             if is_multi(args.config):
                 root,c,h=load_multi(args.config);rows=verified_batches(local_output(root,args.ledger),c,h)

@@ -24,7 +24,7 @@ LIM is a Python CLI for engineers and reviewers. Select fields from configuratio
 | Where? | One Python package field and one CI field changed. The four collection workflow fields stayed the same. | [Review the timeline](docs/REVIEW.md) |
 | Did the change persist? | Unknown. The series ends at the first observed difference. | [How LIM classifies drift](SERIES.md) |
 
-The badge **Δ 2/12** counts changed fields in this historical comparison. [View the full chart](assets/lim-drift-signal.svg).
+The badge **Δ 2/12** counts changed fields in this historical comparison. The seven revisions span one hour of development, so this shows how a report reads, not long-term drift. [View the full chart](assets/lim-drift-signal.svg).
 
 ## Quickstart
 
@@ -49,7 +49,7 @@ The flag changed in a file. Verifying that a running service used the new settin
 
 ## Start with your own repository
 
-From the root of a Git checkout with supported manifests and a full tag history, run `eai-lim project init --detect`. Open `lim.proposed.json` and review the sources and fields. After review, use two reachable tags from your project in chronological order.
+From the root of a Git checkout with supported manifests and a full tag history, run `eai-lim project init --detect`. Open `lim.proposed.json` and review the sources and fields. After review, replace the example tags with two tags from your project, oldest first.
 
 ```bash
 eai-lim project init --approve
@@ -57,17 +57,15 @@ eai-lim project release --previous v1.0.0 --current v1.1.0
 cat .lim/report/report.md
 ```
 
+The report lists changed fields and any known manifest or workflow file that was added or removed between the two tags. To run the comparison again, pass a new ledger path with `--ledger`.
+
 Keep the ledger and reports private. Multi-source reports also generate a [compact README badge and a detailed chart](docs/MULTI_SOURCE.md#measured-change-signal). Review aggregate data before publishing it.
 
-## Goal alignment
+## Goals and unknowns
 
-A change can improve one criterion and leave another unresolved. A [versioned goal contract](docs/ALIGNMENT.md) specifies the expected value and the kind of evidence each criterion requires. LIM reports `met`, `not_met` or `unknown`. A missing runtime observation cannot satisfy a runtime criterion.
+A change can improve one criterion and leave another unresolved. A [goal contract](docs/ALIGNMENT.md) names the expected value and the kind of evidence that each criterion needs. LIM reports `met`, `not_met` or `unknown`. A configuration file cannot satisfy a criterion that needs a runtime observation.
 
-**External pilot.** One observer changed and restored a setting in Teachable Machine, Google Translate and Bing Translator. The blinded scorer recognized all six visible transitions. It also accepted all three deliberately incorrect intermediate values because it only checked for a change and a return. The new [route check](docs/EXTERNAL_CONTROLS.md#verify-the-intended-route) compares each action and expected state. It caught all three substitutions on replay. [Protocol, evidence gaps and replay instructions](docs/EXTERNAL_CONTROLS.md).
-
-## Observation quality
-
-Use `eai-lim observe` to check a delivered event stream against a receipt kept at capture. LIM separates movements from confirmed selections and reports unknown when evidence is incomplete. In the [0.5 field trial](research/field050/), the raw slider false alarm disappeared, but three of nine routes remained unresolved. Events lost before the first receipt can still cause false alarms and missed detours.
+LIM also has experimental checks for steps recorded by hand in a user interface. The [field trials](docs/FIELD_TRIALS.md) show what they caught and what they missed.
 
 ## Public evidence
 
@@ -77,134 +75,10 @@ Use `eai-lim observe` to check a delivered event stream against a receipt kept a
 | [Public data series](PANEL.md) | Repeated observations of USGS earthquake records, NOAA station metadata and US Treasury data. |
 | [Collection method](INGESTION.md) | [Reviewed sources](sources.json), provenance checks and [collector runs](https://github.com/E-AI-MODEL/lim/actions/workflows/lim-collect.yml). |
 
-## How vectorization works
-
-[![From an npm release to its LIM vector](assets/lim-vectorization.svg)](assets/lim-vectorization.svg)
-
-This example uses a real external [npm release observation](https://github.com/E-AI-MODEL/lim/blob/5c49850ddc551a4b92bb0f3b903c54c59f894643/archive/shards/000004-173cfa43d55b98fd.jsonl#L182). Each complete field/value pair receives a categorical dictionary token. The packed vector references that dictionary; original projected values and source receipts remain recoverable. The 20-byte state shown is not the total storage requirement. Token IDs are local to the index; the LIM2 state fingerprint is independent of them.
-
-## Comparing release configurations
-
-[![Four releases and three distinct states](assets/lim-clusters.svg)](assets/lim-clusters.svg)
-
-The second figure compares four actual public Action release configurations, captured in the [bootstrap archive](https://github.com/E-AI-MODEL/lim/tree/a02158e76353100529726143c47714a1384c04c2/archive). Two measurements share one exact state; related states are ranked by known-field Jaccard similarity, not by numeric token distance. Different strings such as node16 and nodejs-16 remain different unless an explicitly reviewed mapping makes them equivalent. This is a declared-state example, not measured runtime drift.
-
-[Vector implementation and benchmarks](VECTOR.md) · [Coordinate index](COORDINATES.md) · [Reproduce both illustrations](scripts/render_vector_illustration.py)
-
 ## Guides and reference
 
-- [Compare several sources](docs/MULTI_SOURCE.md) · [Review audit evidence](docs/REVIEW.md) · [Review proposed mappings](docs/EXTERNAL_CONTROLS.md#review-a-mapping)
-- [Architecture](docs/architecture.md) · [Evidence chain](assets/lim-pipeline.svg) · [Roadmap](docs/ROADMAP.md)
-- [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+- **Use it:** [Project guide](docs/PROJECT.md) · [Several sources](docs/MULTI_SOURCE.md) · [Worked reviews](docs/REVIEW.md) · [GitHub Action](.github/examples/lim-on-release.yml)
+- **Understand it:** [Architecture and repository map](docs/architecture.md) · [Vector index](VECTOR.md) · [Drift classes](SERIES.md) · [All documentation](docs/index.md)
+- **Take part:** [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Roadmap](docs/ROADMAP.md)
 
-<details>
-<summary>Worked examples for releases, configuration and audit</summary>
-
-## Project examples
-
-Run all three synthetic examples from the LIM checkout after installation:
-
-```bash
-bash examples/run-quickstarts.sh
-```
-
-That runs three explicitly synthetic local demonstrations, printing paths to working JSON and Markdown reports.
-
-### 1. GitHub release
-
-In an existing Git checkout with `package.json`, use your own reachable release tags:
-
-```bash
-eai-lim project init --template github-release
-eai-lim project release --current v1.1.0 --previous v1.0.0
-cat .lim/report/report.md
-```
-
-Or [copy the release Action workflow](.github/examples/lim-on-release.yml). Full Git history and tags are required.
-
-### 2. Configuration drift
-
-```bash
-eai-lim project init --template configuration --directory my-config
-cd my-config
-eai-lim project capture
-printf '%s\n' '{"features":{"enabled":false},"logging":{"level":"info"},"retentionDays":30}' >settings.json
-eai-lim project capture
-eai-lim project report
-cat .lim/report/report.md
-```
-
-### 3. Audit evidence
-
-```bash
-eai-lim project init --template audit --directory audit-demo
-cd audit-demo
-eai-lim project capture
-eai-lim project report
-cat .lim/report/report.md
-```
-
-Compare explicit expectations with selected declared controls; no certification of actual control enforcement. The report includes the source digest, configuration fingerprint and LIM2 observation identity; the vector index is rebuilt in memory from the single project ledger. Two comparable captures signal changes, not confirmed structural drift.
-
-### Configure without Python
-
-```yaml
-schema: lim-project-v1
-project: my-app
-source:
-  adapter: file
-  path: settings.json
-registry: registry.json
-frequency: daily
-baseline:
-  mode: first_capture
-```
-
-The [project guide](docs/PROJECT.md) covers shareable typed registries, five reference adapters (local, Git, npm, PyPI, OCI descriptor), optional explicit aliases, private evidence storage, verification, release workflow and cadence. No arbitrary host or executable adapter is accepted. Frequency describes intended cadence; an external scheduler is required for periodic capture, or use the provided release Action.
-
-</details>
-
-<details>
-<summary>Performance measurements</summary>
-
-## Evidence & performance
-
-| Measurement | Result |
-|---|---:|
-| Synthetic intake scale | 100,000 records |
-| Append throughput | 16,325 records/s |
-| Verified SQLite rebuild | 11.596 s |
-| Duplicate replay | 100,000 rejected |
-
-[Measured run and full conditions](ingestion-evidence/scale.json). Synthetic throughput is not a count of public observations, nor a cross-hardware performance promise. [Vector benchmark](VECTOR.md) and [coordinate benchmark](COORDINATES.md) distinguish cold index construction from repeated warm queries.
-
-</details>
-
-<details>
-<summary>Repository map and research references</summary>
-
-## Repository map
-
-| Path | Purpose |
-|---|---|
-| `eai_lim/` | Public Python interface, templates and CLI |
-| `project_*.py`, `registries/` | Declarative project adapters, evidence and reporting |
-| `ingestion.py`, `sources.json` | Intake, archive, source contracts |
-| `lim_vector.py`, `coordinate_index.py` | Storage and retrieval |
-| `semantic_registry.py`, `semantic_adapter.py` | Deterministic field mapping |
-| `minilm_suggest.py` | Optional local encoder, proposals only |
-| `longitudinal.py`, `drift.py` | Time-series comparison |
-| `tests/`, `test_*.py` | Integration and historical regression tests |
-| `*-evidence/`, `benchmark_*.py` | Research artifacts and reproducible experiments |
-| `docs/`, `assets/` | Documentation and architecture visuals |
-| `data/observations` branch | Immutable public observation archive |
-
-Published research entry points and paths are preserved for reproducibility. The public package adds a consistent interface without changing those algorithms.
-
-## Read the research
-
-[Drift classification](SERIES.md) · [Earlier longitudinal experiment](LONGITUDINAL.md) · [Vector IDs and retrieval](VECTOR.md) · [Multidimensional indexing](COORDINATES.md) · [Semantic mapping](SEMANTICS.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Product roadmap](docs/ROADMAP.md)
-
-LIM's results are scoped to observations and their collection method. Identical outputs cannot establish identical hidden processes. New semantic mappings need review; the optional encoder never changes authoritative fields on its own.
-
-</details>
+LIM's results cover the selected observations and how they were collected. They do not prove what a running system does.
