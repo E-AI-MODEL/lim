@@ -4,6 +4,7 @@ Begin with [the README](../README.md) or inspect the live [observation archive](
 
 | Track | Entry point |
 |---|---|
+| Review a release or declared control | [Worked examples](REVIEW.md) |
 | Use LIM in your own project | [Project guide](PROJECT.md) |
 | Product decisions and next steps | [Roadmap](ROADMAP.md) |
 | Architecture and data boundaries | [Architecture](architecture.md) |
