@@ -1,5 +1,7 @@
 # Use LIM in your own project
 
+**LIM 0.3:** [Observe multiple sources and generate a measured signal](MULTI_SOURCE.md). The examples below remain the supported v1 single-source contract.
+
 LIM's public observation collector is research infrastructure. The project interface is independent: your selected observations stay in your project directory, and your data is never added to LIM's public data branch.
 
 ## A project in three commands

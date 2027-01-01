@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="578" viewBox="0 0 1080 578" role="img" aria-labelledby="title detail">
+<title id="title">LIM measured drift signal</title>
+<desc id="detail">LIM-v0.1-v0.2; 2 changed of 12 comparable fields; coverage 12 of 12; last batch 2027-01-01T06:42:43.744418+00:00. Gray means incomplete evidence. No semantic or runtime claim.</desc>
+<rect width="1080" height="578" rx="16" fill="#0c1421"/>
+<defs><pattern id="missing" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#192635"/><line x1="0" y1="0" x2="0" y2="6" stroke="#7990a6" stroke-width="2"/></pattern></defs>
+<g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+<text x="40" y="46" fill="#edf5fc" font-size="26" font-weight="700">LIM / DRIFT SIGNAL</text>
+<text x="40" y="72" fill="#a7b6c9" font-size="14">PROJECT LIM-v0.1-v0.2 · 3 SOURCES · 7 BATCHES</text>
+<text x="1040" y="46" text-anchor="end" fill="#a7b6c9" font-size="13">MEASURED 2027-01-01T06:42:43 UTC</text>
+<text x="1040" y="72" text-anchor="end" fill="#a7b6c9" font-size="14">CAPTURE SNAPSHOT</text>
+<line x1="40" y1="91" x2="1040" y2="91" stroke="#304556"/>
+<text x="40" y="122" fill="#a7b6c9" font-size="14">01 / MEASURED CHANGE OVER TIME</text>
+<text x="745" y="122" fill="#a7b6c9" font-size="14">02 / SOURCE DISTANCE</text>
+<circle cx="891" cy="284" r="55.2" fill="none" stroke="#304556" stroke-dasharray="3 4"/>
+<text x="897" y="241.8" font-size="10" fill="#a7b6c9">25</text>
+<circle cx="891" cy="284" r="73.5" fill="none" stroke="#304556" stroke-dasharray="3 4"/>
+<text x="897" y="223.5" font-size="10" fill="#a7b6c9">50</text>
+<circle cx="891" cy="284" r="91.8" fill="none" stroke="#304556" stroke-dasharray="3 4"/>
+<text x="897" y="205.2" font-size="10" fill="#a7b6c9">75</text>
+<circle cx="891" cy="284" r="110.0" fill="none" stroke="#304556" stroke-dasharray="3 4"/>
+<text x="897" y="187.0" font-size="10" fill="#a7b6c9">100</text>
+<path d="M892.29,247.02 L894.85,174.07 A110,110 0 0 1 988.13,335.63 L923.67,301.37 A37,37 0 0 0 892.29,247.02 Z" fill="#172533" stroke="#304556" stroke-width="1"/>
+<path d="M892.29,247.02 L892.93,228.78 A55.25,55.25 0 0 1 939.79,309.93 L923.67,301.37 A37,37 0 0 0 892.29,247.02 Z" fill="#f0b765" opacity=".92"/>
+<text x="1000.1" y="225.0" text-anchor="middle" fill="#edf5fc" font-size="12">01</text>
+<path d="M922.38,303.61 L984.28,342.30 A110,110 0 0 1 797.72,342.30 L859.62,303.61 A37,37 0 0 0 922.38,303.61 Z" fill="#172533" stroke="#304556" stroke-width="1"/>
+<path d="M922.38,303.61 L937.85,313.28 A55.25,55.25 0 0 1 844.15,313.28 L859.62,303.61 A37,37 0 0 0 922.38,303.61 Z" fill="#f0b765" opacity=".92"/>
+<text x="891.0" y="414.0" text-anchor="middle" fill="#edf5fc" font-size="12">02</text>
+<path d="M858.33,301.37 L793.87,335.63 A110,110 0 0 1 887.15,174.07 L889.71,247.02 A37,37 0 0 0 858.33,301.37 Z" fill="#172533" stroke="#304556" stroke-width="1"/>
+<path d="M858.33,301.37 L856.56,302.31 A39,39 0 0 1 889.64,245.02 L889.71,247.02 A37,37 0 0 0 858.33,301.37 Z" fill="#51c7bc" opacity=".92"/>
+<text x="781.9" y="225.0" text-anchor="middle" fill="#edf5fc" font-size="12">03</text>
+<text x="891" y="285" text-anchor="middle" fill="#edf5fc" font-size="24" font-weight="700">17%</text>
+<text x="891" y="303" text-anchor="middle" fill="#a7b6c9" font-size="11">2/12 FIELDS</text>
+<text x="745" y="463" fill="#a7b6c9" font-size="12">Radius = changed / comparable</text>
+<line x1="95" y1="421.0" x2="700" y2="421.0" stroke="#304556" stroke-dasharray="3 4"/>
+<text x="85" y="425.0" text-anchor="end" fill="#a7b6c9" font-size="11">0%</text>
+<line x1="95" y1="356.8" x2="700" y2="356.8" stroke="#304556" stroke-dasharray="3 4"/>
+<text x="85" y="360.8" text-anchor="end" fill="#a7b6c9" font-size="11">25%</text>
+<line x1="95" y1="292.5" x2="700" y2="292.5" stroke="#304556" stroke-dasharray="3 4"/>
+<text x="85" y="296.5" text-anchor="end" fill="#a7b6c9" font-size="11">50%</text>
+<line x1="95" y1="228.2" x2="700" y2="228.2" stroke="#304556" stroke-dasharray="3 4"/>
+<text x="85" y="232.2" text-anchor="end" fill="#a7b6c9" font-size="11">75%</text>
+<line x1="95" y1="164.0" x2="700" y2="164.0" stroke="#304556" stroke-dasharray="3 4"/>
+<text x="85" y="168.0" text-anchor="end" fill="#a7b6c9" font-size="11">100%</text>
+<circle cx="95.0" cy="421.0" r="5" fill="#61c5e0" stroke="#61c5e0" stroke-width="2"/>
+<text x="95.0" y="452" text-anchor="start" fill="#a7b6c9" font-size="11">BATCH 1</text>
+<line x1="95.0" y1="421.0" x2="195.8" y2="421.0" stroke="#61c5e0" stroke-width="2.5"/>
+<circle cx="195.8" cy="421.0" r="5" fill="#61c5e0" stroke="#61c5e0" stroke-width="2"/>
+<line x1="195.8" y1="421.0" x2="296.7" y2="421.0" stroke="#61c5e0" stroke-width="2.5"/>
+<circle cx="296.7" cy="421.0" r="5" fill="#61c5e0" stroke="#61c5e0" stroke-width="2"/>
+<line x1="296.7" y1="421.0" x2="397.5" y2="421.0" stroke="#61c5e0" stroke-width="2.5"/>
+<circle cx="397.5" cy="421.0" r="5" fill="#61c5e0" stroke="#61c5e0" stroke-width="2"/>
+<line x1="397.5" y1="421.0" x2="498.3" y2="421.0" stroke="#61c5e0" stroke-width="2.5"/>
+<circle cx="498.3" cy="421.0" r="5" fill="#61c5e0" stroke="#61c5e0" stroke-width="2"/>
+<line x1="498.3" y1="421.0" x2="599.2" y2="421.0" stroke="#61c5e0" stroke-width="2.5"/>
+<circle cx="599.2" cy="421.0" r="5" fill="#61c5e0" stroke="#61c5e0" stroke-width="2"/>
+<line x1="599.2" y1="421.0" x2="700.0" y2="378.2" stroke="#61c5e0" stroke-width="2.5"/>
+<circle cx="700.0" cy="378.2" r="5" fill="#61c5e0" stroke="#61c5e0" stroke-width="2"/>
+<text x="700.0" y="452" text-anchor="end" fill="#a7b6c9" font-size="11">BATCH 7</text>
+<text x="95" y="476" fill="#a7b6c9" font-size="12">Open dots = partial · gaps not connected · coverage 12/12</text>
+<line x1="40" y1="488" x2="1040" y2="488" stroke="#304556"/>
+<text x="40" y="512" fill="#f0b765" font-size="14" font-weight="700">01</text>
+<text x="71" y="512" fill="#edf5fc" font-size="13">python</text>
+<text x="255" y="512" fill="#f0b765" font-size="11">CHANGE SIGNAL</text>
+<text x="525" y="512" text-anchor="end" fill="#edf5fc" font-size="12">25% · 4/4</text>
+<circle cx="380.0" cy="510.0" r="1.8" fill="#f0b765" stroke="#a7b6c9"/>
+<line x1="380.0" y1="510.0" x2="387.0" y2="510.0" stroke="#f0b765" stroke-width="1.8"/>
+<circle cx="387.0" cy="510.0" r="1.8" fill="#f0b765" stroke="#a7b6c9"/>
+<line x1="387.0" y1="510.0" x2="394.0" y2="510.0" stroke="#f0b765" stroke-width="1.8"/>
+<circle cx="394.0" cy="510.0" r="1.8" fill="#f0b765" stroke="#a7b6c9"/>
+<line x1="394.0" y1="510.0" x2="401.0" y2="510.0" stroke="#f0b765" stroke-width="1.8"/>
+<circle cx="401.0" cy="510.0" r="1.8" fill="#f0b765" stroke="#a7b6c9"/>
+<line x1="401.0" y1="510.0" x2="408.0" y2="510.0" stroke="#f0b765" stroke-width="1.8"/>
+<circle cx="408.0" cy="510.0" r="1.8" fill="#f0b765" stroke="#a7b6c9"/>
+<line x1="408.0" y1="510.0" x2="415.0" y2="510.0" stroke="#f0b765" stroke-width="1.8"/>
+<circle cx="415.0" cy="510.0" r="1.8" fill="#f0b765" stroke="#a7b6c9"/>
+<line x1="415.0" y1="510.0" x2="422.0" y2="506.8" stroke="#f0b765" stroke-width="1.8"/>
+<circle cx="422.0" cy="506.8" r="1.8" fill="#f0b765" stroke="#a7b6c9"/>
+<text x="548" y="512" fill="#f0b765" font-size="14" font-weight="700">02</text>
+<text x="579" y="512" fill="#edf5fc" font-size="13">workflow-ci</text>
+<text x="763" y="512" fill="#f0b765" font-size="11">CHANGE SIGNAL</text>
+<text x="1033" y="512" text-anchor="end" fill="#edf5fc" font-size="12">25% · 4/4</text>
+<circle cx="888.0" cy="510.0" r="1.8" fill="#f0b765" stroke="#a7b6c9"/>
+<line x1="888.0" y1="510.0" x2="895.0" y2="510.0" stroke="#f0b765" stroke-width="1.8"/>
+<circle cx="895.0" cy="510.0" r="1.8" fill="#f0b765" stroke="#a7b6c9"/>
+<line x1="895.0" y1="510.0" x2="902.0" y2="510.0" stroke="#f0b765" stroke-width="1.8"/>
+<circle cx="902.0" cy="510.0" r="1.8" fill="#f0b765" stroke="#a7b6c9"/>
+<line x1="902.0" y1="510.0" x2="909.0" y2="510.0" stroke="#f0b765" stroke-width="1.8"/>
+<circle cx="909.0" cy="510.0" r="1.8" fill="#f0b765" stroke="#a7b6c9"/>
+<line x1="909.0" y1="510.0" x2="916.0" y2="510.0" stroke="#f0b765" stroke-width="1.8"/>
+<circle cx="916.0" cy="510.0" r="1.8" fill="#f0b765" stroke="#a7b6c9"/>
+<line x1="916.0" y1="510.0" x2="923.0" y2="510.0" stroke="#f0b765" stroke-width="1.8"/>
+<circle cx="923.0" cy="510.0" r="1.8" fill="#f0b765" stroke="#a7b6c9"/>
+<line x1="923.0" y1="510.0" x2="930.0" y2="506.8" stroke="#f0b765" stroke-width="1.8"/>
+<circle cx="930.0" cy="506.8" r="1.8" fill="#f0b765" stroke="#a7b6c9"/>
+<text x="40" y="546" fill="#51c7bc" font-size="14" font-weight="700">03</text>
+<text x="71" y="546" fill="#edf5fc" font-size="13">workflow-lim-collec</text>
+<text x="255" y="546" fill="#51c7bc" font-size="11">UNCHANGED</text>
+<text x="525" y="546" text-anchor="end" fill="#edf5fc" font-size="12">0% · 4/4</text>
+<circle cx="380.0" cy="544.0" r="1.8" fill="#51c7bc" stroke="#a7b6c9"/>
+<line x1="380.0" y1="544.0" x2="387.0" y2="544.0" stroke="#51c7bc" stroke-width="1.8"/>
+<circle cx="387.0" cy="544.0" r="1.8" fill="#51c7bc" stroke="#a7b6c9"/>
+<line x1="387.0" y1="544.0" x2="394.0" y2="544.0" stroke="#51c7bc" stroke-width="1.8"/>
+<circle cx="394.0" cy="544.0" r="1.8" fill="#51c7bc" stroke="#a7b6c9"/>
+<line x1="394.0" y1="544.0" x2="401.0" y2="544.0" stroke="#51c7bc" stroke-width="1.8"/>
+<circle cx="401.0" cy="544.0" r="1.8" fill="#51c7bc" stroke="#a7b6c9"/>
+<line x1="401.0" y1="544.0" x2="408.0" y2="544.0" stroke="#51c7bc" stroke-width="1.8"/>
+<circle cx="408.0" cy="544.0" r="1.8" fill="#51c7bc" stroke="#a7b6c9"/>
+<line x1="408.0" y1="544.0" x2="415.0" y2="544.0" stroke="#51c7bc" stroke-width="1.8"/>
+<circle cx="415.0" cy="544.0" r="1.8" fill="#51c7bc" stroke="#a7b6c9"/>
+<line x1="415.0" y1="544.0" x2="422.0" y2="544.0" stroke="#51c7bc" stroke-width="1.8"/>
+<circle cx="422.0" cy="544.0" r="1.8" fill="#51c7bc" stroke="#a7b6c9"/>
+</g></svg>

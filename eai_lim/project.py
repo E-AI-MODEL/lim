@@ -8,6 +8,11 @@ from project_config import load_config,project_fields,relative_path,canonical
 from project_adapters import get_adapter,prior_tag,commit,GitAdapter
 from project_store import append,capture_record,verify_ledger,replay
 from project_report import make_report,markdown
+from project_config import parse,bounded_read,MAX_CONFIG
+from project_multi import load_multi, capture_multi, generate_multi, release_multi, verified_batches, report_multi, draft_config, approve_config
+
+def is_multi(path):
+    return parse(bounded_read(Path(path),MAX_CONFIG),yaml_allowed=True).get('schema')=='lim-project-v2'
 
 def init(template,target):
     root=Path(__file__).parent/"templates"/template
@@ -31,11 +36,13 @@ def local_output(root,value):
     return relative_path(root,value,exist=False)
 
 def capture(path,ledger,ref=None):
+    if is_multi(path):return capture_multi(path,ledger,ref)
     root,c,h,a=load(path);source=a.capture(root,c["source"],ref)
     fields=project_fields(source.document,c["registry"])
     return append(local_output(root,ledger),h,capture_record(c,h,a,source,fields))
 
 def generate_report(path,ledger,out):
+    if is_multi(path):return generate_multi(path,ledger,out)
     root,c,h,a=load(path);rows=verify_ledger(local_output(root,ledger),h)
     # The ledger is the single durable store. Replay vectors in memory; report
     # exports carry identifiers/digests, not another database.
@@ -51,6 +58,7 @@ def generate_report(path,ledger,out):
     return result
 
 def release(path,ledger,out,current,previous=None):
+    if is_multi(path):return release_multi(path,ledger,out,current,previous)
     root,c,h,a=load(path)
     if not isinstance(a,GitAdapter) or c["frequency"]!="release":raise ValueError("release comparison requires Git adapter and release frequency")
     dest=local_output(root,ledger)
@@ -70,7 +78,7 @@ def release(path,ledger,out,current,previous=None):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     sub=p.add_subparsers(dest="command",required=True)
-    i=sub.add_parser("init");i.add_argument("--template",choices=("github-release","configuration","audit"),required=True);i.add_argument("--directory",default=".")
+    i=sub.add_parser("init");group=i.add_mutually_exclusive_group(required=True);group.add_argument("--template",choices=("github-release","configuration","audit"));group.add_argument("--detect",action="store_true");group.add_argument("--approve",action="store_true");i.add_argument("--directory",default=".");i.add_argument("--local",action="store_true",help="Propose local manifest sources instead of committed Git sources")
     for cmd in ("capture","report","verify","release"):
         x=sub.add_parser(cmd);x.add_argument("--config",default="lim.yaml");x.add_argument("--ledger",default=".lim/observations.jsonl")
         if cmd=="capture":x.add_argument("--ref")
@@ -79,14 +87,24 @@ def main():
     args=p.parse_args()
     try:
         if args.command=="init":
-            init(args.template,args.directory);print("Created reviewed project template in "+args.directory)
+            if args.detect:
+                print("Review proposed sources, then run project init --approve:",draft_config(args.directory,"file" if args.local else "git"))
+                # Explicit approval is a separate operator action; no captures or overwrite.
+            elif args.approve:
+                print("Approved configuration:",approve_config(args.directory))
+            else:
+                init(args.template,args.directory);print("Created project template in "+args.directory)
         elif args.command=="capture":
-            r=capture(args.config,args.ledger,args.ref);print(json.dumps({"observation_id":r["observation_id"],"source_sha256":r["source_sha256"],"observed_at":r["observed_at"]}))
+            r=capture(args.config,args.ledger,args.ref);print(json.dumps({"batch_sha256":r["record_sha256"],"observed_at":r["observed_at"],"sources":{k:v["status"] for k,v in r["sources"].items()}} if "sources" in r else {"observation_id":r["observation_id"],"source_sha256":r["source_sha256"],"observed_at":r["observed_at"]}))
         elif args.command=="report":
-            r=generate_report(args.config,args.ledger,args.out);print(json.dumps(r["summary"],sort_keys=True))
+            r=generate_report(args.config,args.ledger,args.out);print(json.dumps(r.get("summary",{"sources":{s["id"]:s["status"] for s in r.get("sources",[])}}),sort_keys=True))
         elif args.command=="release":
-            r=release(args.config,args.ledger,args.out,args.current,args.previous);print(json.dumps(r["summary"],sort_keys=True))
+            r=release(args.config,args.ledger,args.out,args.current,args.previous);print(json.dumps(r.get("summary",{"sources":{s["id"]:s["status"] for s in r.get("sources",[])}}),sort_keys=True))
         else:
+            if is_multi(args.config):
+                root,c,h=load_multi(args.config);rows=verified_batches(local_output(root,args.ledger),c,h)
+                if rows:report_multi(c,h,rows)
+                print(json.dumps({"verified_batches":len(rows),"replayed_records":sum(v["status"]=="captured" for r in rows for v in r["sources"].values())}));return
             root,c,h,a=load(args.config);rows=verify_ledger(local_output(root,args.ledger),h);codes=replay(rows)
             if rows:make_report(c,h,rows,codes=codes)
             print(json.dumps({"verified_records":len(rows),"replayed_records":len(codes)}))

@@ -1,0 +1,445 @@
+{
+  "batches": 7,
+  "classification_scope": "Known selected declared/observed fields only. Distance = changed / comparable baseline fields, not semantic distance or runtime proof.",
+  "config_sha256": "4d4d5bc622da5d217593bd7d0b1215f03ce3ba141f356ab2445ca53ed1cdb710",
+  "example": "Actual public LIM Git revisions, captured retrospectively in one run; batches order historical commits, not elapsed time.",
+  "frequency": "manual",
+  "latest_at": "2027-01-01T06:42:43.744418+00:00",
+  "latest_batch_sha256": "89d400368ca251ea1de5aebabc017cf993ebba5ab7c560b1e6877098f2b2e85c",
+  "project": "LIM-v0.1-v0.2",
+  "revisions": [
+    "ec7b68e0b39c1ac18ad9ba92683165ca700d17ad",
+    "259ab9874bd7aa704fab7e2d764967e10af1c346",
+    "502cb0235b855c6120964a19e65ea8672a8dfc4d",
+    "62c7373ce941c4c755ebcf5468ea2ce5d371b474",
+    "d4986773be600cfb8abe51e63eb91cc701b03b72",
+    "362748d7b815edb985c4544b1772b0d0eea957c6",
+    "a254fd24471d0eb1c7eeec5cebeef8c2de78e7bc"
+  ],
+  "schema": "lim-project-report-v2",
+  "sources": [
+    {
+      "captures": [
+        {
+          "batch": 1,
+          "lim_id": "LIM2.c96649827e05322f792a51e07b5f2173.4dcd2aebe7122331e37ae42403f5b1b6.764f544ed0cf3e9b8fa009eb2b3863abc06aeeb488cdcdfb85414d4138bf6da0.db90e3fe92f27c5029ca6354bf2bad53",
+          "observation_id": "f8bd9d658e777c1fc20165f3a2ab6f96935d98311c249741c07b1b6532aa20d8",
+          "observed_at": "2027-01-01T06:42:43.424260+00:00",
+          "record_sha256": "d3065d119c075ad2e61d4af4e93913715a2f5fdae1f46516fc0742e5a3567742",
+          "source_revision": "ec7b68e0b39c1ac18ad9ba92683165ca700d17ad",
+          "source_sha256": "fdb3f7ee4cf7db6ab65a029f7b5efdf81c113cb8e1cb13818b68d2c7d5339f1c"
+        },
+        {
+          "batch": 2,
+          "lim_id": "LIM2.c96649827e05322f792a51e07b5f2173.4dcd2aebe7122331e37ae42403f5b1b6.764f544ed0cf3e9b8fa009eb2b3863abc06aeeb488cdcdfb85414d4138bf6da0.ba90cd9eb20fc5c5c9f1e5a54e89f514",
+          "observation_id": "2f89f93a0fce60c711ef9c2443ef475fa90d97f8449a3666321453c7115b3241",
+          "observed_at": "2027-01-01T06:42:43.480438+00:00",
+          "record_sha256": "9a40e8cefef58ac77ab5e887c95b62f2ce185c9e2d9ed65a2a4405c634ce7400",
+          "source_revision": "259ab9874bd7aa704fab7e2d764967e10af1c346",
+          "source_sha256": "fdb3f7ee4cf7db6ab65a029f7b5efdf81c113cb8e1cb13818b68d2c7d5339f1c"
+        },
+        {
+          "batch": 3,
+          "lim_id": "LIM2.c96649827e05322f792a51e07b5f2173.4dcd2aebe7122331e37ae42403f5b1b6.764f544ed0cf3e9b8fa009eb2b3863abc06aeeb488cdcdfb85414d4138bf6da0.e739af7ff17049e7e52e39adf714a7ab",
+          "observation_id": "0cf237fb0c9c80205dc8950a18d09c2a25c6052028afbbc5d07067de7848153d",
+          "observed_at": "2027-01-01T06:42:43.528384+00:00",
+          "record_sha256": "629038484b645ab039e3cd388af25aa087b0e6238f0fbbcbe657b767f6aae290",
+          "source_revision": "502cb0235b855c6120964a19e65ea8672a8dfc4d",
+          "source_sha256": "fdb3f7ee4cf7db6ab65a029f7b5efdf81c113cb8e1cb13818b68d2c7d5339f1c"
+        },
+        {
+          "batch": 4,
+          "lim_id": "LIM2.c96649827e05322f792a51e07b5f2173.4dcd2aebe7122331e37ae42403f5b1b6.764f544ed0cf3e9b8fa009eb2b3863abc06aeeb488cdcdfb85414d4138bf6da0.75c8e94cdc4e8b3a51cf9760548d4611",
+          "observation_id": "21502c78902f347a426167679963ef41aa20f7730af9282af49c7ea17c0fad90",
+          "observed_at": "2027-01-01T06:42:43.572390+00:00",
+          "record_sha256": "6544d66724ddfd94e83b04432b1fb5d55c26e900bf3946fb192e81d79c4a1651",
+          "source_revision": "62c7373ce941c4c755ebcf5468ea2ce5d371b474",
+          "source_sha256": "2119322841cd6394ca89c167bd1bdcbd19af836e2febbcac9313e473e95a6945"
+        },
+        {
+          "batch": 5,
+          "lim_id": "LIM2.c96649827e05322f792a51e07b5f2173.4dcd2aebe7122331e37ae42403f5b1b6.764f544ed0cf3e9b8fa009eb2b3863abc06aeeb488cdcdfb85414d4138bf6da0.35f445ef32558473b9de624b4d08d8f3",
+          "observation_id": "ad11bcdf678380b99619f4416e8f1533c3eeeba5659765ea7b330d1772ea3d53",
+          "observed_at": "2027-01-01T06:42:43.619360+00:00",
+          "record_sha256": "deeb5308d59db3ef63437ba1d6e777479f6ac7088ce9d6464773d9bda18936ed",
+          "source_revision": "d4986773be600cfb8abe51e63eb91cc701b03b72",
+          "source_sha256": "2119322841cd6394ca89c167bd1bdcbd19af836e2febbcac9313e473e95a6945"
+        },
+        {
+          "batch": 6,
+          "lim_id": "LIM2.c96649827e05322f792a51e07b5f2173.4dcd2aebe7122331e37ae42403f5b1b6.764f544ed0cf3e9b8fa009eb2b3863abc06aeeb488cdcdfb85414d4138bf6da0.d5ebb1c8abdf097cc3ba3a3450e340b2",
+          "observation_id": "e57d007130844d6c715da2b15f1b4ab02d8f43d7ee4715728a568ab724800e17",
+          "observed_at": "2027-01-01T06:42:43.666781+00:00",
+          "record_sha256": "50cb8f83d8ea0ad0d241207645f079282d1678a26e2148d8a207640e32c468ae",
+          "source_revision": "362748d7b815edb985c4544b1772b0d0eea957c6",
+          "source_sha256": "2119322841cd6394ca89c167bd1bdcbd19af836e2febbcac9313e473e95a6945"
+        },
+        {
+          "batch": 7,
+          "lim_id": "LIM2.c96649827e05322f792a51e07b5f2173.4dcd2aebe7122331e37ae42403f5b1b6.b093ac7ccf51b244bfd5f1ee1fca7494602e05d4531d1e28a282f769632ab569.d0b304477d9a8c9a4ce64e382a6851d2",
+          "observation_id": "2389160ce687c485fa9971814ef65e3eb40e1e720ddc6e41419c3002a01c916c",
+          "observed_at": "2027-01-01T06:42:43.714767+00:00",
+          "record_sha256": "89d400368ca251ea1de5aebabc017cf993ebba5ab7c560b1e6877098f2b2e85c",
+          "source_revision": "a254fd24471d0eb1c7eeec5cebeef8c2de78e7bc",
+          "source_sha256": "4c2b280b7b8ff239797deef45316ea7f7531dfe2028050d4cd43af1f587ded57"
+        }
+      ],
+      "id": "python",
+      "status": "change_detected",
+      "timeline": [
+        {
+          "batch": 1,
+          "captured": true,
+          "changed": 0,
+          "distance": 0.0,
+          "gap": false,
+          "known": 4,
+          "observed_at": "2027-01-01T06:42:43.464213+00:00",
+          "total": 4
+        },
+        {
+          "batch": 2,
+          "captured": true,
+          "changed": 0,
+          "distance": 0.0,
+          "gap": false,
+          "known": 4,
+          "observed_at": "2027-01-01T06:42:43.512255+00:00",
+          "total": 4
+        },
+        {
+          "batch": 3,
+          "captured": true,
+          "changed": 0,
+          "distance": 0.0,
+          "gap": false,
+          "known": 4,
+          "observed_at": "2027-01-01T06:42:43.555884+00:00",
+          "total": 4
+        },
+        {
+          "batch": 4,
+          "captured": true,
+          "changed": 0,
+          "distance": 0.0,
+          "gap": false,
+          "known": 4,
+          "observed_at": "2027-01-01T06:42:43.601723+00:00",
+          "total": 4
+        },
+        {
+          "batch": 5,
+          "captured": true,
+          "changed": 0,
+          "distance": 0.0,
+          "gap": false,
+          "known": 4,
+          "observed_at": "2027-01-01T06:42:43.648598+00:00",
+          "total": 4
+        },
+        {
+          "batch": 6,
+          "captured": true,
+          "changed": 0,
+          "distance": 0.0,
+          "gap": false,
+          "known": 4,
+          "observed_at": "2027-01-01T06:42:43.695593+00:00",
+          "total": 4
+        },
+        {
+          "batch": 7,
+          "captured": true,
+          "changed": 1,
+          "distance": 0.25,
+          "gap": false,
+          "known": 4,
+          "observed_at": "2027-01-01T06:42:43.744418+00:00",
+          "total": 4
+        }
+      ]
+    },
+    {
+      "captures": [
+        {
+          "batch": 1,
+          "lim_id": "LIM2.b2c8647d18c8d6a07923b1e7da169ceb.70616f8ad62fbf1e1658f4749f18b795.3a2fc321d83695f19a416a7dd81931f9abfe36d22944b820f18af38ad42ebfe2.a3d57473657a40cada466b25d710d06c",
+          "observation_id": "bbd1d3bc9a2a2a196013c81f1cc041f3d6fba0aed26f9ef659410c0051436816",
+          "observed_at": "2027-01-01T06:42:43.447517+00:00",
+          "record_sha256": "d3065d119c075ad2e61d4af4e93913715a2f5fdae1f46516fc0742e5a3567742",
+          "source_revision": "ec7b68e0b39c1ac18ad9ba92683165ca700d17ad",
+          "source_sha256": "b9e78bbcf0f9c562aa6837bef8d033af63094819656226887bc913aef7543727"
+        },
+        {
+          "batch": 2,
+          "lim_id": "LIM2.b2c8647d18c8d6a07923b1e7da169ceb.70616f8ad62fbf1e1658f4749f18b795.3a2fc321d83695f19a416a7dd81931f9abfe36d22944b820f18af38ad42ebfe2.5c199e7b87612ec44551e73a9a61ee86",
+          "observation_id": "8ddff500103ab040df92870ce15e67e07a0755ed9f012bc09d9dd02854d4ef0e",
+          "observed_at": "2027-01-01T06:42:43.497621+00:00",
+          "record_sha256": "9a40e8cefef58ac77ab5e887c95b62f2ce185c9e2d9ed65a2a4405c634ce7400",
+          "source_revision": "259ab9874bd7aa704fab7e2d764967e10af1c346",
+          "source_sha256": "b9e78bbcf0f9c562aa6837bef8d033af63094819656226887bc913aef7543727"
+        },
+        {
+          "batch": 3,
+          "lim_id": "LIM2.b2c8647d18c8d6a07923b1e7da169ceb.70616f8ad62fbf1e1658f4749f18b795.3a2fc321d83695f19a416a7dd81931f9abfe36d22944b820f18af38ad42ebfe2.c34fe2001c9529eee776a4d621fe3d81",
+          "observation_id": "934afeb6f92e601fa1ad9e36958c272a10887c88ee56afbfac35bcf659bc6ef6",
+          "observed_at": "2027-01-01T06:42:43.540914+00:00",
+          "record_sha256": "629038484b645ab039e3cd388af25aa087b0e6238f0fbbcbe657b767f6aae290",
+          "source_revision": "502cb0235b855c6120964a19e65ea8672a8dfc4d",
+          "source_sha256": "b9e78bbcf0f9c562aa6837bef8d033af63094819656226887bc913aef7543727"
+        },
+        {
+          "batch": 4,
+          "lim_id": "LIM2.b2c8647d18c8d6a07923b1e7da169ceb.70616f8ad62fbf1e1658f4749f18b795.3a2fc321d83695f19a416a7dd81931f9abfe36d22944b820f18af38ad42ebfe2.4acd47d4b143e55b2aa470dc6237e69c",
+          "observation_id": "7f9e530754d717ddbe8339827c11f43d0dd581d1525eb58a1e406a545b3b419c",
+          "observed_at": "2027-01-01T06:42:43.586189+00:00",
+          "record_sha256": "6544d66724ddfd94e83b04432b1fb5d55c26e900bf3946fb192e81d79c4a1651",
+          "source_revision": "62c7373ce941c4c755ebcf5468ea2ce5d371b474",
+          "source_sha256": "b9e78bbcf0f9c562aa6837bef8d033af63094819656226887bc913aef7543727"
+        },
+        {
+          "batch": 5,
+          "lim_id": "LIM2.b2c8647d18c8d6a07923b1e7da169ceb.70616f8ad62fbf1e1658f4749f18b795.3a2fc321d83695f19a416a7dd81931f9abfe36d22944b820f18af38ad42ebfe2.78c4e6c39ce3090c3e288f8b4d46a62e",
+          "observation_id": "2c40e3c72d9fc8104a3b84cf3599451bdbb70e76f9f9a066c7963c97ddeb9ce2",
+          "observed_at": "2027-01-01T06:42:43.632040+00:00",
+          "record_sha256": "deeb5308d59db3ef63437ba1d6e777479f6ac7088ce9d6464773d9bda18936ed",
+          "source_revision": "d4986773be600cfb8abe51e63eb91cc701b03b72",
+          "source_sha256": "b9e78bbcf0f9c562aa6837bef8d033af63094819656226887bc913aef7543727"
+        },
+        {
+          "batch": 6,
+          "lim_id": "LIM2.b2c8647d18c8d6a07923b1e7da169ceb.70616f8ad62fbf1e1658f4749f18b795.3a2fc321d83695f19a416a7dd81931f9abfe36d22944b820f18af38ad42ebfe2.f20511e31eee30569e1669c62c92a226",
+          "observation_id": "5bba5c02e0fdfbcb8304a52fb19360b4bf07dc2a9cd1359fb72c1f4adb36d774",
+          "observed_at": "2027-01-01T06:42:43.679423+00:00",
+          "record_sha256": "50cb8f83d8ea0ad0d241207645f079282d1678a26e2148d8a207640e32c468ae",
+          "source_revision": "362748d7b815edb985c4544b1772b0d0eea957c6",
+          "source_sha256": "b9e78bbcf0f9c562aa6837bef8d033af63094819656226887bc913aef7543727"
+        },
+        {
+          "batch": 7,
+          "lim_id": "LIM2.b2c8647d18c8d6a07923b1e7da169ceb.70616f8ad62fbf1e1658f4749f18b795.39fee9571cb17e42e8defc98117f09a813356e875c45a42dbae8de87431dcda2.1d6d282eb6f591ae1d220d3dd544d5e4",
+          "observation_id": "e0144ea6714208a5cd6670a84a59e53ead522c69862b1b1e12af0656f375dd29",
+          "observed_at": "2027-01-01T06:42:43.729085+00:00",
+          "record_sha256": "89d400368ca251ea1de5aebabc017cf993ebba5ab7c560b1e6877098f2b2e85c",
+          "source_revision": "a254fd24471d0eb1c7eeec5cebeef8c2de78e7bc",
+          "source_sha256": "46d7e03203562f9d9593fcc47343dbdd6f91fdd3aa92f259674643f41d765a6b"
+        }
+      ],
+      "id": "workflow-ci",
+      "status": "change_detected",
+      "timeline": [
+        {
+          "batch": 1,
+          "captured": true,
+          "changed": 0,
+          "distance": 0.0,
+          "gap": false,
+          "known": 4,
+          "observed_at": "2027-01-01T06:42:43.464213+00:00",
+          "total": 4
+        },
+        {
+          "batch": 2,
+          "captured": true,
+          "changed": 0,
+          "distance": 0.0,
+          "gap": false,
+          "known": 4,
+          "observed_at": "2027-01-01T06:42:43.512255+00:00",
+          "total": 4
+        },
+        {
+          "batch": 3,
+          "captured": true,
+          "changed": 0,
+          "distance": 0.0,
+          "gap": false,
+          "known": 4,
+          "observed_at": "2027-01-01T06:42:43.555884+00:00",
+          "total": 4
+        },
+        {
+          "batch": 4,
+          "captured": true,
+          "changed": 0,
+          "distance": 0.0,
+          "gap": false,
+          "known": 4,
+          "observed_at": "2027-01-01T06:42:43.601723+00:00",
+          "total": 4
+        },
+        {
+          "batch": 5,
+          "captured": true,
+          "changed": 0,
+          "distance": 0.0,
+          "gap": false,
+          "known": 4,
+          "observed_at": "2027-01-01T06:42:43.648598+00:00",
+          "total": 4
+        },
+        {
+          "batch": 6,
+          "captured": true,
+          "changed": 0,
+          "distance": 0.0,
+          "gap": false,
+          "known": 4,
+          "observed_at": "2027-01-01T06:42:43.695593+00:00",
+          "total": 4
+        },
+        {
+          "batch": 7,
+          "captured": true,
+          "changed": 1,
+          "distance": 0.25,
+          "gap": false,
+          "known": 4,
+          "observed_at": "2027-01-01T06:42:43.744418+00:00",
+          "total": 4
+        }
+      ]
+    },
+    {
+      "captures": [
+        {
+          "batch": 1,
+          "lim_id": "LIM2.21cda4e98b8aaf9a25fc0403e625ad31.79c43ca73da7481501e1a33ce2dd5932.2dba55b7b09d9e0483035818566a86ebb29f3aaf06284cd08a0c36164e6c8e62.70e83b7fc03e601f3c81c5041b0900d4",
+          "observation_id": "53c6f1540d34fed437b5b975c409ab20da8843e6da832287451cb58f2860bc4a",
+          "observed_at": "2027-01-01T06:42:43.464137+00:00",
+          "record_sha256": "d3065d119c075ad2e61d4af4e93913715a2f5fdae1f46516fc0742e5a3567742",
+          "source_revision": "ec7b68e0b39c1ac18ad9ba92683165ca700d17ad",
+          "source_sha256": "185609618a8a66094baeb467d4400da467b1c46415eb629395ba2c75542ee074"
+        },
+        {
+          "batch": 2,
+          "lim_id": "LIM2.21cda4e98b8aaf9a25fc0403e625ad31.79c43ca73da7481501e1a33ce2dd5932.2dba55b7b09d9e0483035818566a86ebb29f3aaf06284cd08a0c36164e6c8e62.aafe19a73cbe604c99432580b3dfaa01",
+          "observation_id": "63b830a7b40191f161e63c9298f65ddbd045dcfcea9f65723fe812c145470a5f",
+          "observed_at": "2027-01-01T06:42:43.512198+00:00",
+          "record_sha256": "9a40e8cefef58ac77ab5e887c95b62f2ce185c9e2d9ed65a2a4405c634ce7400",
+          "source_revision": "259ab9874bd7aa704fab7e2d764967e10af1c346",
+          "source_sha256": "185609618a8a66094baeb467d4400da467b1c46415eb629395ba2c75542ee074"
+        },
+        {
+          "batch": 3,
+          "lim_id": "LIM2.21cda4e98b8aaf9a25fc0403e625ad31.79c43ca73da7481501e1a33ce2dd5932.2dba55b7b09d9e0483035818566a86ebb29f3aaf06284cd08a0c36164e6c8e62.2ca6a0af7ef1b7f57085229504a916ee",
+          "observation_id": "dec53002251c4f1e8f850c32cc3c707562e3b21fabb9e65eb5eb65d8f0c834a1",
+          "observed_at": "2027-01-01T06:42:43.555829+00:00",
+          "record_sha256": "629038484b645ab039e3cd388af25aa087b0e6238f0fbbcbe657b767f6aae290",
+          "source_revision": "502cb0235b855c6120964a19e65ea8672a8dfc4d",
+          "source_sha256": "185609618a8a66094baeb467d4400da467b1c46415eb629395ba2c75542ee074"
+        },
+        {
+          "batch": 4,
+          "lim_id": "LIM2.21cda4e98b8aaf9a25fc0403e625ad31.79c43ca73da7481501e1a33ce2dd5932.2dba55b7b09d9e0483035818566a86ebb29f3aaf06284cd08a0c36164e6c8e62.eb369cc71e04d69a346644ca5f2d70df",
+          "observation_id": "0e9e80ad9767532432a97f55c0440d859be68030f4d2f8494ed5deabfc2007a9",
+          "observed_at": "2027-01-01T06:42:43.601668+00:00",
+          "record_sha256": "6544d66724ddfd94e83b04432b1fb5d55c26e900bf3946fb192e81d79c4a1651",
+          "source_revision": "62c7373ce941c4c755ebcf5468ea2ce5d371b474",
+          "source_sha256": "0cca401a59b16d5fd3e0bcf488352e49ed464c514e634e99b9a6af8e5b59abb4"
+        },
+        {
+          "batch": 5,
+          "lim_id": "LIM2.21cda4e98b8aaf9a25fc0403e625ad31.79c43ca73da7481501e1a33ce2dd5932.2dba55b7b09d9e0483035818566a86ebb29f3aaf06284cd08a0c36164e6c8e62.ee969451624b3cb0d40f5fa94265d022",
+          "observation_id": "94d689b6c7fa40b8422109d03e76eba74d6bd30195ff33bd7d4a7acefc6d17f4",
+          "observed_at": "2027-01-01T06:42:43.648515+00:00",
+          "record_sha256": "deeb5308d59db3ef63437ba1d6e777479f6ac7088ce9d6464773d9bda18936ed",
+          "source_revision": "d4986773be600cfb8abe51e63eb91cc701b03b72",
+          "source_sha256": "0cca401a59b16d5fd3e0bcf488352e49ed464c514e634e99b9a6af8e5b59abb4"
+        },
+        {
+          "batch": 6,
+          "lim_id": "LIM2.21cda4e98b8aaf9a25fc0403e625ad31.79c43ca73da7481501e1a33ce2dd5932.2dba55b7b09d9e0483035818566a86ebb29f3aaf06284cd08a0c36164e6c8e62.cb4bdbe432a566e10dec816c6430e53b",
+          "observation_id": "2d3091a91245668599b57fe24f8b2912011ffbc4152c828dc89e55810435ca79",
+          "observed_at": "2027-01-01T06:42:43.695455+00:00",
+          "record_sha256": "50cb8f83d8ea0ad0d241207645f079282d1678a26e2148d8a207640e32c468ae",
+          "source_revision": "362748d7b815edb985c4544b1772b0d0eea957c6",
+          "source_sha256": "0cca401a59b16d5fd3e0bcf488352e49ed464c514e634e99b9a6af8e5b59abb4"
+        },
+        {
+          "batch": 7,
+          "lim_id": "LIM2.21cda4e98b8aaf9a25fc0403e625ad31.79c43ca73da7481501e1a33ce2dd5932.2dba55b7b09d9e0483035818566a86ebb29f3aaf06284cd08a0c36164e6c8e62.b6f84e12129e2596467365f84e1e97f6",
+          "observation_id": "7d1f3a0d54e5ba8057b26f6a670ee35f3934e5887e39cb972e96ce1a7ed6c745",
+          "observed_at": "2027-01-01T06:42:43.744363+00:00",
+          "record_sha256": "89d400368ca251ea1de5aebabc017cf993ebba5ab7c560b1e6877098f2b2e85c",
+          "source_revision": "a254fd24471d0eb1c7eeec5cebeef8c2de78e7bc",
+          "source_sha256": "0cca401a59b16d5fd3e0bcf488352e49ed464c514e634e99b9a6af8e5b59abb4"
+        }
+      ],
+      "id": "workflow-lim-collect",
+      "status": "unchanged",
+      "timeline": [
+        {
+          "batch": 1,
+          "captured": true,
+          "changed": 0,
+          "distance": 0.0,
+          "gap": false,
+          "known": 4,
+          "observed_at": "2027-01-01T06:42:43.464213+00:00",
+          "total": 4
+        },
+        {
+          "batch": 2,
+          "captured": true,
+          "changed": 0,
+          "distance": 0.0,
+          "gap": false,
+          "known": 4,
+          "observed_at": "2027-01-01T06:42:43.512255+00:00",
+          "total": 4
+        },
+        {
+          "batch": 3,
+          "captured": true,
+          "changed": 0,
+          "distance": 0.0,
+          "gap": false,
+          "known": 4,
+          "observed_at": "2027-01-01T06:42:43.555884+00:00",
+          "total": 4
+        },
+        {
+          "batch": 4,
+          "captured": true,
+          "changed": 0,
+          "distance": 0.0,
+          "gap": false,
+          "known": 4,
+          "observed_at": "2027-01-01T06:42:43.601723+00:00",
+          "total": 4
+        },
+        {
+          "batch": 5,
+          "captured": true,
+          "changed": 0,
+          "distance": 0.0,
+          "gap": false,
+          "known": 4,
+          "observed_at": "2027-01-01T06:42:43.648598+00:00",
+          "total": 4
+        },
+        {
+          "batch": 6,
+          "captured": true,
+          "changed": 0,
+          "distance": 0.0,
+          "gap": false,
+          "known": 4,
+          "observed_at": "2027-01-01T06:42:43.695593+00:00",
+          "total": 4
+        },
+        {
+          "batch": 7,
+          "captured": true,
+          "changed": 0,
+          "distance": 0.0,
+          "gap": false,
+          "known": 4,
+          "observed_at": "2027-01-01T06:42:43.744418+00:00",
+          "total": 4
+        }
+      ]
+    }
+  ]
+}

@@ -1,4 +1,10 @@
-# LIM 0.2 product decisions
+# LIM product decisions
+
+## 0.3: repo-wide projects
+
+See [multi-source projects](MULTI_SOURCE.md): versioned batch ledger; known-manifest discovery and reviewed ecosystem profiles; local measured drift signal, evidence and opt-in release publication. The 0.2 decisions below describe the preserved v1 interface. Large-project scaling, independent usability and community integrations remain open tests.
+
+## 0.2: first-use workflow
 
 The goal is a first usable report within ten minutes, rather than a larger collection of algorithms.
 

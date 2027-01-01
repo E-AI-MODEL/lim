@@ -35,7 +35,7 @@ def pairs(items):
         result[k]=v
     return result
 
-def parse(raw,*,yaml_allowed=False):
+def parse(raw,*,yaml_allowed=False,yaml12=False):
     if len(raw)>MAX_SOURCE:raise ValueError("document too large")
     text=raw.decode("utf-8")
     try:
@@ -53,7 +53,8 @@ def parse(raw,*,yaml_allowed=False):
         return pairs([(loader.construct_object(k,deep=True),loader.construct_object(v,deep=True)) for k,v in node.value])
     Loader.add_constructor("tag:yaml.org,2002:map",mapping)
     # Strict timestamps remain strings; no YAML-specific Python date types.
-    Loader.yaml_implicit_resolvers={k:[(t,r) for t,r in rows if t!="tag:yaml.org,2002:timestamp"] for k,rows in yaml.SafeLoader.yaml_implicit_resolvers.items()}
+    Loader.yaml_implicit_resolvers={k:[(t,r) for t,r in rows if t!="tag:yaml.org,2002:timestamp" and (not yaml12 or t!="tag:yaml.org,2002:bool")] for k,rows in yaml.SafeLoader.yaml_implicit_resolvers.items()}
+    if yaml12:Loader.add_implicit_resolver("tag:yaml.org,2002:bool",re.compile(r"^(?:true|True|TRUE|false|False|FALSE)$"),list("tTfF"))
     return yaml.load(text,Loader=Loader)
 
 def strict_keys(obj,required,allowed=None):

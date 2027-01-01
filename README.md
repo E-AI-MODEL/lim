@@ -15,6 +15,25 @@ LIM is for developers, auditors and researchers who need reproducible evidence o
 
 **Choose a starting point.** [Your GitHub release](#1-github-release) · [Configuration](#2-configuration-drift) · [Audit evidence](#3-audit-evidence) · [Public research archive](#public-source-pipeline)
 
+## Observe drift across your project
+
+<p align="center"><img src="assets/lim-drift-signal.svg" alt="LIM measured drift: baseline comparison across seven public Git revisions, source distances and coverage" width="100%"></p>
+
+Real retrospective measurement across seven public LIM revisions: **2 of 12 comparable fields changed (16.7%)**. The revision-ordered line is not a live monitor or a claim of persistent drift. [Open the evidence](project-evidence/multi-public-revisions.json) · [Use this signal in your README](docs/MULTI_SOURCE.md#measured-change-signal).
+
+### Start with your own repository
+
+[Install the CLI](#quickstart) first, then in your existing Git checkout:
+
+```bash
+eai-lim project init --detect
+# Review the proposed source and field selections first.
+eai-lim project init --approve
+eai-lim project release --current v1.1.0 --previous v1.0.0
+```
+
+LIM detects known local manifests and proposes a config, without automatically admitting sources or reading their contents. One project can compare multiple reviewed sources using one chained ledger. [Multi-source setup and examples](docs/MULTI_SOURCE.md).
+
 ## Quickstart
 
 Python 3.11+; install once:
