@@ -28,7 +28,7 @@ Documentation = "https://github.com/E-AI-MODEL/lim/blob/main/docs/index.md"
 
 [tool.setuptools]
 packages = ["eai_lim"]
-py-modules = ["lim", "drift", "structural", "longitudinal", "observed_panel", "lim_vector", "coordinate_index", "semantic_registry", "semantic_adapter", "minilm_suggest", "ingestion"]
+py-modules = ["lim", "drift", "structural", "longitudinal", "observed_panel", "lim_vector", "coordinate_index", "semantic_registry", "semantic_adapter", "minilm_suggest", "ingestion", "public_panel"]
 
 [tool.setuptools.package-data]
 eai_lim = ["sources.json"]

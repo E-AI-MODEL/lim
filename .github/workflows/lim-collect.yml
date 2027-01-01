@@ -36,6 +36,7 @@ jobs:
           python3 ingestion.py --archive ../lim-data/archive collect > "$RUNNER_TEMP/lim-collection.json"
           python3 ingestion.py --archive ../lim-data/archive verify
           python3 ingestion.py --archive ../lim-data/archive rebuild --db "$RUNNER_TEMP/lim-index.sqlite"
+          python3 ingestion.py --archive ../lim-data/archive panel-report > "$RUNNER_TEMP/lim-panel-report.json"
       - name: Commit only verified append-only observation shards
         working-directory: lim-data
         run: |
@@ -68,6 +69,14 @@ jobs:
               print(f"Accepted {x['added']} new observations from {x['requests']} HTTP requests.",file=out)
               for src in x["sources"]:
                   print(f"- {src['source_id']}: {src['new_records']} records, {src['skipped_documents']} skipped, {src['failed_documents']} failed",file=out)
+          panel=pathlib.Path(os.environ["RUNNER_TEMP"])/"lim-panel-report.json"
+          if panel.exists():
+              value=json.loads(panel.read_text())
+              with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as out:
+                  print("## Repeat panels (published fields only)",file=out)
+                  for sid,row in value["sources"].items():
+                      print(f"- {sid}: {row['observations']} captures / {row['entities']} entities; {row['comparable_pairs']} consecutive pairs, {row['changed_pairs']} known changes, {row['gap_pairs']} gaps",file=out)
+              print(json.dumps({"repeat_panel":value},sort_keys=True))
           print(json.dumps(x,indent=2))
           if any(src["failed_documents"] for src in x["sources"]):
               raise SystemExit("Partial collection; see source counts. Valid observations, if any, were preserved.")
