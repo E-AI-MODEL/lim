@@ -25,7 +25,7 @@ exact and related-state search, research-specific comparison
 
 | Source | Evidence |
 |---|---|
-| Official checkout, setup-node, setup-python and upload-artifact release tags | Pinned public action metadata: declared runtime and entry point only |
+| Official checkout, setup-node, setup-python and upload-artifact release tags | Pinned public action metadata: declared runtime and file entry point only (reviewed legacy publish runner plugin mapped to runner-plugin, entry point unknown) |
 | Six npm packages: lodash, express, axios, three, ajv and prettier | Declared package metadata: stable version, dependency specifications, engines and install-script presence; no tarball or code download |
 | EAIwork public factory receipt branch | Claimed worker invocation metadata: task kind, worker, version, origin, receipt result, source/contract/attestation digests, timestamp |
 
