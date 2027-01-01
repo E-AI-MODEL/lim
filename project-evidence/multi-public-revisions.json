@@ -1,4 +1,5 @@
 {
+  "axis": "git_revision_order",
   "batches": 7,
   "classification_scope": "Known selected declared/observed fields only. Distance = changed / comparable baseline fields, not semantic distance or runtime proof.",
   "config_sha256": "4d4d5bc622da5d217593bd7d0b1215f03ce3ba141f356ab2445ca53ed1cdb710",

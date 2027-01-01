@@ -35,6 +35,7 @@ class MultiTests(unittest.TestCase):
             a=draft_config(root)
             self.assertTrue(a.exists());self.assertFalse((root/"lim.yaml").exists());self.assertFalse((root/".lim").exists())
             with self.assertRaises(FileExistsError):draft_config(root)
+            repo(root,"init")
             approve_config(root)
             self.assertIn(".lim/",(root/".gitignore").read_text())
             with self.assertRaises(ValueError):approve_config(root)
@@ -86,6 +87,48 @@ class MultiTests(unittest.TestCase):
             for _ in range(5):capture(p,".lim/history.jsonl",repo(root,"rev-parse","HEAD"))
             r=generate_report(p,".lim/history.jsonl",".lim/out")
             self.assertEqual(next(x for x in r["sources"] if x["id"]=="docker")["status"],"change_detected")
+    def test_malformed_workflow_preserves_healthy_sources(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);create_files(root);p=approve(root)
+            (root/".github/workflows/ci.yml").write_text("jobs: [broken")
+            batch=capture(p,".lim/history.jsonl")
+            self.assertEqual(batch["sources"]["workflow-ci"],{"status":"unavailable"})
+            self.assertEqual(batch["sources"]["npm"]["status"],"captured")
+            self.assertEqual(len([s for s in batch["sources"].values() if s["status"]=="captured"]),5)
+    def test_nested_config_uses_its_own_blob(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);repo(root,"init");repo(root,"config","user.email","lim@example.invalid");repo(root,"config","user.name","LIM")
+            nested=root/"service";nested.mkdir()
+            (root/"package.json").write_text('{"version":"root"}')
+            (nested/"package.json").write_text('{"version":"nested"}')
+            repo(root,"add",".");repo(root,"commit","-m","two manifests")
+            p=approve(nested,"git")
+            row=capture(p,".lim/ledger.jsonl")
+            obs=row["sources"]["npm"]["observation"]
+            self.assertEqual(obs["fields"]["declared/package-version"],"nested")
+            self.assertEqual(obs["source"],"git:service/package.json")
+            (root/"package.json").unlink();repo(root,"add","-u");repo(root,"commit","-m","remove root")
+            row=capture(p,".lim/ledger.jsonl")
+            self.assertEqual(row["sources"]["npm"]["observation"]["fields"]["declared/package-version"],"nested")
+            generate_report(p,".lim/ledger.jsonl",".lim/out")
+    def test_revisited_distinct_revision_not_counted(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);repo(root,"init");repo(root,"config","user.email","lim@example.invalid");repo(root,"config","user.name","LIM")
+            f=root/"package.json";refs=[]
+            for i in range(7):
+                f.write_text(json.dumps({"engines":{"node":">=20" if i<5 else ">=22"},"dependencies":{},"devDependencies":{},"version":"1.0.0","unused":i}))
+                repo(root,"add","package.json");repo(root,"commit","-m",str(i));refs.append(repo(root,"rev-parse","HEAD"))
+            p=approve(root,"git");c=json.loads(p.read_text());c["frequency"]="manual";p.write_text(json.dumps(c))
+            for rev in refs:capture(p,".lim/history.jsonl",rev)
+            result=generate_report(p,".lim/history.jsonl",".lim/out")
+            self.assertEqual(result["sources"][0]["status"],"change_detected")
+            before=(root/".lim/history.jsonl").read_bytes()
+            with self.assertRaisesRegex(ValueError,"revisited"):capture(p,".lim/history.jsonl",refs[5])
+            self.assertEqual((root/".lim/history.jsonl").read_bytes(),before)
+            result=generate_report(p,".lim/history.jsonl",".lim/out")
+            self.assertEqual(result["sources"][0]["status"],"change_detected")
+            self.assertIn("GIT REVISION ORDER",signal_svg(result))
+            self.assertIn("NOT PERSISTENT DRIFT",signal_svg(result))
     def test_tamper_and_contract_change_fail(self):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d);create_files(root);p=approve(root);capture(p,".lim/batch.jsonl")

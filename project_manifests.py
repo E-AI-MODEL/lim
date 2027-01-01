@@ -3,7 +3,7 @@ import re
 import tomllib
 from pathlib import Path
 from project_config import parse, strict_keys, bounded_read, relative_path, MAX_SOURCE
-from project_adapters import Capture, digest, repo_path, git, commit
+from project_adapters import Capture, digest, repo_path, git, commit, git_project_path
 
 # The fields are deliberately small: declared configuration, not runtime proof.
 FIELDS = {
@@ -130,11 +130,12 @@ class ManifestAdapter:
     def capture(self,root,source,ref=None):
         self.validate(source);path=source["path"]
         if self.mode=="git":
-            revision=commit(root,ref or "HEAD");loc=revision+":"+path
-            info=git(root,"ls-tree",revision,"--",path).decode("utf-8").split("\t",1)[0].split()
+            revision=commit(root,ref or "HEAD");path=git_project_path(root,path)
+            info=git(root,"ls-tree","--full-tree",revision,"--",path).decode("utf-8").split("\t",1)[0].split()
             if len(info)!=3 or info[0] not in ("100644","100755") or info[1]!="blob":raise ValueError("manifest is not a regular Git blob")
-            if int(git(root,"cat-file","-s",loc))>MAX_SOURCE:raise ValueError("manifest too large")
-            raw=git(root,"show",loc);kind="declared_version_configuration"
+            oid=info[2]
+            if int(git(root,"cat-file","-s",oid))>MAX_SOURCE:raise ValueError("manifest too large")
+            raw=git(root,"cat-file","blob",oid);kind="declared_version_configuration"
         else:
             if ref is not None:raise ValueError("local manifest cannot use git ref")
             raw=bounded_read(relative_path(root,path));revision=digest(raw);kind="declared_local_configuration"

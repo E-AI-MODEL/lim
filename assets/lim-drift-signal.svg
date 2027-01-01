@@ -9,8 +9,9 @@
 <text x="1040" y="46" text-anchor="end" fill="#a7b6c9" font-size="13">MEASURED 2027-01-01T06:42:43 UTC</text>
 <text x="1040" y="72" text-anchor="end" fill="#a7b6c9" font-size="14">CAPTURE SNAPSHOT</text>
 <line x1="40" y1="91" x2="1040" y2="91" stroke="#304556"/>
-<text x="40" y="122" fill="#a7b6c9" font-size="14">01 / MEASURED CHANGE OVER TIME</text>
+<text x="40" y="122" fill="#a7b6c9" font-size="14">01 / GIT REVISION ORDER</text>
 <text x="745" y="122" fill="#a7b6c9" font-size="14">02 / SOURCE DISTANCE</text>
+<text x="95" y="145" fill="#edf5fc" font-size="13">2/12 CHANGED · CHANGE SIGNAL · NOT PERSISTENT DRIFT</text>
 <circle cx="891" cy="284" r="55.2" fill="none" stroke="#304556" stroke-dasharray="3 4"/>
 <text x="897" y="241.8" font-size="10" fill="#a7b6c9">25</text>
 <circle cx="891" cy="284" r="73.5" fill="none" stroke="#304556" stroke-dasharray="3 4"/>
@@ -42,7 +43,7 @@
 <line x1="95" y1="164.0" x2="700" y2="164.0" stroke="#304556" stroke-dasharray="3 4"/>
 <text x="85" y="168.0" text-anchor="end" fill="#a7b6c9" font-size="11">100%</text>
 <circle cx="95.0" cy="421.0" r="5" fill="#61c5e0" stroke="#61c5e0" stroke-width="2"/>
-<text x="95.0" y="452" text-anchor="start" fill="#a7b6c9" font-size="11">BATCH 1</text>
+<text x="95.0" y="452" text-anchor="start" fill="#a7b6c9" font-size="11">REVISION 1</text>
 <line x1="95.0" y1="421.0" x2="195.8" y2="421.0" stroke="#61c5e0" stroke-width="2.5"/>
 <circle cx="195.8" cy="421.0" r="5" fill="#61c5e0" stroke="#61c5e0" stroke-width="2"/>
 <line x1="195.8" y1="421.0" x2="296.7" y2="421.0" stroke="#61c5e0" stroke-width="2.5"/>
@@ -55,7 +56,7 @@
 <circle cx="599.2" cy="421.0" r="5" fill="#61c5e0" stroke="#61c5e0" stroke-width="2"/>
 <line x1="599.2" y1="421.0" x2="700.0" y2="378.2" stroke="#61c5e0" stroke-width="2.5"/>
 <circle cx="700.0" cy="378.2" r="5" fill="#61c5e0" stroke="#61c5e0" stroke-width="2"/>
-<text x="700.0" y="452" text-anchor="end" fill="#a7b6c9" font-size="11">BATCH 7</text>
+<text x="700.0" y="452" text-anchor="end" fill="#a7b6c9" font-size="11">REVISION 7</text>
 <text x="95" y="476" fill="#a7b6c9" font-size="12">Open dots = partial · gaps not connected · coverage 12/12</text>
 <line x1="40" y1="488" x2="1040" y2="488" stroke="#304556"/>
 <text x="40" y="512" fill="#f0b765" font-size="14" font-weight="700">01</text>

@@ -53,6 +53,11 @@ def git(root,*args):
         if out.tell()>MAX_SOURCE:raise ValueError("Git object too large")
         out.seek(0);return out.read()
 
+def git_project_path(root,path):
+    """Config-relative path mapped to exact repository-root blob path."""
+    prefix=git(root,"rev-parse","--show-prefix").decode("utf-8").rstrip("\n")
+    return repo_path(prefix+repo_path(path))
+
 REF=re.compile(r"[A-Za-z0-9][A-Za-z0-9._/-]{0,255}\Z")
 def commit(root,ref):
     if not isinstance(ref,str) or not REF.fullmatch(ref) or ".." in ref or "//" in ref:raise ValueError("invalid Git ref")
@@ -85,10 +90,10 @@ class GitAdapter:
     def capture(self,root,source,ref=None):
         self.validate(source);rev=commit(root,ref or "HEAD")
         # Size checked before reading the blob. Commit and path are validated.
-        locator=rev+":"+source["path"]
+        full=git_project_path(root,source["path"]);locator=rev+":"+full
         if int(git(root,"cat-file","-s",locator))>MAX_SOURCE:raise ValueError("Git object too large")
         raw=git(root,"show",locator)
-        return evidence(raw,rev,"git:"+source["path"],"declared_version_configuration",yaml_allowed=Path(source["path"]).suffix.lower()!=".json")
+        return evidence(raw,rev,"git:"+full,"declared_version_configuration",yaml_allowed=Path(source["path"]).suffix.lower()!=".json")
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self,*args,**kwargs):return None

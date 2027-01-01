@@ -7,7 +7,7 @@ import re
 import tempfile
 from project_config import (MAX_CONFIG,bounded_read,parse,strict_keys,name,registry,relative_path,
                             field_key,typed,project_fields,canonical,hash_json)
-from project_adapters import get_adapter,commit,prior_tag,git,Capture
+from project_adapters import get_adapter,commit,prior_tag,git,Capture,git_project_path
 from project_store import capture_record, replay, now, ZERO, MAX_LEDGER, MAX_RECORDS
 from project_report import pair
 from longitudinal import classify_history
@@ -54,7 +54,11 @@ def load_multi(path):
             if any(v is None for v in vals.values()):raise ValueError("invalid expected value")
             b={"mode":"expectations","values":vals}
         else:raise ValueError("invalid baseline mode")
-        configs.append({"id":sid,"source":src,"registry":reg,"baseline":b,"adapter_version":adapter.version})
+        entry={"id":sid,"source":src,"registry":reg,"baseline":b,"adapter_version":adapter.version}
+        if src["adapter"] in ("git","git-manifest"):
+            full=git_project_path(root,src["path"])
+            if full!=src["path"]:entry["git_path"]=full
+        configs.append(entry)
     c={**c,"sources":sorted(configs,key=lambda s:s["id"])}
     if len(canonical(c).encode())>MAX_CONFIG:raise ValueError("effective contract exceeds size limit")
     return root,c,hash_json(c)
@@ -62,15 +66,15 @@ def load_multi(path):
 def source_contract(c,h,e):
     return {"project":c["project"]+":"+e["id"],"registry":e["registry"]},hash_json({"project":h,"source":e})
 
-def expected_origin(src):
-    kind=src["adapter"]
-    return ("git:" if kind in ("git","git-manifest") else "file:")+src["path"] if "path" in src else kind+":"+src["package"]
+def expected_origin(entry):
+    src=entry["source"];kind=src["adapter"]
+    return ("git:" if kind in ("git","git-manifest") else "file:")+entry.get("git_path",src["path"]) if "path" in src else kind+":"+src["package"]
 
 def verified_batches(path,c,h):
     path=Path(path);rows=[];prev=ZERO
     if not path.exists():return rows
     if path.is_symlink() or path.stat().st_size>MAX_LEDGER:raise ValueError("invalid or oversized project ledger")
-    byid={e["id"]:e for e in c["sources"]}
+    byid={e["id"]:e for e in c["sources"]};seen_revisions=set();last_rev=None
     with path.open("rb") as f:
         while raw:=f.readline(MAX_BATCH+1):
             if len(raw)>MAX_BATCH:raise ValueError("batch byte cap")
@@ -84,6 +88,9 @@ def verified_batches(path,c,h):
             has_git=any(e["source"]["adapter"] in ("git","git-manifest") for e in byid.values())
             rev=r["revision"]
             if has_git and (not isinstance(rev,str) or not re.fullmatch(r"[0-9a-f]{40,64}",rev)) or not has_git and rev is not None:raise ValueError("invalid batch revision")
+            if rev is not None:
+                if rev!=last_rev and rev in seen_revisions:raise ValueError("Git revision revisited; use a new history for nonchronological comparisons")
+                seen_revisions.add(rev);last_rev=rev
             for sid, value in r["sources"].items():
                 e=byid[sid];src=e["source"];a=get_adapter(src)
                 if value=={"status":"unavailable"}:continue
@@ -91,7 +98,7 @@ def verified_batches(path,c,h):
                 if value["status"]!="captured":raise ValueError("unknown source status")
                 obs=value["observation"];p,sh=source_contract(c,h,e)
                 if not isinstance(obs,dict) or not isinstance(obs.get("source_sha256"),str) or not HEX.fullmatch(obs["source_sha256"]):raise ValueError("invalid source evidence")
-                if obs.get("source")!=expected_origin(src):raise ValueError("source origin mismatch")
+                if obs.get("source")!=expected_origin(e):raise ValueError("source origin mismatch")
                 if src["adapter"] in ("git","git-manifest") and obs.get("source_revision")!=rev:raise ValueError("Git revision mismatch")
                 if src["adapter"] in ("file","file-manifest","oci") and obs.get("source_revision")!=obs["source_sha256"]:raise ValueError("file revision mismatch")
                 expected_kind={"git":"declared_version_configuration","git-manifest":"declared_version_configuration",
@@ -122,6 +129,10 @@ def capture_multi(path,ledger,ref=None):
         any_git=any(e["source"]["adapter"] in ("git","git-manifest") for e in c["sources"])
         if ref is not None and not any_git:raise ValueError("ref requires Git source")
         rev=commit(root,ref or "HEAD") if any_git else None
+        if rev is not None and rows and rows[-1]["revision"]!=rev:
+            if any(r["revision"]==rev for r in rows):raise ValueError("Git revision revisited; use a new history for nonchronological comparisons")
+            try:git(root,"merge-base","--is-ancestor",rows[-1]["revision"],rev)
+            except ValueError as exc:raise ValueError("Git history must advance to a descendant; use a separate ledger for branch comparisons") from exc
         values={}
         for e in c["sources"]:
             src=e["source"];a=get_adapter(src);config,ch=source_contract(c,h,e)
@@ -179,7 +190,11 @@ def report_multi(c,h,rows):
             if e["source"]["adapter"] in ("git","git-manifest"):
                 # Repeated reads of one immutable revision cannot inflate a drift window.
                 revisions=[v["source_revision"] if v else None for v in captures]
-                history=[value for i,value in enumerate(history) if i==0 or revisions[i] is None or revisions[i]!=revisions[i-1]]
+                seen=set();unique=[]
+                for revision,value in zip(revisions,history):
+                    if revision is None or revision not in seen:unique.append(value)
+                    if revision is not None:seen.add(revision)
+                history=unique
                 distinct_revisions=len({v for v in revisions if v is not None})
             pattern=classify_history(history) if not any(gaps) else "unknown"
             if distinct_revisions is not None and distinct_revisions<5 and pattern not in ("stable","unknown"):
@@ -197,7 +212,7 @@ def report_multi(c,h,rows):
                    "source_revision":v["source_revision"],"observation_id":v["observation_id"],"record_sha256":rows[i]["record_sha256"]} for i,v in enumerate(captures) if v]
         sources.append({"id":sid,"status":status,"timeline":timeline,"fields":details,"captures":evidence})
     return {"schema":"lim-project-report-v2","project":c["project"],"frequency":c["frequency"],"config_sha256":h,"batches":len(rows),
-            "latest_at":rows[-1]["observed_at"],"latest_batch_sha256":rows[-1]["record_sha256"],"sources":sources,
+            "axis":"git_revision_order" if all(e["source"]["adapter"] in ("git","git-manifest") for e in c["sources"]) else "capture_order","latest_at":rows[-1]["observed_at"],"latest_batch_sha256":rows[-1]["record_sha256"],"sources":sources,
             "classification_scope":"Known selected declared/observed fields only. Distance = changed / comparable baseline fields, not semantic distance or runtime proof."}
 
 def write_atomic(path,data):
@@ -247,7 +262,7 @@ def approve_config(root):
     proposal=root/"lim.proposed.json"
     if proposal.is_symlink():raise ValueError("refusing symlink proposal")
     _,reviewed,_=load_multi(proposal)  # validates source contracts without fetching or reading them
-    reviewed={**reviewed,"sources":[{k:v for k,v in entry.items() if k!="adapter_version"} for entry in reviewed["sources"]]}
+    reviewed={**reviewed,"sources":[{k:v for k,v in entry.items() if k not in ("adapter_version","git_path")} for entry in reviewed["sources"]]}
     dest=root/"lim.yaml";ignore=root/".gitignore"
     if dest.exists() or dest.is_symlink():raise ValueError("lim.yaml already exists")
     if ignore.is_symlink():raise ValueError("refusing symlink .gitignore")
