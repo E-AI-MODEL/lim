@@ -1,0 +1,5 @@
+{"schema":"lim-route-v1","id":"manual-swap-v1","steps":[
+  {"action":"choose","state":"es:en"},
+  {"action":"swap","state":"en:es"},
+  {"action":"swap","state":"es:en"}
+]}
