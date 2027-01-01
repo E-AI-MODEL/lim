@@ -41,8 +41,9 @@ def capture(path,ledger,ref=None):
     fields=project_fields(source.document,c["registry"])
     return append(local_output(root,ledger),h,capture_record(c,h,a,source,fields))
 
-def generate_report(path,ledger,out):
-    if is_multi(path):return generate_multi(path,ledger,out)
+def generate_report(path,ledger,out,goals=None):
+    if is_multi(path):return generate_multi(path,ledger,out,goals)
+    if goals is not None:raise ValueError("goal contracts require a lim-project-v2 configuration")
     root,c,h,a=load(path);rows=verify_ledger(local_output(root,ledger),h)
     # The ledger is the single durable store. Replay vectors in memory; report
     # exports carry identifiers/digests, not another database.
@@ -57,8 +58,9 @@ def generate_report(path,ledger,out):
         os.replace(temp,target)
     return result
 
-def release(path,ledger,out,current,previous=None):
-    if is_multi(path):return release_multi(path,ledger,out,current,previous)
+def release(path,ledger,out,current,previous=None,goals=None):
+    if is_multi(path):return release_multi(path,ledger,out,current,previous,goals)
+    if goals is not None:raise ValueError("goal contracts require a lim-project-v2 configuration")
     root,c,h,a=load(path)
     if not isinstance(a,GitAdapter) or c["frequency"]!="release":raise ValueError("release comparison requires Git adapter and release frequency")
     dest=local_output(root,ledger)
@@ -83,6 +85,7 @@ def main():
         x=sub.add_parser(cmd);x.add_argument("--config",default="lim.yaml");x.add_argument("--ledger",default=".lim/observations.jsonl")
         if cmd=="capture":x.add_argument("--ref")
         if cmd in ("report","release"):x.add_argument("--out",default=".lim/report")
+        if cmd in ("report","release","verify"):x.add_argument("--goals",help="Explicit reviewed goal contract relative to the project root (v2 only)")
         if cmd=="release":x.add_argument("--current",required=True);x.add_argument("--previous")
     args=p.parse_args()
     try:
@@ -97,14 +100,21 @@ def main():
         elif args.command=="capture":
             r=capture(args.config,args.ledger,args.ref);print(json.dumps({"batch_sha256":r["record_sha256"],"observed_at":r["observed_at"],"sources":{k:v["status"] for k,v in r["sources"].items()}} if "sources" in r else {"observation_id":r["observation_id"],"source_sha256":r["source_sha256"],"observed_at":r["observed_at"]}))
         elif args.command=="report":
-            r=generate_report(args.config,args.ledger,args.out);print(json.dumps(r.get("summary",{"sources":{s["id"]:s["status"] for s in r.get("sources",[])}}),sort_keys=True))
+            r=generate_report(args.config,args.ledger,args.out,args.goals);print(json.dumps(r.get("summary",{"sources":{s["id"]:s["status"] for s in r.get("sources",[])},"alignment":r.get("alignment",{}).get("status","not_assessed")}),sort_keys=True))
         elif args.command=="release":
-            r=release(args.config,args.ledger,args.out,args.current,args.previous);print(json.dumps(r.get("summary",{"sources":{s["id"]:s["status"] for s in r.get("sources",[])}}),sort_keys=True))
+            r=release(args.config,args.ledger,args.out,args.current,args.previous,args.goals);print(json.dumps(r.get("summary",{"sources":{s["id"]:s["status"] for s in r.get("sources",[])},"alignment":r.get("alignment",{}).get("status","not_assessed")}),sort_keys=True))
         else:
             if is_multi(args.config):
                 root,c,h=load_multi(args.config);rows=verified_batches(local_output(root,args.ledger),c,h)
-                if rows:report_multi(c,h,rows)
-                print(json.dumps({"verified_batches":len(rows),"replayed_records":sum(v["status"]=="captured" for r in rows for v in r["sources"].values())}));return
+                result=report_multi(c,h,rows) if rows else None
+                status="not_assessed"
+                if args.goals is not None:
+                    from project_alignment import load_goals,evaluate_alignment
+                    contract,goal_sha=load_goals(root,args.goals)
+                    if result is None:raise ValueError("capture project before evaluating goal contract")
+                    status=evaluate_alignment(c,h,rows,result,contract,goal_sha)["status"]
+                print(json.dumps({"verified_batches":len(rows),"replayed_records":sum(v["status"]=="captured" for r in rows for v in r["sources"].values()),"alignment":status}));return
+            if args.goals is not None:raise ValueError("goal contracts require a lim-project-v2 configuration")
             root,c,h,a=load(args.config);rows=verify_ledger(local_output(root,args.ledger),h);codes=replay(rows)
             if rows:make_report(c,h,rows,codes=codes)
             print(json.dumps({"verified_records":len(rows),"replayed_records":len(codes)}))

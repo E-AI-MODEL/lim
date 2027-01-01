@@ -58,6 +58,11 @@ class MultiTests(unittest.TestCase):
             self.assertEqual(len({v["lim_id"] for x in b["sources"] for v in x["captures"]}),30)
             root_xml=ElementTree.fromstring((root/".lim/out/signal.svg").read_text())
             self.assertTrue(root_xml.tag.endswith("svg"))
+            svg=(root/".lim/out/signal.svg").read_text()
+            self.assertIn("Retained change",svg)
+            self.assertNotIn("#ef7777",svg)
+            self.assertIn("Measured change, not a fault rating",svg)
+            self.assertIn("What changed (private report)",(root/".lim/out/report.md").read_text())
             raw=(root/".lim/batch.jsonl").read_text()
             self.assertNotIn("DO_NOT_RETAIN",raw);self.assertNotIn("not-executed",raw)
             self.assertEqual(len(list((root/".lim").glob("*.jsonl"))),1)
@@ -69,7 +74,7 @@ class MultiTests(unittest.TestCase):
             b=capture(p,".lim/batch.jsonl");self.assertEqual(b["sources"]["docker"],{"status":"unavailable"})
             r=generate_report(p,".lim/batch.jsonl",".lim/out");dock=next(s for s in r["sources"] if s["id"]=="docker")
             self.assertIsNone(dock["timeline"][-1]["distance"]);self.assertEqual(dock["status"],"unknown")
-            self.assertIn('url(#missing)',signal_svg(r));self.assertEqual(len(dock["captures"]),1)
+            self.assertIn('Incomplete data',signal_svg(r));self.assertEqual(len(dock["captures"]),1)
     def test_revisions_same_for_all_sources(self):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d);create_files(root);repo(root,"init");repo(root,"config","user.email","lim@example.invalid");repo(root,"config","user.name","LIM");repo(root,"add",".");repo(root,"commit","-m","base");repo(root,"tag","v1.0.0")
@@ -128,7 +133,8 @@ class MultiTests(unittest.TestCase):
             result=generate_report(p,".lim/history.jsonl",".lim/out")
             self.assertEqual(result["sources"][0]["status"],"change_detected")
             self.assertIn("GIT REVISION ORDER",signal_svg(result))
-            self.assertIn("NOT PERSISTENT DRIFT",signal_svg(result))
+            self.assertIn("Measured change, not a fault rating",signal_svg(result))
+            self.assertIn("Change observed",signal_svg(result))
     def test_tamper_and_contract_change_fail(self):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d);create_files(root);p=approve(root);capture(p,".lim/batch.jsonl")

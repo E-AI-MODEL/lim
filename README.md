@@ -17,7 +17,7 @@ LIM is for developers, auditors and researchers who need reproducible evidence o
 
 ## Observe drift across your project
 
-<p align="center"><img src="assets/lim-drift-signal.svg" alt="LIM measured drift: baseline comparison across seven public Git revisions, source distances and coverage" width="100%"></p>
+<p align="center"><img src="assets/lim-drift-signal.svg" alt="LIM measured drift: baseline comparison across seven public Git revisions, per-source change counts and coverage" width="100%"></p>
 
 Real retrospective measurement across seven public LIM revisions: **2 of 12 comparable fields changed (16.7%)**. The revision-ordered line is not a live monitor or a claim of persistent drift. [Open the evidence](project-evidence/multi-public-revisions.json) · [Use this signal in your README](docs/MULTI_SOURCE.md#measured-change-signal).
 
@@ -33,6 +33,16 @@ eai-lim project release --current v1.1.0 --previous v1.0.0
 ```
 
 LIM detects known local manifests and proposes a config, without automatically admitting sources or reading their contents. One project can compare multiple reviewed sources using one chained ledger. [Multi-source setup and examples](docs/MULTI_SOURCE.md).
+
+## Does the arrangement still support the goal?
+
+A retained change is not necessarily a problem. [Goal alignment](docs/ALIGNMENT.md) evaluates explicit, versioned criteria against verified observations, separately from drift:
+
+- met, unmet or unknown per criterion;
+- evidence type and exact LIM2 identity where available;
+- improved or regressed criterion relative to the baseline, without rewriting the ledger.
+
+An unmeasured runtime criterion stays unknown rather than turning a configuration check into proof of success.
 
 ## Quickstart
 

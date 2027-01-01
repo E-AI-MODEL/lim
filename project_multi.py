@@ -222,8 +222,12 @@ def write_atomic(path,data):
     try:os.replace(tmp,path)
     finally:tmp.unlink(missing_ok=True)
 
-def generate_multi(path,ledger,out):
+def generate_multi(path,ledger,out,goals=None):
     root,c,h=load_multi(path);rows=verified_batches(relative_path(root,ledger,exist=False),c,h);result=report_multi(c,h,rows)
+    if goals is not None:
+        from project_alignment import load_goals,evaluate_alignment
+        contract,goal_sha=load_goals(root,goals)
+        result["alignment"]=evaluate_alignment(c,h,rows,result,contract,goal_sha)
     dest=relative_path(root,out,exist=False);dest.mkdir(parents=True,exist_ok=True)
     from project_signal import report_markdown,signal_svg
     write_atomic(dest/"report.json",json.dumps(result,indent=2,ensure_ascii=False,sort_keys=True)+"\n")
@@ -231,9 +235,12 @@ def generate_multi(path,ledger,out):
     write_atomic(dest/"signal.svg",signal_svg(result))
     return result
 
-def release_multi(path,ledger,out,current,previous=None):
+def release_multi(path,ledger,out,current,previous=None,goals=None):
     root,c,h=load_multi(path)
     if c["frequency"]!="release":raise ValueError("release comparison requires release frequency")
+    if goals is not None:
+        from project_alignment import load_goals
+        load_goals(root,goals)
     if relative_path(root,ledger,exist=False).exists():raise ValueError("release needs a fresh ledger")
     current=commit(root,current)
     if previous is None:previous,_=prior_tag(root,current)
@@ -242,7 +249,7 @@ def release_multi(path,ledger,out,current,previous=None):
     if previous:
         git(root,"merge-base","--is-ancestor",previous,current);capture_multi(path,ledger,previous)
     capture_multi(path,ledger,current)
-    return generate_multi(path,ledger,out)
+    return generate_multi(path,ledger,out,goals)
 
 def draft_config(root,mode="git"):
     root=Path(root).resolve()

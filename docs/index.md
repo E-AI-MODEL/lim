@@ -18,3 +18,5 @@ Begin with [the README](../README.md) or inspect the live [observation archive](
 Use the stated source and code revision when reproducing a historical result. No result is a certification of a third-party system.
 
 - [Multi-source projects and measured README signal](MULTI_SOURCE.md)
+
+- [Goal alignment: explicit criteria and evidence](ALIGNMENT.md)

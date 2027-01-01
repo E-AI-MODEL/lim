@@ -5,6 +5,10 @@ inputs:
     description: Relative path to reviewed lim.yaml in the checked-out project.
     required: false
     default: lim.yaml
+  goals:
+    description: Optional reviewed goal contract relative to the project configuration directory (v2 only).
+    required: false
+    default: ''
   current:
     description: Exact current Git ref (usually the published release tag).
     required: true
@@ -26,6 +30,7 @@ runs:
         LIM_CONFIG: ${{ inputs.config }}
         LIM_CURRENT: ${{ inputs.current }}
         LIM_PREVIOUS: ${{ inputs.previous }}
+        LIM_GOALS: ${{ inputs.goals }}
       run: |
         set -euo pipefail
         cd "$GITHUB_ACTION_PATH"
@@ -39,6 +44,7 @@ runs:
         id="lim-release-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-$slot"
         args=(project release --config "$config" --current "$LIM_CURRENT" --ledger ".lim/$id.jsonl" --out ".lim/$id")
         if [[ -n "$LIM_PREVIOUS" ]]; then args+=(--previous "$LIM_PREVIOUS"); fi
+        if [[ -n "$LIM_GOALS" ]]; then args+=(--goals "$LIM_GOALS"); fi
         "$venv/bin/python" -m eai_lim "${args[@]}"
         path="$(dirname "$config")/.lim/$id"
         printf 'report-dir=%s\n' "$path" >> "$GITHUB_OUTPUT"
