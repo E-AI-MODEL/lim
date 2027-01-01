@@ -1,0 +1,6 @@
+{"schema":"lim-field-registry-v1","version":"npm-package-v1","adapter":"npm","fields":[
+ {"id":"version","path":["version"],"type":"string","layer":"declared"},
+ {"id":"node-runtime-range","path":["node_engine"],"type":"string","layer":"declared"},
+ {"id":"dependencies","path":["dependencies"],"type":"string_map","layer":"declared"},
+ {"id":"install-script","path":["install_script"],"type":"boolean","layer":"declared"}
+]}

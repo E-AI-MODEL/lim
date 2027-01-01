@@ -1,0 +1,43 @@
+{
+  "durable_database_count": 0,
+  "elapsed_seconds_after_install": 1.4,
+  "method": "automated clean-wheel synthetic demo; installed package, excludes installation and reading time; no independent user timing",
+  "results": {
+    "audit-demo": {
+      "capture_count": 2,
+      "evidence_kind": "declared_local_configuration",
+      "observations": 2,
+      "summary": {
+        "baseline_established": 0,
+        "changed": 1,
+        "not_in_baseline": 0,
+        "unchanged": 2,
+        "unknown": 0
+      }
+    },
+    "configuration-demo": {
+      "capture_count": 2,
+      "evidence_kind": "declared_local_configuration",
+      "observations": 2,
+      "summary": {
+        "baseline_established": 0,
+        "changed": 1,
+        "not_in_baseline": 0,
+        "unchanged": 2,
+        "unknown": 0
+      }
+    },
+    "release-demo": {
+      "capture_count": 2,
+      "evidence_kind": "declared_version_configuration",
+      "observations": 2,
+      "summary": {
+        "baseline_established": 0,
+        "changed": 1,
+        "not_in_baseline": 0,
+        "unchanged": 2,
+        "unknown": 0
+      }
+    }
+  }
+}

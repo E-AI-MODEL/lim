@@ -21,3 +21,9 @@ python -m eai_lim --help
 ```
 
 See the relevant repeatable benchmarks in [docs](docs/index.md). Report exact data counts and timing methodology. Failed or null results belong in the evidence. Model suggestions remain unverified until explicitly reviewed.
+
+## Project adapter SDK
+
+Use the static `Adapter` protocol in [project_adapters.py](project_adapters.py). A new adapter requires an explicit source/field contract, provenance and bounded acquisition, positive/unknown/conflict tests, and a versioned registry example. Review source rights and data exposure. Do not introduce executable generated code, arbitrary network destinations or automatic community-plugin loading.
+
+Run `bash examples/run-quickstarts.sh` after installing the optional config extra, and verify that each report is generated and its transient packed index replays correctly. See [product decisions](docs/ROADMAP.md).

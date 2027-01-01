@@ -1,0 +1,13 @@
+schema: lim-project-v1
+project: example-control-evidence
+source:
+  adapter: file
+  path: controls.json
+registry: registry.json
+frequency: manual
+baseline:
+  mode: expectations
+  values:
+    declared/audit-logging: true
+    declared/retention-days: 30
+    declared/external-sharing: false

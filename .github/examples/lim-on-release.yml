@@ -1,0 +1,37 @@
+# Copy to .github/workflows/lim-on-release.yml in your own repository.
+name: LIM release observation
+"on":
+  release:
+    types: [published]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8
+        with:
+          ref: ${{ github.event.release.tag_name }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: E-AI-MODEL/lim@v0.2.0
+        id: lim
+        with:
+          current: ${{ github.event.release.tag_name }}
+          config: lim.yaml
+      # Retain reports only in a private repository by default. Deliberately
+      # opt in on a public repo only when all selected data may be published.
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: github.event.repository.private == true
+        with:
+          name: lim-release-report
+          path: ${{ steps.lim.outputs.report-dir }}
+          retention-days: 7
+      - shell: bash
+        env:
+          LIM_REPORT: ${{ steps.lim.outputs.report-dir }}
+        run: |
+          test -s "$LIM_REPORT/report.json"
+          # Write only aggregate counts, never selected private field values.
+          python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["summary"])' "$LIM_REPORT/report.json"

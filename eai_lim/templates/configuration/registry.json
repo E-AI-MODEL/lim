@@ -1,0 +1,10 @@
+{
+  "schema": "lim-field-registry-v1",
+  "version": "example-app-v1",
+  "adapter": "file",
+  "fields": [
+    {"id":"feature-enabled","path":["features","enabled"],"type":"boolean","layer":"declared"},
+    {"id":"logging-level","path":["logging","level"],"type":"string","layer":"declared"},
+    {"id":"retention-days","path":["retentionDays"],"type":"integer","layer":"declared"}
+  ]
+}

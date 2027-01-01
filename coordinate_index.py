@@ -97,6 +97,34 @@ class CoordinateIndex:
                 sum(sys.getsizeof(k)+sys.getsizeof(v) for k,v in self.field_masks.items()))
 
 
+
+def exact_fallback(store,cluster,*,required_fields=(),min_similarity=0.0,limit=10):
+    """Bound-independent packed state scan, applying required fields before top-k."""
+    vals=parse_code(cluster)
+    if len(vals)!=3 or not 0<=min_similarity<=1 or not 1<=limit<=10000:raise ValueError("invalid fallback query")
+    if not isinstance(required_fields,(tuple,list)) or any(not isinstance(f,str) or not f for f in required_fields):raise ValueError("required fields must be explicit field names")
+    row=store.db.execute("""SELECT st.id,series_id,known_count,s.scope,s.method,LENGTH(st.vector)/4
+            FROM state st JOIN series s ON s.id=st.series_id
+            WHERE s.scope_id=? AND s.method_id=? AND st.fingerprint=?""",vals).fetchone()
+    if not row:raise IndexUnavailable("unknown cluster")
+    state,sid,n,scope,method,fields=row
+    tokens=dict(store.db.execute("""SELECT t.field,t.id FROM posting p JOIN token t ON t.id=p.token_id WHERE p.state_id=?""",(state,)))
+    if len(tokens)!=n:raise IndexUnavailable("inconsistent query state")
+    fields_required=sorted(set(required_fields))
+    if any(f not in tokens for f in fields_required):return {"status":"unknown_required_field","results":[],"required_fields":fields_required}
+    if not n:return {"status":"no_known_fields","results":[],"required_fields":[]}
+    required={tokens[f] for f in fields_required};known=set(tokens.values());prefix=code(scope,method)+"."
+    def candidates():
+        for fp,raw,candidate_known in store.db.execute("SELECT fingerprint,vector,known_count FROM state WHERE series_id=?",(sid,)):
+            all_ids=set(decode_ids(raw))
+            if not required<=all_ids:continue
+            shared=len(known & all_ids)
+            if not shared:continue
+            score=shared/(n+candidate_known-shared)
+            if score>=min_similarity:yield (-score,prefix+fp.hex(),shared,candidate_known,len(all_ids))
+    results=[{"cluster":cid,"similarity":-score,"shared_known":shared,"query_known":n,"candidate_known":m,"query_fields":fields,"candidate_fields":total} for score,cid,shared,m,total in heapq.nsmallest(limit,candidates())]
+    return {"status":"observed","results":results,"required_fields":fields_required}
+
 def main():
     """Batch query entrypoint; one index build per comparable series."""
     import argparse,json
@@ -109,12 +137,16 @@ def main():
     try:
         try:index=CoordinateIndex(store,args.series)
         except IndexUnavailable as e:
-            parser.exit(2,f"Unavailable: {e}\n")
+            if str(e) not in ("series exceeds coordinate cache bound","too many field tokens"):parser.exit(2,f"Unavailable: {e}\n")
+            index=None
         for line in sys.stdin:
             try:
                 payload=json.loads(line)
-                result=index.search(payload["cluster"],required_fields=payload.get("required_fields",[]),
-                                    min_similarity=payload.get("min_similarity",0.0),limit=payload.get("limit",10))
+                cluster=payload["cluster"]
+                if not cluster.startswith(args.series+"."):raise ValueError("cluster outside indexed scope")
+                query=index.search if index is not None else lambda c,**kw:exact_fallback(store,c,**kw)
+                result=query(cluster,required_fields=payload.get("required_fields",[]),min_similarity=payload.get("min_similarity",0.0),limit=payload.get("limit",10))
+                result["search_path"]="coordinate-cache" if index is not None else "packed-exact-fallback"
             except (KeyError,ValueError,TypeError) as e:
                 result={"status":"invalid_or_unavailable","message":str(e),"results":[]}
             print(json.dumps(result,sort_keys=True))

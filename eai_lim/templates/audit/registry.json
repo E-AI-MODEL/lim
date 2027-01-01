@@ -1,0 +1,10 @@
+{
+  "schema": "lim-field-registry-v1",
+  "version": "example-controls-v1",
+  "adapter": "file",
+  "fields": [
+    {"id":"audit-logging","path":["auditLogging"],"type":"boolean","layer":"declared"},
+    {"id":"retention-days","path":["retentionDays"],"type":"integer","layer":"declared"},
+    {"id":"external-sharing","path":["externalSharing"],"type":"boolean","layer":"declared"}
+  ]
+}

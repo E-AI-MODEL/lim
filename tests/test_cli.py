@@ -8,7 +8,7 @@ class PublicInterface(unittest.TestCase):
         r=subprocess.run([sys.executable,"-m","eai_lim","--version"],capture_output=True,text=True,check=True)
         self.assertEqual(r.stdout.strip(),__version__)
     def test_commands(self):
-        for command in ["vector","coordinates","semantics","suggest","ingest"]:
+        for command in ["project","vector","coordinates","semantics","suggest","ingest"]:
             r=subprocess.run([sys.executable,"-m","eai_lim",command,"--help"],capture_output=True,text=True)
             self.assertEqual(r.returncode,0)
         self.assertTrue(VectorStore and CoordinateIndex and Archive)

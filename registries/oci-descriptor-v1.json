@@ -1,0 +1,5 @@
+{"schema":"lim-field-registry-v1","version":"oci-descriptor-v1","adapter":"oci","fields":[
+ {"id":"image-digest","path":["digest"],"type":"digest","layer":"declared"},
+ {"id":"descriptor-size","path":["size"],"type":"integer","layer":"declared"},
+ {"id":"media-type","path":["mediaType"],"type":"string","layer":"declared"}
+]}

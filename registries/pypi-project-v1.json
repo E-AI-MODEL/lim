@@ -1,0 +1,6 @@
+{"schema":"lim-field-registry-v1","version":"pypi-project-v1","adapter":"pypi","fields":[
+ {"id":"version","path":["version"],"type":"string","layer":"declared"},
+ {"id":"python-requirement","path":["requires_python"],"type":"string","layer":"declared"},
+ {"id":"distribution-count","path":["file_count"],"type":"integer","layer":"declared"},
+ {"id":"distribution-digests","path":["distribution_sha256"],"type":"string_set","layer":"declared"}
+]}

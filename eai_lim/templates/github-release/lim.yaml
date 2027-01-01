@@ -1,0 +1,9 @@
+schema: lim-project-v1
+project: my-release
+source:
+  adapter: git
+  path: package.json
+registry: registry.json
+frequency: release
+baseline:
+  mode: first_capture

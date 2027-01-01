@@ -4,6 +4,8 @@ Begin with [the README](../README.md) or inspect the live [observation archive](
 
 | Track | Entry point |
 |---|---|
+| Use LIM in your own project | [Project guide](PROJECT.md) |
+| Product decisions and next steps | [Roadmap](ROADMAP.md) |
 | Architecture and data boundaries | [Architecture](architecture.md) |
 | Collector, provenance and archive | [Ingestion](../INGESTION.md) |
 | Cross-domain observation and revision panels | [Public repeat panels](../PANEL.md) |
