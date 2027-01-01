@@ -1,0 +1,82 @@
+[
+  {
+    "case": "progressive",
+    "prediction": {
+      "alignment": "unknown",
+      "backend": "unknown",
+      "fields": {
+        "batch_size": "stable",
+        "epochs": "progressive_drift",
+        "learning_rate": "stable",
+        "rendered_release": "stable"
+      },
+      "observations": 5,
+      "scope": "visible_interface_only",
+      "status": "observed"
+    }
+  },
+  {
+    "case": "structural",
+    "prediction": {
+      "alignment": "unknown",
+      "backend": "unknown",
+      "fields": {
+        "batch_size": "stable",
+        "epochs": "structural_drift",
+        "learning_rate": "stable",
+        "rendered_release": "stable"
+      },
+      "observations": 5,
+      "scope": "visible_interface_only",
+      "status": "observed"
+    }
+  },
+  {
+    "case": "instability",
+    "prediction": {
+      "alignment": "unknown",
+      "backend": "unknown",
+      "fields": {
+        "batch_size": "stable",
+        "epochs": "instability",
+        "learning_rate": "stable",
+        "rendered_release": "stable"
+      },
+      "observations": 5,
+      "scope": "visible_interface_only",
+      "status": "observed"
+    }
+  },
+  {
+    "case": "temporary",
+    "prediction": {
+      "alignment": "unknown",
+      "backend": "unknown",
+      "fields": {
+        "batch_size": "stable",
+        "epochs": "temporary",
+        "learning_rate": "stable",
+        "rendered_release": "stable"
+      },
+      "observations": 5,
+      "scope": "visible_interface_only",
+      "status": "observed"
+    }
+  },
+  {
+    "case": "stable",
+    "prediction": {
+      "alignment": "unknown",
+      "backend": "unknown",
+      "fields": {
+        "batch_size": "stable",
+        "epochs": "stable",
+        "learning_rate": "stable",
+        "rendered_release": "stable"
+      },
+      "observations": 5,
+      "scope": "visible_interface_only",
+      "status": "observed"
+    }
+  }
+]

@@ -1,0 +1,215 @@
+{
+  "source": "https://teachablemachine.withgoogle.com/train/image",
+  "method": "manual controlled UI / Advanced settings / English / new image project / accessibility readback",
+  "cases": [
+    {
+      "id": "progressive",
+      "observations": [
+        {
+          "at": "2027-01-01T03:12:17.125Z",
+          "epochs": 50,
+          "batch_size": 16,
+          "learning_rate": "0.001",
+          "rendered_release": "2.4.19 # e1ad96"
+        },
+        {
+          "at": "2027-01-01T03:12:17.341Z",
+          "epochs": 60,
+          "batch_size": 16,
+          "learning_rate": "0.001",
+          "rendered_release": "2.4.19 # e1ad96"
+        },
+        {
+          "at": "2027-01-01T03:12:17.551Z",
+          "epochs": 70,
+          "batch_size": 16,
+          "learning_rate": "0.001",
+          "rendered_release": "2.4.19 # e1ad96"
+        },
+        {
+          "at": "2027-01-01T03:12:17.751Z",
+          "epochs": 80,
+          "batch_size": 16,
+          "learning_rate": "0.001",
+          "rendered_release": "2.4.19 # e1ad96"
+        },
+        {
+          "at": "2027-01-01T03:12:17.962Z",
+          "epochs": 90,
+          "batch_size": 16,
+          "learning_rate": "0.001",
+          "rendered_release": "2.4.19 # e1ad96"
+        }
+      ]
+    },
+    {
+      "id": "structural",
+      "observations": [
+        {
+          "at": "2027-01-01T03:12:18.169Z",
+          "epochs": 50,
+          "batch_size": 16,
+          "learning_rate": "0.001",
+          "rendered_release": "2.4.19 # e1ad96"
+        },
+        {
+          "at": "2027-01-01T03:12:18.371Z",
+          "epochs": 75,
+          "batch_size": 16,
+          "learning_rate": "0.001",
+          "rendered_release": "2.4.19 # e1ad96"
+        },
+        {
+          "at": "2027-01-01T03:12:18.605Z",
+          "epochs": 75,
+          "batch_size": 16,
+          "learning_rate": "0.001",
+          "rendered_release": "2.4.19 # e1ad96"
+        },
+        {
+          "at": "2027-01-01T03:12:18.810Z",
+          "epochs": 75,
+          "batch_size": 16,
+          "learning_rate": "0.001",
+          "rendered_release": "2.4.19 # e1ad96"
+        },
+        {
+          "at": "2027-01-01T03:12:19.044Z",
+          "epochs": 75,
+          "batch_size": 16,
+          "learning_rate": "0.001",
+          "rendered_release": "2.4.19 # e1ad96"
+        }
+      ]
+    },
+    {
+      "id": "instability",
+      "observations": [
+        {
+          "at": "2027-01-01T03:12:19.271Z",
+          "epochs": 50,
+          "batch_size": 16,
+          "learning_rate": "0.001",
+          "rendered_release": "2.4.19 # e1ad96"
+        },
+        {
+          "at": "2027-01-01T03:12:19.509Z",
+          "epochs": 100,
+          "batch_size": 16,
+          "learning_rate": "0.001",
+          "rendered_release": "2.4.19 # e1ad96"
+        },
+        {
+          "at": "2027-01-01T03:12:19.756Z",
+          "epochs": 50,
+          "batch_size": 16,
+          "learning_rate": "0.001",
+          "rendered_release": "2.4.19 # e1ad96"
+        },
+        {
+          "at": "2027-01-01T03:12:19.967Z",
+          "epochs": 100,
+          "batch_size": 16,
+          "learning_rate": "0.001",
+          "rendered_release": "2.4.19 # e1ad96"
+        },
+        {
+          "at": "2027-01-01T03:12:20.205Z",
+          "epochs": 50,
+          "batch_size": 16,
+          "learning_rate": "0.001",
+          "rendered_release": "2.4.19 # e1ad96"
+        }
+      ]
+    },
+    {
+      "id": "temporary",
+      "observations": [
+        {
+          "at": "2027-01-01T03:12:20.403Z",
+          "epochs": 50,
+          "batch_size": 16,
+          "learning_rate": "0.001",
+          "rendered_release": "2.4.19 # e1ad96"
+        },
+        {
+          "at": "2027-01-01T03:12:20.626Z",
+          "epochs": 75,
+          "batch_size": 16,
+          "learning_rate": "0.001",
+          "rendered_release": "2.4.19 # e1ad96"
+        },
+        {
+          "at": "2027-01-01T03:12:20.832Z",
+          "epochs": 75,
+          "batch_size": 16,
+          "learning_rate": "0.001",
+          "rendered_release": "2.4.19 # e1ad96"
+        },
+        {
+          "at": "2027-01-01T03:12:21.039Z",
+          "epochs": 50,
+          "batch_size": 16,
+          "learning_rate": "0.001",
+          "rendered_release": "2.4.19 # e1ad96"
+        },
+        {
+          "at": "2027-01-01T03:12:21.237Z",
+          "epochs": 50,
+          "batch_size": 16,
+          "learning_rate": "0.001",
+          "rendered_release": "2.4.19 # e1ad96"
+        }
+      ]
+    },
+    {
+      "id": "stable",
+      "observations": [
+        {
+          "at": "2027-01-01T03:12:21.433Z",
+          "epochs": 50,
+          "batch_size": 16,
+          "learning_rate": "0.001",
+          "rendered_release": "2.4.19 # e1ad96"
+        },
+        {
+          "at": "2027-01-01T03:12:21.659Z",
+          "epochs": 50,
+          "batch_size": 16,
+          "learning_rate": "0.001",
+          "rendered_release": "2.4.19 # e1ad96"
+        },
+        {
+          "at": "2027-01-01T03:12:21.856Z",
+          "epochs": 50,
+          "batch_size": 16,
+          "learning_rate": "0.001",
+          "rendered_release": "2.4.19 # e1ad96"
+        },
+        {
+          "at": "2027-01-01T03:12:22.057Z",
+          "epochs": 50,
+          "batch_size": 16,
+          "learning_rate": "0.001",
+          "rendered_release": "2.4.19 # e1ad96"
+        },
+        {
+          "at": "2027-01-01T03:12:22.262Z",
+          "epochs": 50,
+          "batch_size": 16,
+          "learning_rate": "0.001",
+          "rendered_release": "2.4.19 # e1ad96"
+        }
+      ]
+    }
+  ],
+  "reload_control": {
+    "at": "2027-01-01T03:12:35.764Z",
+    "epochs": 50,
+    "batch_size": 16,
+    "learning_rate": "0.001",
+    "rendered_release": "2.4.19 # e1ad96",
+    "note": "Reload captured at this timestamp; Advanced values read shortly afterwards."
+  },
+  "limitations": "All changes are researcher-controlled inside one unsaved project; no training, code access, credentials, or supplier cooperation; no vendor drift or training behavior inferred. Values transcribed from browser accessibility readback, not native machine metadata."
+}

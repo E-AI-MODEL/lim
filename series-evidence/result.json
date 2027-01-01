@@ -1,0 +1,64 @@
+{
+  "cases": 100,
+  "confusion": [
+    {
+      "actual": "instability",
+      "count": 15,
+      "expected": "instability"
+    },
+    {
+      "actual": "progressive_drift",
+      "count": 15,
+      "expected": "progressive_drift"
+    },
+    {
+      "actual": "signal",
+      "count": 5,
+      "expected": "signal"
+    },
+    {
+      "actual": "stable",
+      "count": 15,
+      "expected": "stable"
+    },
+    {
+      "actual": "structural_drift",
+      "count": 30,
+      "expected": "structural_drift"
+    },
+    {
+      "actual": "temporary",
+      "count": 15,
+      "expected": "temporary"
+    },
+    {
+      "actual": "unknown",
+      "count": 5,
+      "expected": "unknown"
+    }
+  ],
+  "detector_sha256": "69c99b89cc62c695092db7c41d13fb5c4fcec8a448ceb726f940b3bfe77f1e74",
+  "errors": [],
+  "inputs_sha256": "0f4cc1f5e76a5a87bd3e750607b480fb0f5cfac0dd036b943f79e04e9a747e66",
+  "labels_sha256": "0eeba0635258f8458c2c5aa0ad8d94741ab9cbee5b0ea20bba30d3cd6b28d97c",
+  "limitations": "Author-designed simulations; labels withheld from prediction subprocess, not independently designed field validation.",
+  "new_binary": {
+    "TN": 40,
+    "TP": 60
+  },
+  "observations": 500,
+  "old_binary": {
+    "FN": 40,
+    "FP": 10,
+    "TN": 30,
+    "TP": 20
+  },
+  "old_last_binary": {
+    "FN": 25,
+    "FP": 10,
+    "TN": 30,
+    "TP": 35
+  },
+  "predictions_sha256": "5d5d6f5c429cdc7733b779b11049e237c52605b27dd317e5c6eca2252c49423b",
+  "source": "E-AI-MODEL/EAIwork-@2d9467552ca3ad32b03cf112ccb1f7cbb7f287e6"
+}

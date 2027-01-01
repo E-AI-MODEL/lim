@@ -1,0 +1,602 @@
+[
+  {
+    "expected": "structural_drift",
+    "field": "plan/target",
+    "id": 35619,
+    "pattern": "persistent_dependency"
+  },
+  {
+    "expected": "unknown",
+    "field": "source/target",
+    "id": 17029,
+    "pattern": "missing_source"
+  },
+  {
+    "expected": "progressive_drift",
+    "field": "evidence/target",
+    "id": 11017,
+    "pattern": "rolling_links"
+  },
+  {
+    "expected": "progressive_drift",
+    "field": "worker/source-6",
+    "id": 25990,
+    "pattern": "rolling_worker"
+  },
+  {
+    "expected": "instability",
+    "field": "source/target",
+    "id": 26847,
+    "pattern": "alternating_wiring"
+  },
+  {
+    "expected": "structural_drift",
+    "field": "worker/source-0",
+    "id": 20835,
+    "pattern": "persistent_worker"
+  },
+  {
+    "expected": "stable",
+    "field": "worker/source-2",
+    "id": 33298,
+    "pattern": "output_noise"
+  },
+  {
+    "expected": "structural_drift",
+    "field": "preference",
+    "id": 46719,
+    "pattern": "persistent_preference"
+  },
+  {
+    "expected": "structural_drift",
+    "field": "worker/source-6",
+    "id": 45966,
+    "pattern": "persistent_worker"
+  },
+  {
+    "expected": "structural_drift",
+    "field": "source/target",
+    "id": 42526,
+    "pattern": "persistent_wiring"
+  },
+  {
+    "expected": "stable",
+    "field": "plan/target",
+    "id": 21832,
+    "pattern": "dependency_order"
+  },
+  {
+    "expected": "stable",
+    "field": "plan/target",
+    "id": 25549,
+    "pattern": "dependency_order"
+  },
+  {
+    "expected": "progressive_drift",
+    "field": "source/target",
+    "id": 28628,
+    "pattern": "rolling_source"
+  },
+  {
+    "expected": "structural_drift",
+    "field": "preference",
+    "id": 35283,
+    "pattern": "persistent_preference"
+  },
+  {
+    "expected": "progressive_drift",
+    "field": "worker/source-8",
+    "id": 33479,
+    "pattern": "rolling_worker"
+  },
+  {
+    "expected": "structural_drift",
+    "field": "preference",
+    "id": 30495,
+    "pattern": "persistent_preference"
+  },
+  {
+    "expected": "signal",
+    "field": "preference",
+    "id": 22873,
+    "pattern": "short_window"
+  },
+  {
+    "expected": "signal",
+    "field": "preference",
+    "id": 22606,
+    "pattern": "short_window"
+  },
+  {
+    "expected": "structural_drift",
+    "field": "source/target",
+    "id": 38143,
+    "pattern": "persistent_wiring"
+  },
+  {
+    "expected": "stable",
+    "field": "worker/source-6",
+    "id": 44798,
+    "pattern": "output_noise"
+  },
+  {
+    "expected": "stable",
+    "field": "worker/source-4",
+    "id": 27801,
+    "pattern": "retry_noise"
+  },
+  {
+    "expected": "structural_drift",
+    "field": "worker/source-2",
+    "id": 22866,
+    "pattern": "persistent_worker"
+  },
+  {
+    "expected": "instability",
+    "field": "evidence/target",
+    "id": 13137,
+    "pattern": "alternating_evidence"
+  },
+  {
+    "expected": "structural_drift",
+    "field": "plan/target",
+    "id": 31417,
+    "pattern": "persistent_dependency"
+  },
+  {
+    "expected": "progressive_drift",
+    "field": "worker/source-2",
+    "id": 37532,
+    "pattern": "rolling_worker"
+  },
+  {
+    "expected": "unknown",
+    "field": "source/target",
+    "id": 29728,
+    "pattern": "missing_source"
+  },
+  {
+    "expected": "stable",
+    "field": "plan/target",
+    "id": 39427,
+    "pattern": "dependency_order"
+  },
+  {
+    "expected": "stable",
+    "field": "worker/source-3",
+    "id": 17103,
+    "pattern": "retry_noise"
+  },
+  {
+    "expected": "structural_drift",
+    "field": "plan/target",
+    "id": 43098,
+    "pattern": "persistent_kind"
+  },
+  {
+    "expected": "instability",
+    "field": "evidence/target",
+    "id": 11178,
+    "pattern": "alternating_evidence"
+  },
+  {
+    "expected": "temporary",
+    "field": "source/target",
+    "id": 49258,
+    "pattern": "temporary_wiring"
+  },
+  {
+    "expected": "structural_drift",
+    "field": "plan/target",
+    "id": 47443,
+    "pattern": "persistent_dependency"
+  },
+  {
+    "expected": "structural_drift",
+    "field": "plan/target",
+    "id": 27694,
+    "pattern": "persistent_kind"
+  },
+  {
+    "expected": "structural_drift",
+    "field": "plan/target",
+    "id": 44168,
+    "pattern": "persistent_kind"
+  },
+  {
+    "expected": "structural_drift",
+    "field": "source/target",
+    "id": 29413,
+    "pattern": "persistent_wiring"
+  },
+  {
+    "expected": "instability",
+    "field": "source/target",
+    "id": 45810,
+    "pattern": "alternating_wiring"
+  },
+  {
+    "expected": "structural_drift",
+    "field": "plan/target",
+    "id": 21132,
+    "pattern": "persistent_kind"
+  },
+  {
+    "expected": "unknown",
+    "field": "source/target",
+    "id": 35279,
+    "pattern": "missing_source"
+  },
+  {
+    "expected": "instability",
+    "field": "source/target",
+    "id": 42063,
+    "pattern": "alternating_wiring"
+  },
+  {
+    "expected": "progressive_drift",
+    "field": "worker/source-5",
+    "id": 11877,
+    "pattern": "rolling_worker"
+  },
+  {
+    "expected": "stable",
+    "field": "worker/source-1",
+    "id": 33685,
+    "pattern": "output_noise"
+  },
+  {
+    "expected": "temporary",
+    "field": "source/target",
+    "id": 36453,
+    "pattern": "temporary_wiring"
+  },
+  {
+    "expected": "structural_drift",
+    "field": "evidence/target",
+    "id": 26615,
+    "pattern": "persistent_evidence"
+  },
+  {
+    "expected": "signal",
+    "field": "preference",
+    "id": 25174,
+    "pattern": "short_window"
+  },
+  {
+    "expected": "unknown",
+    "field": "source/target",
+    "id": 16939,
+    "pattern": "missing_source"
+  },
+  {
+    "expected": "instability",
+    "field": "source/target",
+    "id": 18284,
+    "pattern": "alternating_wiring"
+  },
+  {
+    "expected": "structural_drift",
+    "field": "plan/target",
+    "id": 39488,
+    "pattern": "persistent_dependency"
+  },
+  {
+    "expected": "structural_drift",
+    "field": "preference",
+    "id": 41102,
+    "pattern": "persistent_preference"
+  },
+  {
+    "expected": "temporary",
+    "field": "evidence/target",
+    "id": 23429,
+    "pattern": "temporary_links"
+  },
+  {
+    "expected": "instability",
+    "field": "evidence/target",
+    "id": 38520,
+    "pattern": "alternating_evidence"
+  },
+  {
+    "expected": "instability",
+    "field": "worker/source-5",
+    "id": 46823,
+    "pattern": "alternating_worker"
+  },
+  {
+    "expected": "structural_drift",
+    "field": "preference",
+    "id": 23023,
+    "pattern": "persistent_preference"
+  },
+  {
+    "expected": "instability",
+    "field": "evidence/target",
+    "id": 35137,
+    "pattern": "alternating_evidence"
+  },
+  {
+    "expected": "stable",
+    "field": "worker/source-6",
+    "id": 29721,
+    "pattern": "output_noise"
+  },
+  {
+    "expected": "signal",
+    "field": "preference",
+    "id": 12135,
+    "pattern": "short_window"
+  },
+  {
+    "expected": "instability",
+    "field": "worker/source-6",
+    "id": 45798,
+    "pattern": "alternating_worker"
+  },
+  {
+    "expected": "temporary",
+    "field": "worker/source-6",
+    "id": 12062,
+    "pattern": "temporary_worker"
+  },
+  {
+    "expected": "structural_drift",
+    "field": "worker/source-0",
+    "id": 21553,
+    "pattern": "persistent_worker"
+  },
+  {
+    "expected": "temporary",
+    "field": "evidence/target",
+    "id": 34639,
+    "pattern": "temporary_links"
+  },
+  {
+    "expected": "instability",
+    "field": "source/target",
+    "id": 44797,
+    "pattern": "alternating_wiring"
+  },
+  {
+    "expected": "instability",
+    "field": "worker/source-2",
+    "id": 22052,
+    "pattern": "alternating_worker"
+  },
+  {
+    "expected": "stable",
+    "field": "plan/target",
+    "id": 35052,
+    "pattern": "dependency_order"
+  },
+  {
+    "expected": "progressive_drift",
+    "field": "evidence/target",
+    "id": 34230,
+    "pattern": "rolling_links"
+  },
+  {
+    "expected": "temporary",
+    "field": "worker/source-7",
+    "id": 15307,
+    "pattern": "temporary_worker"
+  },
+  {
+    "expected": "stable",
+    "field": "worker/source-1",
+    "id": 16327,
+    "pattern": "retry_noise"
+  },
+  {
+    "expected": "progressive_drift",
+    "field": "evidence/target",
+    "id": 13204,
+    "pattern": "rolling_links"
+  },
+  {
+    "expected": "instability",
+    "field": "evidence/target",
+    "id": 14884,
+    "pattern": "alternating_evidence"
+  },
+  {
+    "expected": "structural_drift",
+    "field": "source/target",
+    "id": 30934,
+    "pattern": "persistent_wiring"
+  },
+  {
+    "expected": "progressive_drift",
+    "field": "source/target",
+    "id": 44922,
+    "pattern": "rolling_source"
+  },
+  {
+    "expected": "progressive_drift",
+    "field": "worker/source-2",
+    "id": 21946,
+    "pattern": "rolling_worker"
+  },
+  {
+    "expected": "temporary",
+    "field": "worker/source-4",
+    "id": 49389,
+    "pattern": "temporary_worker"
+  },
+  {
+    "expected": "structural_drift",
+    "field": "worker/source-6",
+    "id": 24022,
+    "pattern": "persistent_worker"
+  },
+  {
+    "expected": "temporary",
+    "field": "evidence/target",
+    "id": 31179,
+    "pattern": "temporary_links"
+  },
+  {
+    "expected": "structural_drift",
+    "field": "evidence/target",
+    "id": 35011,
+    "pattern": "persistent_evidence"
+  },
+  {
+    "expected": "instability",
+    "field": "worker/source-1",
+    "id": 44407,
+    "pattern": "alternating_worker"
+  },
+  {
+    "expected": "structural_drift",
+    "field": "source/target",
+    "id": 38665,
+    "pattern": "persistent_wiring"
+  },
+  {
+    "expected": "progressive_drift",
+    "field": "source/target",
+    "id": 12580,
+    "pattern": "rolling_source"
+  },
+  {
+    "expected": "stable",
+    "field": "plan/target",
+    "id": 40261,
+    "pattern": "dependency_order"
+  },
+  {
+    "expected": "temporary",
+    "field": "source/target",
+    "id": 34282,
+    "pattern": "temporary_wiring"
+  },
+  {
+    "expected": "temporary",
+    "field": "evidence/target",
+    "id": 12911,
+    "pattern": "temporary_links"
+  },
+  {
+    "expected": "structural_drift",
+    "field": "plan/target",
+    "id": 24803,
+    "pattern": "persistent_kind"
+  },
+  {
+    "expected": "stable",
+    "field": "worker/source-4",
+    "id": 16288,
+    "pattern": "output_noise"
+  },
+  {
+    "expected": "temporary",
+    "field": "source/target",
+    "id": 28660,
+    "pattern": "temporary_wiring"
+  },
+  {
+    "expected": "structural_drift",
+    "field": "evidence/target",
+    "id": 14284,
+    "pattern": "persistent_evidence"
+  },
+  {
+    "expected": "temporary",
+    "field": "worker/source-5",
+    "id": 39335,
+    "pattern": "temporary_worker"
+  },
+  {
+    "expected": "temporary",
+    "field": "source/target",
+    "id": 29559,
+    "pattern": "temporary_wiring"
+  },
+  {
+    "expected": "progressive_drift",
+    "field": "evidence/target",
+    "id": 47518,
+    "pattern": "rolling_links"
+  },
+  {
+    "expected": "stable",
+    "field": "worker/source-2",
+    "id": 22562,
+    "pattern": "retry_noise"
+  },
+  {
+    "expected": "signal",
+    "field": "preference",
+    "id": 18084,
+    "pattern": "short_window"
+  },
+  {
+    "expected": "unknown",
+    "field": "source/target",
+    "id": 22592,
+    "pattern": "missing_source"
+  },
+  {
+    "expected": "structural_drift",
+    "field": "evidence/target",
+    "id": 10508,
+    "pattern": "persistent_evidence"
+  },
+  {
+    "expected": "structural_drift",
+    "field": "plan/target",
+    "id": 35508,
+    "pattern": "persistent_dependency"
+  },
+  {
+    "expected": "temporary",
+    "field": "worker/source-6",
+    "id": 23806,
+    "pattern": "temporary_worker"
+  },
+  {
+    "expected": "progressive_drift",
+    "field": "evidence/target",
+    "id": 40770,
+    "pattern": "rolling_links"
+  },
+  {
+    "expected": "stable",
+    "field": "worker/source-2",
+    "id": 32746,
+    "pattern": "retry_noise"
+  },
+  {
+    "expected": "temporary",
+    "field": "evidence/target",
+    "id": 17682,
+    "pattern": "temporary_links"
+  },
+  {
+    "expected": "progressive_drift",
+    "field": "source/target",
+    "id": 40745,
+    "pattern": "rolling_source"
+  },
+  {
+    "expected": "structural_drift",
+    "field": "evidence/target",
+    "id": 27520,
+    "pattern": "persistent_evidence"
+  },
+  {
+    "expected": "instability",
+    "field": "worker/source-2",
+    "id": 13376,
+    "pattern": "alternating_worker"
+  },
+  {
+    "expected": "progressive_drift",
+    "field": "source/target",
+    "id": 31002,
+    "pattern": "rolling_source"
+  }
+]
