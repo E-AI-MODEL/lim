@@ -1,0 +1,17 @@
+{
+  "append_records_per_second": 16325,
+  "append_seconds": 6.125,
+  "archive_bytes": 65884580,
+  "duplicate_replay_seconds": 7.638,
+  "duplicates_rejected": 100000,
+  "index_records_per_second": 8623,
+  "index_seconds": 11.596,
+  "max_rss_kib": 21556,
+  "records": 100000,
+  "replayed": 100000,
+  "shards": 400,
+  "source": "synthetic-test; no actual observations",
+  "vector_db_bytes": 42520576,
+  "verified": 100000,
+  "verify_seconds": 1.87
+}

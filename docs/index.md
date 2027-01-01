@@ -1,0 +1,15 @@
+# LIM documentation
+
+Begin with [the README](../README.md) or inspect the live [observation archive](https://github.com/E-AI-MODEL/lim/tree/data/observations).
+
+| Track | Entry point |
+|---|---|
+| Architecture and data boundaries | [Architecture](architecture.md) |
+| Collector, provenance and archive | [Ingestion](../INGESTION.md) |
+| Exact search, vector IDs and similarity | [Vector index](../VECTOR.md) |
+| Optimized multidimensional queries | [Coordinate index](../COORDINATES.md) |
+| Semantic registry and optional MiniLM | [Semantic normalization](../SEMANTICS.md) |
+| Time-series and drift classification | [Three patterns](../SERIES.md), [Longitudinal research](../LONGITUDINAL.md) |
+| Earlier experiments | [Pilot](../PILOT.md), [Benchmark](../BENCHMARK.md) |
+
+Use the stated source and code revision when reproducing a historical result. No result is a certification of a third-party system.

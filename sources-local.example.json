@@ -1,0 +1,7 @@
+{
+  "version": "lim-source-registry-v1",
+  "policy": "Example only: operator must explicitly verify public non-personal source and schema before collecting.",
+  "sources": [
+    {"id":"my-public-structured-source","kind":"local_semantic","repo":"example/nonpersonal-config","public_nonpersonal":true,"contract":"otel-resource-v1","evidence_kind":"reported_service_metadata"}
+  ]
+}

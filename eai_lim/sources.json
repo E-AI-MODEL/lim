@@ -1,0 +1,106 @@
+{
+  "version": "lim-source-registry-v1",
+  "policy": "Public non-personal structured configuration and operational receipts only. No raw inputs, outputs, credentials, personal identifiers, or arbitrary page collection. Source-specific projection, immutable source revision and hash required.",
+  "sources": [
+    {
+      "id": "checkout-releases",
+      "kind": "github_action_releases",
+      "repo": "actions/checkout",
+      "tag_limit": 12,
+      "tag_pages": 2,
+      "contract": "github-action-metadata-v1",
+      "evidence_kind": "declared_release_configuration"
+    },
+    {
+      "id": "setup-node-releases",
+      "kind": "github_action_releases",
+      "repo": "actions/setup-node",
+      "tag_limit": 12,
+      "tag_pages": 2,
+      "contract": "github-action-metadata-v1",
+      "evidence_kind": "declared_release_configuration"
+    },
+    {
+      "id": "setup-python-releases",
+      "kind": "github_action_releases",
+      "repo": "actions/setup-python",
+      "tag_limit": 12,
+      "tag_pages": 2,
+      "contract": "github-action-metadata-v1",
+      "evidence_kind": "declared_release_configuration"
+    },
+    {
+      "id": "upload-artifact-releases",
+      "kind": "github_action_releases",
+      "repo": "actions/upload-artifact",
+      "tag_limit": 12,
+      "tag_pages": 2,
+      "contract": "github-action-metadata-v1",
+      "evidence_kind": "declared_release_configuration"
+    },
+    {
+      "id": "eaiwork-factory",
+      "kind": "github_factory_receipts",
+      "repo": "E-AI-MODEL/EAIwork-",
+      "branch": "autonomy/workers",
+      "path": "generated/receipts",
+      "receipt_limit": 24,
+      "contract": "eaiwork-factory-receipt-v1",
+      "evidence_kind": "reported_execution_receipt"
+    },
+    {
+      "id": "npm-lodash",
+      "kind": "npm_package_releases",
+      "repo": "npm/lodash",
+      "package": "lodash",
+      "version_limit": 100,
+      "contract": "npm-package-metadata-v1",
+      "evidence_kind": "declared_package_configuration"
+    },
+    {
+      "id": "npm-express",
+      "kind": "npm_package_releases",
+      "repo": "npm/express",
+      "package": "express",
+      "version_limit": 100,
+      "contract": "npm-package-metadata-v1",
+      "evidence_kind": "declared_package_configuration"
+    },
+    {
+      "id": "npm-axios",
+      "kind": "npm_package_releases",
+      "repo": "npm/axios",
+      "package": "axios",
+      "version_limit": 100,
+      "contract": "npm-package-metadata-v1",
+      "evidence_kind": "declared_package_configuration"
+    },
+    {
+      "id": "npm-three",
+      "kind": "npm_package_releases",
+      "repo": "npm/three",
+      "package": "three",
+      "version_limit": 100,
+      "contract": "npm-package-metadata-v1",
+      "evidence_kind": "declared_package_configuration"
+    },
+    {
+      "id": "npm-ajv",
+      "kind": "npm_package_releases",
+      "repo": "npm/ajv",
+      "package": "ajv",
+      "version_limit": 100,
+      "contract": "npm-package-metadata-v1",
+      "evidence_kind": "declared_package_configuration"
+    },
+    {
+      "id": "npm-prettier",
+      "kind": "npm_package_releases",
+      "repo": "npm/prettier",
+      "package": "prettier",
+      "version_limit": 100,
+      "contract": "npm-package-metadata-v1",
+      "evidence_kind": "declared_package_configuration"
+    }
+  ]
+}

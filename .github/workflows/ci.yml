@@ -1,0 +1,26 @@
+name: LIM tests
+"on":
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest -v
+      - run: cmp sources.json eai_lim/sources.json
+      - name: Install public CLI in a clean environment
+        run: |
+          python3 -m venv "$RUNNER_TEMP/lim-venv"
+          "$RUNNER_TEMP/lim-venv/bin/python" -m pip install --no-cache-dir "setuptools==80.9.0" "wheel==0.45.1"
+          "$RUNNER_TEMP/lim-venv/bin/python" -m pip install --no-build-isolation --no-deps .
+          "$RUNNER_TEMP/lim-venv/bin/eai-lim" --version
+          "$RUNNER_TEMP/lim-venv/bin/eai-lim" ingest --help

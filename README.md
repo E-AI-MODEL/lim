@@ -1,57 +1,97 @@
-# LIM
+<p align="center"><img src="assets/lim-banner.svg" alt="LIM — observable system drift" width="100%"></p>
 
-**Track what changes in a process, what returns to normal, and what cannot be observed.**
+<p align="center">
+  <a href="https://github.com/E-AI-MODEL/lim/actions/workflows/ci.yml"><img src="https://github.com/E-AI-MODEL/lim/actions/workflows/ci.yml/badge.svg" alt="LIM tests"></a>
+  <a href="https://github.com/E-AI-MODEL/lim/actions/workflows/lim-collect.yml"><img src="https://github.com/E-AI-MODEL/lim/actions/workflows/lim-collect.yml/badge.svg" alt="Public intake"></a>
+  <img src="https://img.shields.io/badge/Python-3.11%2B-286879" alt="Python 3.11+">
+  <img src="https://img.shields.io/badge/Core-LLM--free-107c72" alt="LLM-free">
+</p>
 
-LIM compares timestamped configurations and execution observations deterministically. It works offline on supplied records and does not need a large language model. The core is domain-independent; EAIwork is a first integrated application, not a scope restriction.
+<p align="center"><a href="#quickstart">Quickstart</a> · <a href="docs/index.md">Documentation</a> · <a href="https://github.com/E-AI-MODEL/lim/tree/data/observations/archive">Public observations</a> · <a href="INGESTION.md">Collection &amp; evidence</a> · <a href="SERIES.md">Drift research</a></p>
 
-- **Structural drift:** a change persists throughout the observed tail.
-- **Progressive drift:** successive states keep changing without returning.
-- **Instability:** a process repeatedly returns to earlier states.
-- **Temporary, signal, stable, unknown:** distinct outcomes, not interchangeable with confirmed drift.
+## What LIM does
 
-## Run
+LIM records how a system is configured or observed, makes comparable states searchable, and distinguishes persistent change from temporary variation. It is domain-independent. No language model is required for ingestion, indexing or comparison.
 
-Python 3.11+ (standard library).
+Use it to establish a reproducible history across software versions, workflow receipts, visible system states or other explicitly defined observation contracts.
 
-```sh
+![Evidence chain and analysis architecture](assets/lim-pipeline.svg)
+
+| Capability | Implementation |
+|---|---|
+| Collect | Bounded public source adapters; source-bound typed records |
+| Preserve | Content-addressed JSONL shards and chained manifest |
+| Retrieve | LIM2 identifiers, exact history, similar state clusters |
+| Compare | Structural drift, progressive drift, instability and unknown states |
+| Extend | Explicit semantic registry; optional local encoder for mapping suggestions |
+
+## Public source pipeline
+
+The first verified archive contains **734 real records**: **686 from external sources** (86 GitHub Action release configurations, 600 npm package-version configurations) and 48 public EAIwork receipts. The archive is separate from application code. The hourly collector processes reviewed sources only; it does not execute remote code or store prompts, raw receipt payloads or personal identifiers.
+
+See the [initial evidence](ingestion-evidence/live-bootstrap.json), [source registry](sources.json), [archive](https://github.com/E-AI-MODEL/lim/tree/data/observations/archive) and [collector runs](https://github.com/E-AI-MODEL/lim/actions/workflows/lim-collect.yml).
+
+Release configurations describe declared state; receipts report events. Neither is by itself proof of observed runtime behavior.
+
+## Quickstart
+
+Python 3.11 or later. Core dependencies: standard library.
+
+```bash
+git clone https://github.com/E-AI-MODEL/lim.git
+cd lim
+python -m pip install .
+eai-lim --help
 python -m unittest
-python longitudinal.py < captured-traces.jsonl
-python observed_panel.py < visible-panels.jsonl
 ```
 
-Each input line contains one chronologically ordered JSON array. For EAIwork traces, use `longitudinal.capture` to wrap the exact trace with scope, method, observation ID and timestamp. The generic `observed_panel` adapter accepts visible field values with those same boundaries and a canonical SHA-256 receipt; see [external_teachable_machine.py](external_teachable_machine.py). The original pair API `lim.py` and earlier research API `drift.py` remain available.
+Rebuild a local searchable index from the public archive:
 
-## Research and evidence
-
-- [Three-pattern detector, 100 label-separated simulated cases and live external UI probe](SERIES.md)
-- [Earlier longitudinal experiment](LONGITUDINAL.md)
-- [Earlier benchmark](BENCHMARK.md)
-- [Initial pilot](PILOT.md)
-
-A result is bounded by the observation method. LIM cannot infer hidden system states, policy compliance, or educational impact solely from changed outputs, and a matching output does not establish an unchanged process.
-
-## LIM vector index
-
-The [vector module](VECTOR.md) stores compact, source-bound process projections and automatically reconnects earlier measurements by a LIM2 code prefix. It groups equal observed states and retrieves similar state clusters without loading full reports.
-
-```sh
-python lim_vector.py --db lim.sqlite ingest < captured-traces.jsonl
-python lim_vector.py --db lim.sqlite lookup LIM2.<system>.<method>
-python lim_vector.py --db lim.sqlite history LIM2.<system>.<method>
-python lim_vector.py --db lim.sqlite nearest LIM2.<system>.<method>.<fingerprint>
-python lim_vector.py --db lim.sqlite read LIM2.<system>.<method>.<fingerprint>.<measurement>
+```bash
+git clone --branch data/observations --single-branch https://github.com/E-AI-MODEL/lim.git ../lim-data
+eai-lim ingest --archive ../lim-data/archive verify
+eai-lim ingest --archive ../lim-data/archive rebuild --db lim.sqlite
+eai-lim vector --db lim.sqlite --help
 ```
 
-[Measured space and lookup performance](vector-evidence/benchmark.json) uses the same normalized fields in the vector and text baselines. Tool-configuration observations only; no personal identifiers or claims about learning or internal model behavior.
+Collect into an independent local archive:
 
-### Repeated coordinate queries (optional)
-
-[CoordinateIndex](COORDINATES.md) builds a bounded in-memory one-hot representation for one comparable series. It preserves the exact original ranking and optionally requires explicit known field equality. Use it for **repeated** queries; cold construction is slower than the existing single-query path. No global domain weights are imposed.
-
-```sh
-python coordinate_index.py --db lim.sqlite --series LIM2.<system>.<method> < coordinate-queries.jsonl
+```bash
+eai-lim ingest --archive ./local-archive collect
 ```
 
-### Semantic normalization (two independent routes)
+A reviewed local enclosure can be ingested with the [local source contract](sources-local.example.json). Read [Ingestion](INGESTION.md) before introducing sources.
 
-[Semantic adapter](SEMANTICS.md) maps reviewed source-contract fields into typed LIM concepts without a language model. It retains declared, observed, and visible-interface categories. The optional local MiniLM encoder proposes matches for unfamiliar terms, never admits an unreviewed mapping. The old vector, history and coordinate APIs remain unchanged.
+## Evidence & performance
+
+| Measurement | Result |
+|---|---:|
+| Synthetic intake scale | 100,000 records |
+| Append throughput | 16,325 records/s |
+| Verified SQLite rebuild | 11.596 s |
+| Duplicate replay | 100,000 rejected |
+
+[Measured run and full conditions](ingestion-evidence/scale.json). Synthetic throughput is not a count of public observations, nor a cross-hardware performance promise. [Vector benchmark](VECTOR.md) and [coordinate benchmark](COORDINATES.md) distinguish cold index construction from repeated warm queries.
+
+## Repository map
+
+| Path | Purpose |
+|---|---|
+| `eai_lim/` | Public Python interface and CLI |
+| `ingestion.py`, `sources.json` | Intake, archive, source contracts |
+| `lim_vector.py`, `coordinate_index.py` | Storage and retrieval |
+| `semantic_registry.py`, `semantic_adapter.py` | Deterministic field mapping |
+| `minilm_suggest.py` | Optional local encoder, proposals only |
+| `longitudinal.py`, `drift.py` | Time-series comparison |
+| `tests/`, `test_*.py` | Integration and historical regression tests |
+| `*-evidence/`, `benchmark_*.py` | Research artifacts and reproducible experiments |
+| `docs/`, `assets/` | Documentation and architecture visuals |
+| `data/observations` branch | Immutable public observation archive |
+
+Published research entry points and paths are preserved for reproducibility. The public package adds a consistent interface without changing those algorithms.
+
+## Read the research
+
+[Drift classification](SERIES.md) · [Earlier longitudinal experiment](LONGITUDINAL.md) · [Vector IDs and retrieval](VECTOR.md) · [Multidimensional indexing](COORDINATES.md) · [Semantic mapping](SEMANTICS.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+
+LIM's results are scoped to observations and their collection method. Identical outputs cannot establish identical hidden processes. New semantic mappings need review; the optional encoder never changes authoritative fields on its own.
