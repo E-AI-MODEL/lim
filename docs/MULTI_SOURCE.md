@@ -40,7 +40,7 @@ sources:
           layer: declared
 ```
 
-Every source has an explicit, unique ID, adapter, versioned registry and optional baseline. The entire effective contract (including adapter versions) is hashed. Any change to that contract requires a new comparison series, not a silent reinterpretation of past records. Each batch binds all Git-backed sources to one exact revision, resolving file paths relative to the configuration directory (including nested projects); external or local captures have individual acquisition timestamps and source digests. Source failures are recorded as unavailable, without fabricated hashes or vector IDs. Each successfully captured source keeps its own LIM2 identity and field mapping in the same chained batch ledger. Verification replays those records using the unchanged vector engine.
+Every source has an explicit, unique ID, adapter, versioned registry and optional baseline. The entire effective contract (including adapter versions) is hashed. Any change to that contract requires a new comparison series, not a silent reinterpretation of past records. Each batch binds all Git-backed sources to one exact revision, resolving file paths relative to the configuration directory (including nested projects); external or local captures have individual acquisition timestamps and source digests. Source failures are recorded as unavailable, without fabricated hashes or vector IDs. A Git source whose path is not in the commit tree is recorded as absent, see [added and removed files](#added-and-removed-files). Each successfully captured source keeps its own LIM2 identity and field mapping in the same chained batch ledger. Verification replays those records using the unchanged vector engine.
 
 The original file, Git JSON/YAML, npm, PyPI, and OCI descriptor adapters are supported. Two new built-in adapters, Git manifest and local manifest, use conservative, reviewed projections:
 
@@ -54,6 +54,22 @@ The original file, Git JSON/YAML, npm, PyPI, and OCI descriptor adapters are sup
 | GitHub Actions / .github/workflows | Event names, job IDs, runner labels, action references |
 
 No repo code or Docker instructions are executed. Go and Docker projections handle only the documented simple syntax; unsupported syntax returns unavailable instead of guessing. Unspecified fields remain unknown. Inherited Cargo workspace values, dynamic Python metadata, resolved dependency trees, arbitrary Docker build expressions and actual workflow execution are not claimed. GitHub workflow projection uses true/false booleans without mistaking the YAML key `on` for a boolean; original v1 YAML behavior remains version-compatible.
+
+## Added and removed files
+
+A commit tree can prove that a file did not exist in that revision. LIM keeps this separate from a file that it could not read.
+
+| State in the report | Meaning |
+|---|---|
+| File added / File removed | The reviewed source exists in only one of the first and latest revisions. Its fields are listed, but do not count as comparable. |
+| File not in these versions | The reviewed source exists in none of the compared revisions. Detection reads the current checkout, so newer files appear here. |
+| Incomplete data | The file exists, but at least one selected field has no value, or the file could not be read. The report lists these fields under "Not established". |
+
+Each Git batch also stores the names of the known manifest and workflow files in that commit. The report uses them to show files that were added or removed outside the reviewed sources. Their contents are not read. If a name cannot be recorded, or a link replaces the workflow folder, the report says that the list is incomplete.
+
+A local file that is missing stays unavailable, because there is no commit tree to prove why. An explicit expectation for an absent file stays unknown. Ledgers from LIM 0.5 and earlier stay valid, without the file list. LIM 0.5 and earlier cannot read a ledger that contains these new records.
+
+A map with a credential-shaped key such as `db_password` is still withheld as a whole. The exception is a value that can only be a version range, so a package named `pbkdf2-password` no longer hides the other dependencies.
 
 ## Measured change signal
 

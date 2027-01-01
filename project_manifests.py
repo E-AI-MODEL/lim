@@ -16,6 +16,42 @@ FIELDS = {
 }
 FILENAMES = {"package.json":"npm", "pyproject.toml":"python", "Cargo.toml":"rust", "go.mod":"go", "Dockerfile":"docker"}
 
+WORKFLOWS=".github/workflows/"
+MAX_INVENTORY=200
+
+def manifest_name(path):
+    """Is this project-relative path one of the filenames that detection knows?"""
+    if path in FILENAMES:return True
+    rest=path[len(WORKFLOWS):] if path.startswith(WORKFLOWS) else ""
+    return bool(rest) and "/" not in rest and Path(rest).suffix in (".yml",".yaml")
+
+def inventory(root,rev):
+    """Known manifest filenames in one commit. Names only, contents are not read."""
+    prefix=git(root,"rev-parse","--show-prefix").decode("utf-8").rstrip("\n")
+    raw=git(root,"ls-tree","-z","--full-tree",rev,"--",*[prefix+p for p in FILENAMES],prefix+WORKFLOWS)
+    paths=[];omitted=0
+    for entry in raw.split(b"\0"):
+        if not entry:continue
+        meta,_,path=entry.partition(b"\t")
+        path=path.decode("utf-8","replace")[len(prefix):]
+        known=manifest_name(path)
+        # Regular files only, as in detection. A link or directory in this place proves nothing.
+        if not meta.startswith(b"100"):
+            omitted+=known;continue
+        if not known:continue
+        try:paths.append(repo_path(path))
+        except ValueError:omitted+=1
+    for folder in (".github",".github/workflows"):
+        entry=git(root,"ls-tree","-z","--full-tree",rev,"--",prefix+folder)
+        if entry and not entry.startswith(b"040000 tree "):omitted+=1;break
+    paths.sort();omitted+=len(paths[MAX_INVENTORY:])
+    return {"paths":paths[:MAX_INVENTORY],"omitted":omitted}
+
+def valid_inventory(value):
+    strict_keys(value,{"paths","omitted"});paths=value["paths"]
+    if type(value["omitted"]) is not int or value["omitted"]<0 or not isinstance(paths,list) or len(paths)>MAX_INVENTORY:raise ValueError("invalid manifest inventory")
+    if any(not isinstance(p,str) or not manifest_name(repo_path(p)) for p in paths) or paths!=sorted(set(paths)):raise ValueError("invalid manifest inventory")
+
 def profile(fmt, adapter):
     return {"schema":"lim-field-registry-v1", "version":"manifest-"+fmt+"-v1", "adapter":adapter,
             "fields":[{"id":k,"path":[k],"type":typ,"layer":"declared"} for k,typ in FIELDS[fmt]]}

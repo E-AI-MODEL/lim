@@ -22,3 +22,21 @@ An optional MiniLM candidate generator and the coordinate cache have no authorit
 ## User-owned projects
 
 The [project interface](PROJECT.md) is deliberately separate from the public collector. `lim.yaml` selects one static adapter and a versioned field registry; the project ledger binds capture identity, source SHA-256 and exact configuration. A report replays the ledger into the existing LIM2 core and exports JSON and Markdown using a transient verified packed vector index. The release Action reads committed structured data, without executing the observed repository. No project observation is sent into the shared public archive.
+
+## Repository map
+
+| Path | Purpose |
+|---|---|
+| `eai_lim/` | Public Python interface, templates and CLI |
+| `project_*.py`, `registries/` | Declarative project adapters, evidence and reporting |
+| `ingestion.py`, `sources.json` | Intake, archive, source contracts |
+| `lim_vector.py`, `coordinate_index.py` | Storage and retrieval |
+| `semantic_registry.py`, `semantic_adapter.py` | Deterministic field mapping |
+| `minilm_suggest.py` | Optional local encoder, proposals only |
+| `longitudinal.py`, `drift.py` | Time-series comparison |
+| `tests/`, `test_*.py` | Integration and historical regression tests |
+| `*-evidence/`, `benchmark_*.py` | Research artifacts and reproducible experiments |
+| `docs/`, `assets/` | Documentation and architecture visuals |
+| `data/observations` branch | Immutable public observation archive |
+
+Published research entry points and paths are preserved for reproducibility. The public package adds a consistent interface without changing those algorithms.

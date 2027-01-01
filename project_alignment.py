@@ -93,7 +93,7 @@ def state_for(criterion,batch,source_contracts,evidence_by_source):
     if field not in types:return {"state":"unknown","reason":"field_not_configured","evidence":None}
     if types[field]!=criterion["value_type"]:return {"state":"unknown","reason":"field_type_mismatch","evidence":None}
     obs=batch["sources"][sid].get("observation")
-    if obs is None:return {"state":"unknown","reason":"current_source_unavailable","evidence":None}
+    if obs is None:return {"state":"unknown","reason":"current_source_absent" if batch["sources"][sid]["status"]=="absent" else "current_source_unavailable","evidence":None}
     evidence=evidence_by_source.get((sid,obs["observation_id"]))
     if evidence is None:raise ValueError("verified LIM2 evidence missing")
     if (evidence["source_sha256"]!=obs["source_sha256"] or evidence["source_revision"]!=obs["source_revision"]

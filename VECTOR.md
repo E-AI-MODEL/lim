@@ -93,3 +93,19 @@ These are **local warm-cache timings** (Python 3.12.16, SQLite 3.55.0, x86_64), 
 The [pre-index measurement](vector-evidence/benchmark-pre-index.json) used the same two datasets but had a slower partial-cluster lookup at scale. Adding an exact state lookup and (state, timestamp, row ID) index reduced that cost, using somewhat more disk. Earlier implementation timing is retained, not averaged into the final result.
 
 Final module SHA-256: `15272f0cadacdd10db218e80856b338aa8271fa0b7b9feb3e1183380d4b63299`. Benchmark script SHA-256: `e38a6d8b15f3985dc2a111cfe4d1ae16c55a7707400109dfaa82fb86da944118`.
+
+## Illustrations
+
+### From a release to a vector
+
+[![From an npm release to its LIM vector](assets/lim-vectorization.svg)](assets/lim-vectorization.svg)
+
+This example uses a real external [npm release observation](https://github.com/E-AI-MODEL/lim/blob/5c49850ddc551a4b92bb0f3b903c54c59f894643/archive/shards/000004-173cfa43d55b98fd.jsonl#L182). Each complete field/value pair receives a categorical dictionary token. The packed vector references that dictionary; original projected values and source receipts remain recoverable. The 20-byte state shown is not the total storage requirement. Token IDs are local to the index; the LIM2 state fingerprint is independent of them.
+
+### Four releases, three states
+
+[![Four releases and three distinct states](assets/lim-clusters.svg)](assets/lim-clusters.svg)
+
+This figure compares four actual public Action release configurations, captured in the [bootstrap archive](https://github.com/E-AI-MODEL/lim/tree/a02158e76353100529726143c47714a1384c04c2/archive). Two measurements share one exact state; related states are ranked by known-field Jaccard similarity, not by numeric token distance. Different strings such as node16 and nodejs-16 remain different unless an explicitly reviewed mapping makes them equivalent. This is a declared-state example, not measured runtime drift.
+
+[Coordinate index](COORDINATES.md) · [Reproduce both illustrations](scripts/render_vector_illustration.py)

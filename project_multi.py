@@ -7,11 +7,11 @@ import re
 import tempfile
 from project_config import (MAX_CONFIG,bounded_read,parse,strict_keys,name,registry,relative_path,
                             field_key,typed,project_fields,canonical,hash_json)
-from project_adapters import get_adapter,commit,prior_tag,git,Capture,git_project_path
+from project_adapters import get_adapter,commit,release_commit,prior_tag,git,git_absent,Capture,git_project_path
 from project_store import capture_record, replay, now, ZERO, MAX_LEDGER, MAX_RECORDS
 from project_report import pair
 from longitudinal import classify_history
-from project_manifests import detected
+from project_manifests import detected,inventory,valid_inventory
 
 SCHEMA="lim-project-v2"
 BATCH="lim-project-batch-v1"
@@ -79,7 +79,8 @@ def verified_batches(path,c,h):
         while raw:=f.readline(MAX_BATCH+1):
             if len(raw)>MAX_BATCH:raise ValueError("batch byte cap")
             r=json.loads(raw,object_pairs_hook=_unique)
-            strict_keys(r,{"schema","config_sha256","observed_at","revision","sources","prev","record_sha256"})
+            keys={"schema","config_sha256","observed_at","revision","sources","prev","record_sha256"}
+            strict_keys(r,keys,keys|{"manifests"})
             if r["schema"]!=BATCH or r["config_sha256"]!=h or r["prev"]!=prev:raise ValueError("batch chain/config mismatch")
             if r["record_sha256"]!=hash_json({k:v for k,v in r.items() if k!="record_sha256"}):raise ValueError("batch digest mismatch")
             stamp=datetime.fromisoformat(r["observed_at"])
@@ -88,12 +89,18 @@ def verified_batches(path,c,h):
             has_git=any(e["source"]["adapter"] in ("git","git-manifest") for e in byid.values())
             rev=r["revision"]
             if has_git and (not isinstance(rev,str) or not re.fullmatch(r"[0-9a-f]{40,64}",rev)) or not has_git and rev is not None:raise ValueError("invalid batch revision")
+            if "manifests" in r:
+                if not has_git:raise ValueError("manifest inventory requires a Git revision")
+                valid_inventory(r["manifests"])
             if rev is not None:
                 if rev!=last_rev and rev in seen_revisions:raise ValueError("Git revision revisited; use a new history for nonchronological comparisons")
                 seen_revisions.add(rev);last_rev=rev
             for sid, value in r["sources"].items():
                 e=byid[sid];src=e["source"];a=get_adapter(src)
                 if value=={"status":"unavailable"}:continue
+                if value=={"status":"absent"}:
+                    if src["adapter"] not in ("git","git-manifest"):raise ValueError("only a Git tree can establish absence")
+                    continue
                 strict_keys(value,{"status","observation"})
                 if value["status"]!="captured":raise ValueError("unknown source status")
                 obs=value["observation"];p,sh=source_contract(c,h,e)
@@ -137,6 +144,9 @@ def capture_multi(path,ledger,ref=None):
         for e in c["sources"]:
             src=e["source"];a=get_adapter(src);config,ch=source_contract(c,h,e)
             try:
+                # A commit tree can prove that a file did not exist. That is a fact, not a gap.
+                if src["adapter"] in ("git","git-manifest") and git_absent(root,rev,git_project_path(root,src["path"])):
+                    values[e["id"]]={"status":"absent"};continue
                 cap=a.capture(root,src,rev if src["adapter"] in ("git","git-manifest") else None)
                 fields=project_fields(cap.document,e["registry"])
                 obs=capture_record(config,ch,a,cap,fields)
@@ -146,6 +156,9 @@ def capture_multi(path,ledger,ref=None):
             values[e["id"]]={"status":"captured","observation":obs}
         r={"schema":BATCH,"config_sha256":h,"observed_at":now(),"revision":rev,"sources":values,
            "prev":rows[-1]["record_sha256"] if rows else ZERO}
+        if rev is not None:
+            try:r["manifests"]=inventory(root,rev)
+            except (ValueError,OSError):pass  # Left out: file changes outside the contract stay unknown.
         r["record_sha256"]=hash_json(r)
         if len(canonical(r).encode())+1>MAX_BATCH:raise ValueError("batch byte cap")
         with tempfile.NamedTemporaryFile(dir=p.parent,delete=False,mode="w",encoding="utf-8") as out:
@@ -166,6 +179,24 @@ def gap_flags(c,rows):
     step=timedelta(days=1) if cadence=="daily" else timedelta(hours=1)
     return [False]+[bucket(b)-bucket(a)!=step for a,b in zip(rows,rows[1:])]
 
+def file_changes(c,rows):
+    """Files that exist in only one of the two endpoint revisions. Names, not effects."""
+    first,last=rows[0],rows[-1];result={"added":[],"removed":[]};covered=set()
+    for e in c["sources"]:
+        if e["source"]["adapter"] not in ("git","git-manifest"):continue
+        path=e["source"]["path"];covered.add(path)
+        states=(first["sources"][e["id"]]["status"],last["sources"][e["id"]]["status"])
+        if states==("absent","captured"):result["added"].append({"path":path,"source":e["id"]})
+        if states==("captured","absent"):result["removed"].append({"path":path,"source":e["id"]})
+    complete=all("manifests" in r and not r["manifests"]["omitted"] for r in (first,last))
+    if all("manifests" in r for r in (first,last)):
+        old,new=(set(r["manifests"]["paths"])-covered for r in (first,last))
+        # A truncated or unrepresentable list cannot prove that a name was missing.
+        if not first["manifests"]["omitted"]:result["added"]+=[{"path":p,"source":None} for p in new-old]
+        if not last["manifests"]["omitted"]:result["removed"]+=[{"path":p,"source":None} for p in old-new]
+    for rows_ in result.values():rows_.sort(key=lambda x:x["path"])
+    return {**result,"inventory_complete":complete}
+
 def report_multi(c,h,rows):
     if not rows:raise ValueError("capture project before reporting")
     flattened=[v["observation"] for r in rows for v in r["sources"].values() if v["status"]=="captured"]
@@ -177,14 +208,20 @@ def report_multi(c,h,rows):
         fieldrows=[r["fields"] if r else {k:None for k in keys} for r in captures]
         # Fixed first batch baseline, even if a source failed; never backfill unseen baseline values.
         baseline=e["baseline"].get("values",fieldrows[0]);details=[];timeline=[]
+        absent=[r["sources"][sid]["status"]=="absent" for r in rows];expected=e["baseline"]["mode"]=="expectations"
         for i,fields in enumerate(fieldrows):
             compared=[pair(baseline[k],fields.get(k)) for k in baseline]
             changed=compared.count("changed");known=changed+compared.count("unchanged")
-            timeline.append({"batch":i+1,"observed_at":rows[i]["observed_at"],"changed":changed,"known":known,"total":len(baseline),
+            # No file on one side means no field to compare. Explicit expectations stay due.
+            total=0 if not expected and (absent[0] or absent[i]) else len(baseline)
+            timeline.append({"batch":i+1,"observed_at":rows[i]["observed_at"],"changed":changed,"known":known,"total":total,"absent":absent[i],
                              "distance":changed/known if known else None,"gap":gaps[i],"captured":captures[i] is not None})
         for k in keys:
             vals=[r.get(k) for r in fieldrows]
             base=baseline.get(k);comparison=pair(base,vals[-1]) if k in baseline else "not_in_baseline"
+            if not expected:
+                if absent[-1]:comparison="file_absent"
+                elif absent[0]:comparison="not_in_baseline"
             history=[canonical(v) if v is not None else None for v in vals]
             distinct_revisions=None
             if e["source"]["adapter"] in ("git","git-manifest"):
@@ -202,7 +239,11 @@ def report_multi(c,h,rows):
             details.append({"field":k,"baseline":base,"observed":vals[-1],"comparison":comparison,"window_pattern":pattern})
         current=timeline[-1]
         patterns={f["window_pattern"] for f in details if f["field"] in baseline}
-        if not current["known"] or current["known"]<current["total"] or any(gaps) or any(t["known"]<t["total"] or not t["captured"] for t in timeline):status="unknown"
+        if not expected and not any(gaps) and absent[0]!=absent[-1] and (captures[-1] or captures[0]):
+            status="added" if absent[0] and captures[-1] else "removed" if absent[-1] and captures[0] else "unknown"
+        elif not expected and not any(gaps) and all(absent):status="not_present"
+        elif not expected and not any(gaps) and any(absent) and all(a or r for a,r in zip(absent,captures)):status="instability"
+        elif not current["known"] or current["known"]<current["total"] or any(gaps) or any(t["known"]<t["total"] or not t["captured"] for t in timeline):status="unknown"
         elif len(rows)==1 and (e["baseline"]["mode"]=="first_capture" or not current["changed"]):status="baseline"
         elif "structural_drift" in patterns or "progressive_drift" in patterns:status="persistent_drift"
         elif "instability" in patterns:status="instability"
@@ -213,6 +254,7 @@ def report_multi(c,h,rows):
         sources.append({"id":sid,"status":status,"timeline":timeline,"fields":details,"captures":evidence})
     return {"schema":"lim-project-report-v2","project":c["project"],"frequency":c["frequency"],"config_sha256":h,"batches":len(rows),
             "axis":"git_revision_order" if all(e["source"]["adapter"] in ("git","git-manifest") for e in c["sources"]) else "capture_order","latest_at":rows[-1]["observed_at"],"latest_batch_sha256":rows[-1]["record_sha256"],"sources":sources,
+            "file_changes":file_changes(c,rows),
             "classification_scope":"Known selected declared/observed fields only. Distance = changed / comparable baseline fields, not semantic distance or runtime proof."}
 
 def write_atomic(path,data):
@@ -242,10 +284,10 @@ def release_multi(path,ledger,out,current,previous=None,goals=None):
     if goals is not None:
         from project_alignment import load_goals
         load_goals(root,goals)
-    if relative_path(root,ledger,exist=False).exists():raise ValueError("release needs a fresh ledger")
-    current=commit(root,current)
+    if relative_path(root,ledger,exist=False).exists():raise ValueError("release needs a fresh ledger; remove "+str(ledger)+" or choose another path with --ledger")
+    current=release_commit(root,current)
     if previous is None:previous,_=prior_tag(root,current)
-    else:previous=commit(root,previous)
+    else:previous=release_commit(root,previous)
     if previous==current:raise ValueError("previous and current must differ")
     if previous:
         git(root,"merge-base","--is-ancestor",previous,current);capture_multi(path,ledger,previous)
