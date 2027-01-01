@@ -1,0 +1,18 @@
+{
+  "schema": "lim-route-v1",
+  "id": "size-v1",
+  "steps": [
+    {
+      "action": "select",
+      "state": "32"
+    },
+    {
+      "action": "select",
+      "state": "48"
+    },
+    {
+      "action": "select",
+      "state": "32"
+    }
+  ]
+}
