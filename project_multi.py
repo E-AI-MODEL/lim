@@ -27,7 +27,7 @@ def load_multi(path):
     name(c["project"])
     if c["frequency"] not in ("manual","hourly","daily","release"):raise ValueError("invalid frequency")
     if not isinstance(c["sources"],list) or not 1<=len(c["sources"])<=MAX_SOURCES:raise ValueError("source count limit")
-    ids=set();configs=[]
+    ids=set();locators=set();configs=[]
     for entry in c["sources"]:
         strict_keys(entry,{"id","source","registry"},{"id","source","registry","baseline"})
         sid=name(entry["id"])
@@ -36,6 +36,9 @@ def load_multi(path):
         src=entry["source"]
         if not isinstance(src,dict):raise ValueError("invalid source")
         adapter=get_adapter(src)
+        loc=hash_json(src)
+        if loc in locators:raise ValueError("duplicate source contract; combine selected fields in a single registry")
+        locators.add(loc)
         if c["frequency"]=="release" and src["adapter"] not in ("git","git-manifest"):raise ValueError("release series requires Git sources")
         reg=entry["registry"]
         if isinstance(reg,str):reg=parse(bounded_read(relative_path(root,reg),MAX_CONFIG),yaml_allowed=True)
@@ -185,7 +188,7 @@ def report_multi(c,h,rows):
         current=timeline[-1]
         patterns={f["window_pattern"] for f in details if f["field"] in baseline}
         if not current["known"] or current["known"]<current["total"] or any(gaps) or any(t["known"]<t["total"] or not t["captured"] for t in timeline):status="unknown"
-        elif len(rows)==1 and e["baseline"]["mode"]=="first_capture":status="baseline"
+        elif len(rows)==1 and (e["baseline"]["mode"]=="first_capture" or not current["changed"]):status="baseline"
         elif "structural_drift" in patterns or "progressive_drift" in patterns:status="persistent_drift"
         elif "instability" in patterns:status="instability"
         elif current["changed"] or "temporary" in patterns or "signal" in patterns:status="change_detected"

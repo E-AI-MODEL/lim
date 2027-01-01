@@ -38,6 +38,8 @@ class MultiTests(unittest.TestCase):
             approve_config(root)
             self.assertIn(".lim/",(root/".gitignore").read_text())
             with self.assertRaises(ValueError):approve_config(root)
+            cfg=json.loads((root/"lim.yaml").read_text());dup={**cfg["sources"][0],"id":"duplicate"};cfg["sources"].append(dup);(root/"lim.yaml").write_text(json.dumps(cfg))
+            with self.assertRaises(ValueError):load_multi(root/"lim.yaml")
     def test_six_manifests_deterministic_change_and_svg(self):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d);create_files(root);p=approve(root)
