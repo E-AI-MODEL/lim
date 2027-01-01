@@ -1,12 +1,103 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="410" viewBox="0 0 1200 410" role="img" aria-labelledby="title desc">
-<title id="title">LIM architecture</title><desc id="desc">Reviewed sources are projected into typed records, preserved in a verified archive, and replayed into the LIM index for retrieval and valid time series comparison. Optional encoder suggestions require review.</desc>
-<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#108c84"/></marker></defs>
-<rect width="1200" height="410" rx="22" fill="#eaf3f5"/><g font-family="system-ui,Arial,sans-serif" fill="#102b3b"><text x="36" y="49" font-weight="750" font-size="26">One evidence chain. Separate responsibilities.</text><text x="36" y="80" fill="#486577" font-size="17">Source metadata is preserved before any comparison is attempted.</text></g>
-<g fill="none" stroke="#108c84" stroke-width="3" marker-end="url(#arrow)"><path d="M246 178H267"/><path d="M479 178H500"/><path d="M712 178H733"/><path d="M945 178H966"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="680" viewBox="0 0 1440 680" role="img" aria-labelledby="tit desc">
+<title id="tit">LIM evidence architecture</title><desc id="desc">Public data feeds converge into a typed projection, pass the immutable evidence archive, replay into a dictionary-coded vector index, and yield exact-state and related-state queries. A local encoder may propose definitions for review but cannot alter evidence.</desc>
+<defs>
+ <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#08121c"/><stop offset="1" stop-color="#102431"/></linearGradient>
+ <linearGradient id="stream" x1="0" x2="1"><stop stop-color="#87adb5" stop-opacity=".25"/><stop offset=".5" stop-color="#62e6c8"/><stop offset="1" stop-color="#b9f5e8" stop-opacity=".3"/></linearGradient>
+ <linearGradient id="plate" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#254857"/><stop offset="1" stop-color="#122b39"/></linearGradient>
+ <radialGradient id="halo"><stop stop-color="#6ce6d0" stop-opacity=".13"/><stop offset="1" stop-color="#102431" stop-opacity="0"/></radialGradient>
+ <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" stroke="#88aaba" opacity=".08" fill="none"/></pattern>
+ <filter id="glow"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#6ce6d0"/></marker>
+</defs>
+<rect width="1440" height="680" rx="22" fill="url(#bg)"/>
+<rect x="0" y="146" width="1440" height="367" fill="url(#grid)"/>
+<ellipse cx="695" cy="324" rx="383" ry="265" fill="url(#halo)"/>
+<g font-family="Inter,system-ui,Arial,sans-serif">
+ <text x="54" y="53" font-size="16" letter-spacing="3.5" font-weight="650" fill="#70e6cc">LIM · SYSTEM ARCHITECTURE</text>
+ <text x="53" y="106" font-size="43" letter-spacing="-1.7" font-weight="700" fill="#edf6f6">From observation to comparable state.</text>
+ <text x="55" y="140" fill="#91aab6" font-size="19">Independent acquisition, verifiable evidence, deterministic indexing.</text>
+ <g transform="translate(1165 44)"><path d="M0 0H220" stroke="#45626d"/><text x="0" y="27" fill="#dbe7e7" font-size="15" font-weight="600">LLM-FREE CORE</text><text x="0" y="49" fill="#9cb1b8" font-size="14">Evidence before inference</text></g>
+</g>
+<!-- The main path is continuous. All source traces feed the approved projection. -->
+<g fill="none" stroke-linecap="round">
+ <path d="M111 221C175 221 194 316 279 316S337 316 361 316" stroke="#739da8" stroke-opacity=".65" stroke-width="2"/>
+ <path d="M111 276C183 276 200 316 279 316" stroke="#7ee8d0" stroke-opacity=".85" stroke-width="2"/>
+ <path d="M111 330C184 330 201 316 279 316" stroke="#739da8" stroke-opacity=".65" stroke-width="2"/>
+ <path d="M111 385C174 385 194 316 279 316" stroke="#739da8" stroke-opacity=".65" stroke-width="2"/>
+ <path d="M286 316H1240" stroke="url(#stream)" stroke-width="3" marker-end="url(#arrow)"/>
+ <path d="M286 326H1240" stroke="#70e6cc" stroke-opacity=".12" stroke-width="6"/>
+</g>
+<!-- Source documents: three public feeds + reviewed local path. -->
+<g transform="translate(53 195)" fill="#102632" stroke="#8eb1bb" stroke-width="1.5">
+ <path d="M0 0H37L51 14V47H0Z"/><path d="M37 0V14H51" fill="none"/><path d="M9 22H42M9 30H35M9 38H30" stroke="#6ce6d0"/>
+ <g transform="translate(0 55)"><path d="M0 0H37L51 14V47H0Z"/><path d="M37 0V14H51" fill="none"/><path d="M9 22H42M9 30H35M9 38H30" stroke="#6ce6d0"/></g>
+ <g transform="translate(0 110)"><path d="M0 0H37L51 14V47H0Z"/><path d="M37 0V14H51" fill="none"/><path d="M9 22H42M9 30H35M9 38H30" stroke="#6ce6d0"/></g>
+ <g transform="translate(0 165)"><path d="M0 0H37L51 14V47H0Z"/><path d="M37 0V14H51" fill="none"/><path d="M9 22H42M9 30H35M9 38H30" stroke="#6ce6d0"/></g>
+</g>
+<g fill="#10212d"><rect x="114" y="198" width="160" height="23" rx="3"/><rect x="114" y="253" width="145" height="23" rx="3"/><rect x="114" y="308" width="158" height="23" rx="3"/><rect x="114" y="363" width="158" height="23" rx="3"/></g>
+<g font-family="system-ui,Arial,sans-serif" font-size="16" font-weight="600" fill="#ecf6f7">
+ <text x="121" y="215">GitHub releases</text><text x="121" y="271">npm metadata</text><text x="121" y="326">Factory receipts</text><text x="121" y="381">Reviewed JSONL</text>
+</g>
+<!-- Semantic projection: actual field contract, converging points and compact code lines. -->
+<g transform="translate(325 202)">
+ <path d="M0 0H163L184 21V192H0Z" fill="#102633" stroke="#7195a2" stroke-width="1.5"/>
+ <path d="M163 0V21H184" fill="none" stroke="#7195a2"/>
+ <path d="M14 37H170" stroke="#3b6974"/>
+ <g font-family="monospace" font-size="14">
+  <text x="14" y="24" fill="#75e8d1">typed fields</text>
+  <text x="14" y="58" fill="#b5cbd0">runtime</text><text x="94" y="58" fill="#7ae9d2">"node20"</text>
+  <text x="14" y="85" fill="#b5cbd0">entrypoint</text><text x="14" y="104" fill="#7ae9d2">"dist/index.js"</text>
+  <text x="14" y="132" fill="#b5cbd0">source binding</text><text x="14" y="151" fill="#7ae9d2">digest · revision</text>
+  <text x="14" y="177" fill="#7b919b">canonical JSON</text>
+ </g>
+</g>
+<!-- Evidence archive: three stacked plates joined by a hash chain. -->
+<g transform="translate(620 205)" stroke-width="1.6">
+ <path d="M0 32L92 0L184 32L92 65Z" fill="url(#plate)" stroke="#82bbb8"/>
+ <path d="M0 32V62L92 95V65Z" fill="#183c48" stroke="#619da0"/>
+ <path d="M92 65L184 32V62L92 95Z" fill="#0c2532" stroke="#619da0"/>
+ <path d="M0 83L92 115L184 83V113L92 145L0 113Z" fill="#143a44" stroke="#71b3af"/>
+ <path d="M0 134L92 166L184 134V164L92 196L0 164Z" fill="#143a44" stroke="#71b3af"/>
+ <g fill="#b7f9e8" filter="url(#glow)"><circle cx="92" cy="65" r="3.5"/><circle cx="92" cy="115" r="3.5"/><circle cx="92" cy="166" r="3.5"/></g>
+ <path d="M92 65V115V166" stroke="#79f0d7" stroke-width="2.5" fill="none"/>
+ <g fill="#8fead8" font-family="monospace" font-size="14"><text x="117" y="78">h₁</text><text x="117" y="130">h₂</text><text x="117" y="181">h₃</text></g>
+</g>
+<!-- Index: visual packed token rails and exact ID. -->
+<g transform="translate(897 211)" font-family="monospace">
+ <path d="M0 0H216V178H0Z" fill="#0e2330" stroke="#65818e"/>
+ <text x="12" y="23" font-size="13" fill="#9bb7bd">DICTIONARY</text>
+ <line x1="12" y1="31" x2="204" y2="31" stroke="#38606c"/>
+ <g font-size="13" fill="#aadcd5"><text x="13" y="50">01  entrypoint</text><text x="13" y="69">02  runtime</text><text x="13" y="88">receipt separate</text></g>
+ <line x1="12" y1="100" x2="204" y2="100" stroke="#38606c"/>
+ <g fill="#163a46" stroke="#5bd5bf"><rect x="12" y="111" width="34" height="35" rx="4"/><rect x="52" y="111" width="34" height="35" rx="4"/></g>
+ <g fill="#8df2d8" font-size="17" font-weight="700"><text x="24" y="134">1</text><text x="64" y="134">2</text></g>
+ <text x="12" y="165" font-size="13" fill="#9bb7bd">LIM2 · SQLite</text>
+</g>
+<!-- Geometric retrieval: observations cluster, paths are explicitly a conceptual projection. -->
+<g transform="translate(1191 198)">
+ <g stroke="#658692" fill="none" opacity=".45"><path d="M4 197L213 197M4 197V19M4 197L210 49"/><ellipse cx="75" cy="143" rx="48" ry="26" transform="rotate(-17 75 143)"/><ellipse cx="153" cy="72" rx="31" ry="19" transform="rotate(-17 153 72)"/></g>
+ <g fill="#86c8c0"><circle cx="43" cy="151" r="4"/><circle cx="65" cy="135" r="4"/><circle cx="86" cy="159" r="4"/><circle cx="97" cy="132" r="4"/><circle cx="146" cy="65" r="4"/><circle cx="166" cy="78" r="4"/><circle cx="125" cy="86" r="3"/></g>
+ <path d="M75 143L153 72" stroke="#75e8d1" stroke-width="2" stroke-dasharray="4 5"/>
+ <circle cx="75" cy="143" r="8" fill="#10303b" stroke="#a8f3df" stroke-width="3"/>
+ <circle cx="153" cy="72" r="7" fill="#10303b" stroke="#a8f3df" stroke-width="2"/>
+ <path d="M182 127L190 135L198 127L190 119Z" stroke="#e1ae77" fill="#172c36" stroke-width="2"/>
+</g>
+<!-- One typographic baseline, not a row of cards. -->
+<path d="M51 451H1390" stroke="#44606b" stroke-width="1"/>
 <g font-family="system-ui,Arial,sans-serif">
-<g transform="translate(36 113)"><rect width="210" height="132" rx="14" fill="#fff"/><text x="16" y="29" font-size="14" fill="#16847b" font-weight="700">01 · ACQUIRE</text><text x="16" y="58" font-size="21" fill="#142f3d" font-weight="700">Public sources</text><text x="16" y="87" font-size="15" fill="#4a6672">Reviewed adapters</text><text x="16" y="110" font-size="15" fill="#4a6672">Bounded, GET-only</text></g>
-<g transform="translate(269 113)"><rect width="210" height="132" rx="14" fill="#fff"/><text x="16" y="29" font-size="14" fill="#16847b" font-weight="700">02 · PROJECT</text><text x="16" y="58" font-size="21" fill="#142f3d" font-weight="700">Typed semantics</text><text x="16" y="87" font-size="15" fill="#4a6672">Source contract</text><text x="16" y="110" font-size="15" fill="#4a6672">Revision + digest</text></g>
-<g transform="translate(502 113)"><rect width="210" height="132" rx="14" fill="#123142"/><text x="16" y="29" font-size="14" fill="#78e4d1" font-weight="700">03 · PRESERVE</text><text x="16" y="58" font-size="21" fill="#fff" font-weight="700">Evidence archive</text><text x="16" y="87" font-size="15" fill="#c0d8df">Immutable shards</text><text x="16" y="110" font-size="15" fill="#c0d8df">Chained manifest</text></g>
-<g transform="translate(735 113)"><rect width="210" height="132" rx="14" fill="#fff"/><text x="16" y="29" font-size="14" fill="#16847b" font-weight="700">04 · REPLAY</text><text x="16" y="58" font-size="21" fill="#142f3d" font-weight="700">LIM2 index</text><text x="16" y="87" font-size="15" fill="#4a6672">Packed vectors</text><text x="16" y="110" font-size="15" fill="#4a6672">SQLite rebuild</text></g>
-<g transform="translate(968 113)"><rect width="196" height="132" rx="14" fill="#fff"/><text x="16" y="29" font-size="14" fill="#16847b" font-weight="700">05 · ANALYZE</text><text x="16" y="58" font-size="21" fill="#142f3d" font-weight="700">Compare</text><text x="16" y="87" font-size="15" fill="#4a6672">Exact / related</text><text x="16" y="110" font-size="15" fill="#4a6672">Comparable drift</text></g>
-<rect x="269" y="287" width="443" height="82" rx="13" fill="#eaf3f5" stroke="#7b9da7" stroke-dasharray="6 5"/><text x="287" y="315" font-size="16" font-weight="700" fill="#22485b">Optional local MiniLM</text><text x="287" y="342" font-size="15" fill="#486577">Proposes mappings; review is required for admission.</text><path d="M374 287V250" stroke="#7b9da7" stroke-width="2" stroke-dasharray="5 5" fill="none"/><text x="735" y="315" font-size="16" font-weight="700" fill="#22485b">No external LLM in the collection path.</text><text x="735" y="342" font-size="15" fill="#486577">Historical source versions ≠ observed runtime drift.</text></g></svg>
+ <g fill="#6de5ce" font-size="14" letter-spacing="1.2" font-weight="700"><text x="54" y="478">01 / ACQUIRE</text><text x="325" y="478">02 / PROJECT</text><text x="620" y="478">03 / PRESERVE</text><text x="897" y="478">04 / REPLAY</text><text x="1191" y="478">05 / COMPARE</text></g>
+ <g fill="#edf7f6" font-size="23" font-weight="650"><text x="54" y="507">Public sources</text><text x="325" y="507">Source semantics</text><text x="620" y="507">Evidence archive</text><text x="897" y="507">Vector index</text><text x="1191" y="507">State retrieval</text></g>
+ <g fill="#9fb4be" font-size="15"><text x="54" y="532">Bounded read-only requests</text><text x="325" y="532">Typed contract + revision</text><text x="620" y="532">Immutable hash-linked shards</text><text x="897" y="532">Verified rebuild + stable IDs</text><text x="1191" y="532">Exact and ranked similarity</text></g>
+</g>
+<!-- Review path is separate from evidence pipeline. -->
+<path d="M415 582V556" stroke="#bca87f" stroke-width="1.6" stroke-dasharray="5 5" marker-end="url(#arrow)"/>
+<path d="M54 558H1390" stroke="#44606b" stroke-opacity=".45"/>
+<g font-family="system-ui,Arial,sans-serif">
+ <circle cx="55" cy="600" r="5" fill="#e1ae77"/>
+ <text x="70" y="606" font-size="16" fill="#e1ae77" font-weight="650">Optional local encoder</text>
+ <text x="269" y="606" font-size="16" fill="#b5c5ce">Mapping suggestions only; approval before use.</text>
+ <text x="896" y="606" font-size="16" fill="#b5c5ce">Drift requires a comparable time series.</text>
+ <text x="54" y="650" font-size="13" fill="#718f9b" letter-spacing="2">LIM / EAI-MODEL</text>
+ <text x="1070" y="650" font-size="13" fill="#718f9b" letter-spacing="1.2">ARCHITECTURE · NOT A PERFORMANCE PLOT</text>
+</g>
+</svg>

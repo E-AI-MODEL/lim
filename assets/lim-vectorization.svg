@@ -1,119 +1,116 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="920" viewBox="0 0 1200 920" role="img" aria-labelledby="title desc"><title id="title">LIM vectorization: one actual npm release observation</title><desc id="desc">The original public record contains 21 dependency specifications and metadata. LIM dictionary coding yields five 32-bit token IDs and two known fields. The LIM2 code separates system, method, state and measurement. The synthetic 10,000-record comparison measures 75.9 percent lower storage than readable text.</desc>
-<rect x="0" y="0" width="1200" height="920" rx="24" fill="#0c1824"/>
-<text x="38" y="40" font-family="system-ui,Arial,sans-serif" font-size="16" fill="#65e0cb" font-weight="750">LIM  /  VECTOR INDEX</text>
-<text x="38" y="81" font-family="system-ui,Arial,sans-serif" font-size="35" fill="#f1f8fb" font-weight="750">From a report to a reusable state.</text>
-<text x="40" y="111" font-family="system-ui,Arial,sans-serif" font-size="17" fill="#a5bac6" font-weight="400">Actual external npm metadata · express 3.21.2 · observed 1 January 2027</text>
-<rect x="38" y="137" width="534" height="514" rx="16" fill="#142839" stroke="#294756"/>
-<rect x="600" y="137" width="562" height="514" rx="16" fill="#142839" stroke="#294756"/>
-<text x="57" y="169" font-family="system-ui,Arial,sans-serif" font-size="15" fill="#68e0ca" font-weight="750">01   SOURCE-BOUND REPORT</text>
-<text x="57" y="198" font-family="system-ui,Arial,sans-serif" font-size="23" fill="#f2f7fa" font-weight="700">express@3.21.2</text>
-<text x="57" y="223" font-family="system-ui,Arial,sans-serif" font-size="16" fill="#a8c0ce" font-weight="650">Declared dependencies (21)</text>
-<text x="57" y="251" font-family="monospace" font-size="14" fill="#deedf3" font-weight="400">basic-auth</text>
-<text x="238" y="251" font-family="monospace" font-size="14" fill="#7fe4cf" font-weight="600">~1.0.3</text>
-<text x="57" y="274" font-family="monospace" font-size="14" fill="#deedf3" font-weight="400">commander</text>
-<text x="238" y="274" font-family="monospace" font-size="14" fill="#7fe4cf" font-weight="600">2.6.0</text>
-<text x="57" y="297" font-family="monospace" font-size="14" fill="#deedf3" font-weight="400">connect</text>
-<text x="238" y="297" font-family="monospace" font-size="14" fill="#7fe4cf" font-weight="600">2.30.2</text>
-<text x="57" y="320" font-family="monospace" font-size="14" fill="#deedf3" font-weight="400">content-disposition</text>
-<text x="238" y="320" font-family="monospace" font-size="14" fill="#7fe4cf" font-weight="600">0.5.0</text>
-<text x="57" y="343" font-family="monospace" font-size="14" fill="#deedf3" font-weight="400">content-type</text>
-<text x="238" y="343" font-family="monospace" font-size="14" fill="#7fe4cf" font-weight="600">~1.0.1</text>
-<text x="57" y="366" font-family="monospace" font-size="14" fill="#deedf3" font-weight="400">cookie</text>
-<text x="238" y="366" font-family="monospace" font-size="14" fill="#7fe4cf" font-weight="600">0.1.3</text>
-<text x="57" y="389" font-family="monospace" font-size="14" fill="#deedf3" font-weight="400">cookie-signature</text>
-<text x="238" y="389" font-family="monospace" font-size="14" fill="#7fe4cf" font-weight="600">1.0.6</text>
-<text x="57" y="412" font-family="monospace" font-size="14" fill="#deedf3" font-weight="400">debug</text>
-<text x="238" y="412" font-family="monospace" font-size="14" fill="#7fe4cf" font-weight="600">~2.2.0</text>
-<text x="57" y="435" font-family="monospace" font-size="14" fill="#deedf3" font-weight="400">depd</text>
-<text x="238" y="435" font-family="monospace" font-size="14" fill="#7fe4cf" font-weight="600">~1.0.1</text>
-<text x="57" y="458" font-family="monospace" font-size="14" fill="#deedf3" font-weight="400">escape-html</text>
-<text x="238" y="458" font-family="monospace" font-size="14" fill="#7fe4cf" font-weight="600">1.0.2</text>
-<text x="57" y="481" font-family="monospace" font-size="14" fill="#deedf3" font-weight="400">etag</text>
-<text x="238" y="481" font-family="monospace" font-size="14" fill="#7fe4cf" font-weight="600">~1.7.0</text>
-<text x="311" y="251" font-family="monospace" font-size="14" fill="#deedf3" font-weight="400">fresh</text>
-<text x="492" y="251" font-family="monospace" font-size="14" fill="#7fe4cf" font-weight="600">0.3.0</text>
-<text x="311" y="274" font-family="monospace" font-size="14" fill="#deedf3" font-weight="400">merge-descriptors</text>
-<text x="492" y="274" font-family="monospace" font-size="14" fill="#7fe4cf" font-weight="600">1.0.0</text>
-<text x="311" y="297" font-family="monospace" font-size="14" fill="#deedf3" font-weight="400">methods</text>
-<text x="492" y="297" font-family="monospace" font-size="14" fill="#7fe4cf" font-weight="600">~1.1.1</text>
-<text x="311" y="320" font-family="monospace" font-size="14" fill="#deedf3" font-weight="400">mkdirp</text>
-<text x="492" y="320" font-family="monospace" font-size="14" fill="#7fe4cf" font-weight="600">0.5.1</text>
-<text x="311" y="343" font-family="monospace" font-size="14" fill="#deedf3" font-weight="400">parseurl</text>
-<text x="492" y="343" font-family="monospace" font-size="14" fill="#7fe4cf" font-weight="600">~1.3.0</text>
-<text x="311" y="366" font-family="monospace" font-size="14" fill="#deedf3" font-weight="400">proxy-addr</text>
-<text x="492" y="366" font-family="monospace" font-size="14" fill="#7fe4cf" font-weight="600">~1.0.8</text>
-<text x="311" y="389" font-family="monospace" font-size="14" fill="#deedf3" font-weight="400">range-parser</text>
-<text x="492" y="389" font-family="monospace" font-size="14" fill="#7fe4cf" font-weight="600">~1.0.2</text>
-<text x="311" y="412" font-family="monospace" font-size="14" fill="#deedf3" font-weight="400">send</text>
-<text x="492" y="412" font-family="monospace" font-size="14" fill="#7fe4cf" font-weight="600">0.13.0</text>
-<text x="311" y="435" font-family="monospace" font-size="14" fill="#deedf3" font-weight="400">utils-merge</text>
-<text x="492" y="435" font-family="monospace" font-size="14" fill="#7fe4cf" font-weight="600">1.0.0</text>
-<text x="311" y="458" font-family="monospace" font-size="14" fill="#deedf3" font-weight="400">vary</text>
-<text x="492" y="458" font-family="monospace" font-size="14" fill="#7fe4cf" font-weight="600">~1.0.1</text>
-<path d="M57 504L552 504" stroke="#355666" stroke-width="1.5" fill="none"/>
-<text x="57" y="527" font-family="system-ui,Arial,sans-serif" font-size="15" fill="#a5bac6" font-weight="400">Node engine</text>
-<text x="222" y="527" font-family="monospace" font-size="15" fill="#e5f5fb" font-weight="600">&gt;= 0.8.0</text>
-<text x="57" y="550" font-family="system-ui,Arial,sans-serif" font-size="15" fill="#a5bac6" font-weight="400">Install script</text>
-<text x="222" y="550" font-family="monospace" font-size="15" fill="#e7b773" font-weight="500">unknown (null)</text>
-<text x="57" y="573" font-family="system-ui,Arial,sans-serif" font-size="15" fill="#a5bac6" font-weight="400">Optional deps</text>
-<text x="222" y="573" font-family="monospace" font-size="15" fill="#e7b773" font-weight="500">unknown (null)</text>
-<text x="57" y="596" font-family="system-ui,Arial,sans-serif" font-size="15" fill="#a5bac6" font-weight="400">Peer deps</text>
-<text x="222" y="596" font-family="monospace" font-size="15" fill="#e7b773" font-weight="500">unknown (null)</text>
-<text x="57" y="629" font-family="monospace" font-size="13" fill="#a5bac6" font-weight="400">Source revision  0c2903ee5c54e63d65a9…</text>
-<text x="619" y="169" font-family="system-ui,Arial,sans-serif" font-size="15" fill="#68e0ca" font-weight="750">02   DICTIONARY-CODED STATE</text>
-<rect x="619" y="198" width="40" height="33" rx="7" fill="#1d4c50"/>
-<text x="632" y="220" font-family="monospace" font-size="17" fill="#80e5d3" font-weight="700">1</text>
-<text x="672" y="220" font-family="system-ui,Arial,sans-serif" font-size="16" fill="#e2edf2" font-weight="500">dependencies (21 pairs)</text>
-<text x="1023" y="220" font-family="system-ui,Arial,sans-serif" font-size="13" fill="#80e5d3" font-weight="650">KNOWN</text>
-<rect x="619" y="241" width="40" height="33" rx="7" fill="#293747"/>
-<text x="632" y="263" font-family="monospace" font-size="17" fill="#e7b773" font-weight="700">2</text>
-<text x="672" y="263" font-family="system-ui,Arial,sans-serif" font-size="16" fill="#e2edf2" font-weight="500">install-script flag</text>
-<text x="1023" y="263" font-family="system-ui,Arial,sans-serif" font-size="13" fill="#e7b773" font-weight="650">UNKNOWN</text>
-<rect x="619" y="284" width="40" height="33" rx="7" fill="#1d4c50"/>
-<text x="632" y="306" font-family="monospace" font-size="17" fill="#80e5d3" font-weight="700">3</text>
-<text x="672" y="306" font-family="system-ui,Arial,sans-serif" font-size="16" fill="#e2edf2" font-weight="500">Node engine range</text>
-<text x="1023" y="306" font-family="system-ui,Arial,sans-serif" font-size="13" fill="#80e5d3" font-weight="650">KNOWN</text>
-<rect x="619" y="327" width="40" height="33" rx="7" fill="#293747"/>
-<text x="632" y="349" font-family="monospace" font-size="17" fill="#e7b773" font-weight="700">4</text>
-<text x="672" y="349" font-family="system-ui,Arial,sans-serif" font-size="16" fill="#e2edf2" font-weight="500">optional dependencies</text>
-<text x="1023" y="349" font-family="system-ui,Arial,sans-serif" font-size="13" fill="#e7b773" font-weight="650">UNKNOWN</text>
-<rect x="619" y="370" width="40" height="33" rx="7" fill="#293747"/>
-<text x="632" y="392" font-family="monospace" font-size="17" fill="#e7b773" font-weight="700">5</text>
-<text x="672" y="392" font-family="system-ui,Arial,sans-serif" font-size="16" fill="#e2edf2" font-weight="500">peer dependencies</text>
-<text x="1023" y="392" font-family="system-ui,Arial,sans-serif" font-size="13" fill="#e7b773" font-weight="650">UNKNOWN</text>
-<path d="M619 413L1143 413" stroke="#355666" stroke-width="1.5" fill="none"/>
-<text x="619" y="438" font-family="system-ui,Arial,sans-serif" font-size="16" fill="#a5bac6" font-weight="600">Packed little-endian uint32 vector</text>
-<rect x="619" y="451" width="56" height="48" rx="7" fill="#0a1c29" stroke="#3b777c"/>
-<text x="639" y="482" font-family="monospace" font-size="21" fill="#e8f4f7" font-weight="700">1</text>
-<rect x="683" y="451" width="56" height="48" rx="7" fill="#0a1c29" stroke="#415364"/>
-<text x="703" y="482" font-family="monospace" font-size="21" fill="#e8f4f7" font-weight="700">2</text>
-<rect x="747" y="451" width="56" height="48" rx="7" fill="#0a1c29" stroke="#3b777c"/>
-<text x="767" y="482" font-family="monospace" font-size="21" fill="#e8f4f7" font-weight="700">3</text>
-<rect x="811" y="451" width="56" height="48" rx="7" fill="#0a1c29" stroke="#415364"/>
-<text x="831" y="482" font-family="monospace" font-size="21" fill="#e8f4f7" font-weight="700">4</text>
-<rect x="875" y="451" width="56" height="48" rx="7" fill="#0a1c29" stroke="#415364"/>
-<text x="895" y="482" font-family="monospace" font-size="21" fill="#e8f4f7" font-weight="700">5</text>
-<text x="966" y="481" font-family="system-ui,Arial,sans-serif" font-size="23" fill="#6ce0cc" font-weight="750">20 bytes</text>
-<text x="619" y="525" font-family="system-ui,Arial,sans-serif" font-size="17" fill="#d9e8ef" font-weight="600">2 known fields; 3 unknown</text>
-<text x="619" y="550" font-family="system-ui,Arial,sans-serif" font-size="14" fill="#a5bac6" font-weight="400">Actual IDs in a fresh one-record index.</text>
-<text x="619" y="573" font-family="system-ui,Arial,sans-serif" font-size="15" fill="#a5bac6" font-weight="400">Dictionary + source receipt remain stored.</text>
-<text x="619" y="596" font-family="system-ui,Arial,sans-serif" font-size="14" fill="#a5bac6" font-weight="400">The 20 bytes are the state vector only, not the database.</text>
-<text x="619" y="629" font-family="system-ui,Arial,sans-serif" font-size="15" fill="#68e0ca" font-weight="650">Exact recovery of all five fields verified.</text>
-<rect x="38" y="669" width="1124" height="125" rx="16" fill="#102231" stroke="#294756"/>
-<text x="57" y="698" font-family="system-ui,Arial,sans-serif" font-size="15" fill="#68e0ca" font-weight="750">03   LIM2 IDENTIFIER  /  same scope + method + state reconnects records</text>
-<text x="57" y="726" font-family="system-ui,Arial,sans-serif" font-size="12" fill="#9bb2bd" font-weight="700">SYSTEM</text>
-<text x="57" y="747" font-family="monospace" font-size="12" fill="#e5f2f7" font-weight="500">3a13e490384d9c74ee5c09cdf53d858b</text>
-<text x="340" y="726" font-family="system-ui,Arial,sans-serif" font-size="12" fill="#9bb2bd" font-weight="700">METHOD</text>
-<text x="340" y="747" font-family="monospace" font-size="12" fill="#e5f2f7" font-weight="500">9a51db7bed111d6808f360f02b00b83c</text>
-<text x="623" y="726" font-family="system-ui,Arial,sans-serif" font-size="12" fill="#9bb2bd" font-weight="700">MEASUREMENT</text>
-<text x="623" y="747" font-family="monospace" font-size="12" fill="#e5f2f7" font-weight="500">6b4739f613be7cb2e0d5079cbbc4c878</text>
-<text x="57" y="773" font-family="system-ui,Arial,sans-serif" font-size="12" fill="#9bb2bd" font-weight="700">STATE</text>
-<text x="135" y="773" font-family="monospace" font-size="15" fill="#e5f2f7" font-weight="500">127b0e1aca2b9649cba1950fb07b847baea38d1d870873e229c251c06a3d9e75</text>
-<rect x="38" y="812" width="1124" height="86" rx="14" fill="#e3f1f1"/>
-<text x="56" y="840" font-family="system-ui,Arial,sans-serif" font-size="14" fill="#244553" font-weight="750">SYNTHETIC BENCHMARK · 10,000 records, same projected fields</text>
-<text x="56" y="874" font-family="system-ui,Arial,sans-serif" font-size="19" fill="#153343" font-weight="700">20.27 MB text</text>
-<rect x="260" y="856" width="210" height="22" rx="5" fill="#446f83"/>
-<rect x="483" y="856" width="50.54023482979773" height="22" rx="5" fill="#148b83"/>
-<text x="709" y="874" font-family="system-ui,Arial,sans-serif" font-size="19" fill="#153343" font-weight="700">4.88 MB vector DB</text>
-<text x="981" y="874" font-family="system-ui,Arial,sans-serif" font-size="26" fill="#08776e" font-weight="750">−75.9%</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="940" viewBox="0 0 1440 940" role="img" aria-labelledby="title desc"><title id="title">LIM vectorization: one actual npm release observation</title><desc id="desc">The original public record contains 21 dependency specifications and metadata. LIM dictionary coding yields five 32-bit token IDs and two known fields. The LIM2 code separates system, method, state and measurement. The synthetic 10,000-record comparison measures 75.9 percent lower storage than readable text.</desc><defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#08121c"/><stop offset="1" stop-color="#102431"/></linearGradient><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#6ce6d0"/></marker></defs>
+<rect x="0" y="0" width="1440" height="940" rx="22" fill="url(#bg)"/>
+<text x="54" y="48" font-family="system-ui,Arial,sans-serif" font-size="17" fill="#70e6cc" font-weight="750">LIM  /  VECTOR REPRESENTATION</text>
+<text x="52" y="101" font-family="system-ui,Arial,sans-serif" font-size="43" fill="#f1f8fb" font-weight="750">A long record. A compact, searchable state.</text>
+<text x="55" y="135" font-family="system-ui,Arial,sans-serif" font-size="19" fill="#9fb5bd" font-weight="400">Actual external npm metadata · express 3.21.2 · observed 1 January 2027</text>
+<path d="M56 172H631L675 216V662H56Z" fill="#eaf1ed"/><path d="M631 172V216H675" stroke="#859997" fill="#cadbd7"/>
+<text x="77" y="202" font-family="system-ui,Arial,sans-serif" font-size="14" fill="#287869" font-weight="750">01  /  SOURCE-BOUND REPORT</text>
+<text x="77" y="235" font-family="system-ui,Arial,sans-serif" font-size="27" fill="#122b33" font-weight="750">express@3.21.2</text>
+<path d="M77 249L651 249" stroke="#a1b5b5" stroke-width="1.5" fill="none"/>
+<text x="77" y="273" font-family="system-ui,Arial,sans-serif" font-size="16" fill="#466068" font-weight="650">Declared dependencies (21 distinct name/version pairs)</text>
+<text x="77" y="300" font-family="monospace" font-size="15" fill="#173440" font-weight="400">basic-auth</text>
+<text x="286" y="300" font-family="monospace" font-size="15" fill="#177c71" font-weight="700">~1.0.3</text>
+<text x="77" y="323" font-family="monospace" font-size="15" fill="#173440" font-weight="400">commander</text>
+<text x="286" y="323" font-family="monospace" font-size="15" fill="#177c71" font-weight="700">2.6.0</text>
+<text x="77" y="346" font-family="monospace" font-size="15" fill="#173440" font-weight="400">connect</text>
+<text x="286" y="346" font-family="monospace" font-size="15" fill="#177c71" font-weight="700">2.30.2</text>
+<text x="77" y="369" font-family="monospace" font-size="15" fill="#173440" font-weight="400">content-disposition</text>
+<text x="286" y="369" font-family="monospace" font-size="15" fill="#177c71" font-weight="700">0.5.0</text>
+<text x="77" y="392" font-family="monospace" font-size="15" fill="#173440" font-weight="400">content-type</text>
+<text x="286" y="392" font-family="monospace" font-size="15" fill="#177c71" font-weight="700">~1.0.1</text>
+<text x="77" y="415" font-family="monospace" font-size="15" fill="#173440" font-weight="400">cookie</text>
+<text x="286" y="415" font-family="monospace" font-size="15" fill="#177c71" font-weight="700">0.1.3</text>
+<text x="77" y="438" font-family="monospace" font-size="15" fill="#173440" font-weight="400">cookie-signature</text>
+<text x="286" y="438" font-family="monospace" font-size="15" fill="#177c71" font-weight="700">1.0.6</text>
+<text x="77" y="461" font-family="monospace" font-size="15" fill="#173440" font-weight="400">debug</text>
+<text x="286" y="461" font-family="monospace" font-size="15" fill="#177c71" font-weight="700">~2.2.0</text>
+<text x="77" y="484" font-family="monospace" font-size="15" fill="#173440" font-weight="400">depd</text>
+<text x="286" y="484" font-family="monospace" font-size="15" fill="#177c71" font-weight="700">~1.0.1</text>
+<text x="77" y="507" font-family="monospace" font-size="15" fill="#173440" font-weight="400">escape-html</text>
+<text x="286" y="507" font-family="monospace" font-size="15" fill="#177c71" font-weight="700">1.0.2</text>
+<text x="77" y="530" font-family="monospace" font-size="15" fill="#173440" font-weight="400">etag</text>
+<text x="286" y="530" font-family="monospace" font-size="15" fill="#177c71" font-weight="700">~1.7.0</text>
+<text x="367" y="300" font-family="monospace" font-size="15" fill="#173440" font-weight="400">fresh</text>
+<text x="576" y="300" font-family="monospace" font-size="15" fill="#177c71" font-weight="700">0.3.0</text>
+<text x="367" y="323" font-family="monospace" font-size="15" fill="#173440" font-weight="400">merge-descriptors</text>
+<text x="576" y="323" font-family="monospace" font-size="15" fill="#177c71" font-weight="700">1.0.0</text>
+<text x="367" y="346" font-family="monospace" font-size="15" fill="#173440" font-weight="400">methods</text>
+<text x="576" y="346" font-family="monospace" font-size="15" fill="#177c71" font-weight="700">~1.1.1</text>
+<text x="367" y="369" font-family="monospace" font-size="15" fill="#173440" font-weight="400">mkdirp</text>
+<text x="576" y="369" font-family="monospace" font-size="15" fill="#177c71" font-weight="700">0.5.1</text>
+<text x="367" y="392" font-family="monospace" font-size="15" fill="#173440" font-weight="400">parseurl</text>
+<text x="576" y="392" font-family="monospace" font-size="15" fill="#177c71" font-weight="700">~1.3.0</text>
+<text x="367" y="415" font-family="monospace" font-size="15" fill="#173440" font-weight="400">proxy-addr</text>
+<text x="576" y="415" font-family="monospace" font-size="15" fill="#177c71" font-weight="700">~1.0.8</text>
+<text x="367" y="438" font-family="monospace" font-size="15" fill="#173440" font-weight="400">range-parser</text>
+<text x="576" y="438" font-family="monospace" font-size="15" fill="#177c71" font-weight="700">~1.0.2</text>
+<text x="367" y="461" font-family="monospace" font-size="15" fill="#173440" font-weight="400">send</text>
+<text x="576" y="461" font-family="monospace" font-size="15" fill="#177c71" font-weight="700">0.13.0</text>
+<text x="367" y="484" font-family="monospace" font-size="15" fill="#173440" font-weight="400">utils-merge</text>
+<text x="576" y="484" font-family="monospace" font-size="15" fill="#177c71" font-weight="700">1.0.0</text>
+<text x="367" y="507" font-family="monospace" font-size="15" fill="#173440" font-weight="400">vary</text>
+<text x="576" y="507" font-family="monospace" font-size="15" fill="#177c71" font-weight="700">~1.0.1</text>
+<path d="M77 549L650 549" stroke="#a1b5b5" stroke-width="1.5" fill="none"/>
+<text x="77" y="576" font-family="system-ui,Arial,sans-serif" font-size="16" fill="#466068" font-weight="400">Node engine</text>
+<text x="263" y="576" font-family="monospace" font-size="16" fill="#173440" font-weight="650">&gt;= 0.8.0</text>
+<text x="77" y="601" font-family="system-ui,Arial,sans-serif" font-size="15" fill="#466068" font-weight="400">Install script · optional deps · peer deps</text>
+<text x="77" y="624" font-family="monospace" font-size="15" fill="#96632e" font-weight="650">unknown / unknown / unknown  (null)</text>
+<text x="77" y="645" font-family="monospace" font-size="13" fill="#466068" font-weight="400">Source revision  0c2903ee5c54e63d65a9…</text>
+<path d="M678 316C704 316 706 260 739 260M678 371C705 371 708 308 739 308M678 426C705 426 707 356 739 356M678 482C704 482 708 404 739 404M678 537C704 537 708 452 739 452" fill="none" stroke="#6ce6d0" stroke-opacity=".65" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text x="750" y="202" font-family="system-ui,Arial,sans-serif" font-size="15" fill="#70e6cc" font-weight="750">02  /  DICTIONARY-CODED STATE</text>
+<text x="750" y="229" font-family="system-ui,Arial,sans-serif" font-size="17" fill="#d9e8e9" font-weight="650">Field/value token</text>
+<rect x="750" y="245" width="39" height="30" rx="4" fill="#1c554f"/>
+<text x="762" y="267" font-family="monospace" font-size="17" fill="#93f1db" font-weight="700">1</text>
+<text x="806" y="266" font-family="system-ui,Arial,sans-serif" font-size="18" fill="#e1ecee" font-weight="450">dependencies (21 pairs)</text>
+<text x="1242" y="266" font-family="system-ui,Arial,sans-serif" font-size="13" fill="#70e6cc" font-weight="650">KNOWN</text>
+<rect x="750" y="293" width="39" height="30" rx="4" fill="#283846"/>
+<text x="762" y="315" font-family="monospace" font-size="17" fill="#e5b97f" font-weight="700">2</text>
+<text x="806" y="314" font-family="system-ui,Arial,sans-serif" font-size="18" fill="#e1ecee" font-weight="450">install-script flag</text>
+<text x="1242" y="314" font-family="system-ui,Arial,sans-serif" font-size="13" fill="#e5b97f" font-weight="650">UNKNOWN</text>
+<rect x="750" y="341" width="39" height="30" rx="4" fill="#1c554f"/>
+<text x="762" y="363" font-family="monospace" font-size="17" fill="#93f1db" font-weight="700">3</text>
+<text x="806" y="362" font-family="system-ui,Arial,sans-serif" font-size="18" fill="#e1ecee" font-weight="450">Node engine range</text>
+<text x="1242" y="362" font-family="system-ui,Arial,sans-serif" font-size="13" fill="#70e6cc" font-weight="650">KNOWN</text>
+<rect x="750" y="389" width="39" height="30" rx="4" fill="#283846"/>
+<text x="762" y="411" font-family="monospace" font-size="17" fill="#e5b97f" font-weight="700">4</text>
+<text x="806" y="410" font-family="system-ui,Arial,sans-serif" font-size="18" fill="#e1ecee" font-weight="450">optional dependencies</text>
+<text x="1242" y="410" font-family="system-ui,Arial,sans-serif" font-size="13" fill="#e5b97f" font-weight="650">UNKNOWN</text>
+<rect x="750" y="437" width="39" height="30" rx="4" fill="#283846"/>
+<text x="762" y="459" font-family="monospace" font-size="17" fill="#e5b97f" font-weight="700">5</text>
+<text x="806" y="458" font-family="system-ui,Arial,sans-serif" font-size="18" fill="#e1ecee" font-weight="450">peer dependencies</text>
+<text x="1242" y="458" font-family="system-ui,Arial,sans-serif" font-size="13" fill="#e5b97f" font-weight="650">UNKNOWN</text>
+<path d="M750 482L1384 482" stroke="#355666" stroke-width="1.5" fill="none"/>
+<text x="750" y="509" font-family="system-ui,Arial,sans-serif" font-size="14" fill="#70e6cc" font-weight="700">PACKED UINT32</text>
+<rect x="750" y="522" width="56" height="52" rx="5" fill="#122e3c" stroke="#4e8d8c"/>
+<text x="770" y="555" font-family="monospace" font-size="23" fill="#e8f4f7" font-weight="700">1</text>
+<rect x="817" y="522" width="56" height="52" rx="5" fill="#122e3c" stroke="#405761"/>
+<text x="837" y="555" font-family="monospace" font-size="23" fill="#e8f4f7" font-weight="700">2</text>
+<rect x="884" y="522" width="56" height="52" rx="5" fill="#122e3c" stroke="#4e8d8c"/>
+<text x="904" y="555" font-family="monospace" font-size="23" fill="#e8f4f7" font-weight="700">3</text>
+<rect x="951" y="522" width="56" height="52" rx="5" fill="#122e3c" stroke="#405761"/>
+<text x="971" y="555" font-family="monospace" font-size="23" fill="#e8f4f7" font-weight="700">4</text>
+<rect x="1018" y="522" width="56" height="52" rx="5" fill="#122e3c" stroke="#405761"/>
+<text x="1038" y="555" font-family="monospace" font-size="23" fill="#e8f4f7" font-weight="700">5</text>
+<text x="1115" y="561" font-family="system-ui,Arial,sans-serif" font-size="38" fill="#78e6d0" font-weight="750">20 bytes</text>
+<text x="750" y="602" font-family="system-ui,Arial,sans-serif" font-size="19" fill="#e1ecee" font-weight="600">2 known fields · 3 unknown</text>
+<text x="750" y="626" font-family="system-ui,Arial,sans-serif" font-size="15" fill="#9fb5bd" font-weight="400">Fresh one-record index; dictionary + source receipt are retained.</text>
+<text x="750" y="650" font-family="system-ui,Arial,sans-serif" font-size="15" fill="#70e6cc" font-weight="650">20 bytes = packed state only. Full field recovery verified.</text>
+<path d="M54 684L1386 684" stroke="#355666" stroke-width="1.5" fill="none"/>
+<text x="55" y="715" font-family="system-ui,Arial,sans-serif" font-size="15" fill="#70e6cc" font-weight="750">03  /  LIM2 IDENTIFIER</text>
+<text x="55" y="745" font-family="system-ui,Arial,sans-serif" font-size="19" fill="#d9e8e9" font-weight="650">Each complete segment narrows the lookup</text>
+<text x="55" y="777" font-family="system-ui,Arial,sans-serif" font-size="13" fill="#9fb5bd" font-weight="700">SYSTEM</text>
+<text x="55" y="799" font-family="monospace" font-size="14" fill="#edf6f6" font-weight="500">3a13e490384d9c74ee5c09cdf53d858b</text>
+<text x="376" y="777" font-family="system-ui,Arial,sans-serif" font-size="13" fill="#9fb5bd" font-weight="700">METHOD</text>
+<text x="376" y="799" font-family="monospace" font-size="14" fill="#edf6f6" font-weight="500">9a51db7bed111d6808f360f02b00b83c</text>
+<text x="697" y="777" font-family="system-ui,Arial,sans-serif" font-size="13" fill="#9fb5bd" font-weight="700">MEASUREMENT</text>
+<text x="697" y="799" font-family="monospace" font-size="14" fill="#edf6f6" font-weight="500">6b4739f613be7cb2e0d5079cbbc4c878</text>
+<text x="55" y="830" font-family="system-ui,Arial,sans-serif" font-size="13" fill="#9fb5bd" font-weight="700">STATE FINGERPRINT</text>
+<text x="230" y="830" font-family="monospace" font-size="16" fill="#edf6f6" font-weight="500">127b0e1aca2b9649cba1950fb07b847baea38d1d870873e229c251c06a3d9e75</text>
+<path d="M54 849L1386 849" stroke="#355666" stroke-width="1.5" fill="none"/>
+<text x="55" y="879" font-family="system-ui,Arial,sans-serif" font-size="14" fill="#a5bac6" font-weight="750">10,000 SYNTHETIC RECORDS / SAME PROJECTED FIELDS</text>
+<text x="55" y="909" font-family="system-ui,Arial,sans-serif" font-size="19" fill="#edf6f6" font-weight="650">20.27 MB text</text>
+<rect x="258" y="891" width="290" height="18" rx="4" fill="#7594a2"/>
+<rect x="564" y="891" width="69.79365762210163" height="18" rx="4" fill="#70e6cc"/>
+<text x="658" y="909" font-family="system-ui,Arial,sans-serif" font-size="19" fill="#edf6f6" font-weight="650">4.88 MB vector DB</text>
+<text x="1150" y="911" font-family="system-ui,Arial,sans-serif" font-size="38" fill="#70e6cc" font-weight="750">−75.9%</text>
 </svg>
