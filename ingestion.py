@@ -135,9 +135,9 @@ def action_projection(raw):
             if not match or match[1] in use:raise ValueError("unsupported scalar")
             use[match[1]]=match[3]
     if "plugin" in use:
-        # upload-artifact v1.0.0 declared the first-party runner publish plugin.
+        # Historical first-party checkout and upload actions declared runner plugins.
         # This is not a file entrypoint and must never be treated as node runtime.
-        if set(use)!={"plugin"} or use["plugin"]!="publish":raise ValueError("unsupported legacy plugin declaration")
+        if set(use)!={"plugin"} or use["plugin"] not in ("publish","checkout","checkoutV1_1"):raise ValueError("unsupported legacy plugin declaration")
         return {"declared/runtime/action":"runner-plugin","declared/entrypoint/action":None}
     if "using" not in use:raise ValueError("runtime not observed")
     if use["using"] not in ("node12","node16","node20","node24","docker","composite"):
