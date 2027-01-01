@@ -68,9 +68,19 @@ The primary line plots `changed / comparable baseline fields` per batch; it is n
 - Unknown coverage or interrupted cadence takes precedence over a green status. A rendered asset is a timestamped snapshot, not an always-current status. Periodic data beyond its intended cadence is marked stale **at generation**.
 - The private Markdown report identifies the changed selected fields and their values; public graphics retain aggregate counts only. A report's JSON names exact source evidence and LIM2 observation IDs. An SVG is only a derived aggregate representation; no field values are included in it.
 
-The commands generate `.lim/report/report.json`, `report.md` and `signal.svg`. The output is private by default. To show a reviewed aggregate in a README, copy only the SVG into a repository asset, use a relative image link, and link to whatever evidence you have approved for sharing.
+### Add the compact badge to your README
 
-For automatic release-only refresh, adapt [this opt-in workflow](../.github/examples/lim-signal-on-release.yml). Create a separate `lim-signal` branch, replace the action pin with a reviewed commit, and set repository variable `LIM_PUBLISH_SIGNAL=true` only if you intend to expose project/source labels, counts and timestamps. Its narrowly scoped write job updates only `signal.svg` on that branch. It does not upload the report or ledger, merge, or alter the default branch. For example, embed `https://raw.githubusercontent.com/OWNER/REPO/lim-signal/signal.svg` in the README. A release-only comparison is a two-revision signal; use a retained private ledger and repeated captures for longitudinal analysis.
+Multi-source reports include a 20 px high `badge.svg` and a separate detailed `signal.svg`. Copy the reviewed badge from `.lim/report/` to `assets/lim-badge.svg` and link to an approved report or release. Keep the ledger and private reports out of Git.
+
+[![LIM change snapshot](../assets/lim-badge.svg)](../assets/lim-drift-signal.svg)
+
+```markdown
+[![LIM change snapshot](assets/lim-badge.svg)](https://github.com/OWNER/REPO/releases)
+```
+
+Replace the link target with your public evidence URL. The badge shows changed fields divided by comparable fields at capture time. Baseline, incomplete and stale states replace the count when applicable.
+
+For automatic updates, adapt the [release workflow](../.github/examples/lim-signal-on-release.yml). Create a separate `lim-signal` branch, pin a reviewed LIM commit with badge support and set `LIM_PUBLISH_SIGNAL=true`. This example publishes only `badge.svg` at `https://raw.githubusercontent.com/OWNER/REPO/lim-signal/badge.svg`. Old charts on that branch will no longer refresh. Release comparisons cover two revisions.
 
 ## Optional goal contract
 
