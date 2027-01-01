@@ -61,12 +61,12 @@ No repo code or Docker instructions are executed. Go and Docker projections hand
 
 This is a retrospective **real measurement** on seven exact public LIM revisions between v0.1.0 and v0.2.0. It is not a live health indicator. See [the revision-bound aggregate evidence](../project-evidence/multi-public-revisions.json).
 
-The primary line plots `changed / comparable baseline fields` per batch; it is not a learned score, geometric distance of hash digits or probability. The radar-like radial bars show the same ratio per source, with an explicit count and coverage. Missing/partial observations are shown as open points, hatching or gaps, never filled in as zero change. Source strip sparklines show changes hidden by the aggregate.
+The primary line plots `changed / comparable baseline fields` per batch; it is not a learned score, geometric distance of hash digits or probability. Per-source bars show the same ratio with explicit counts and coverage; observed changes use neutral blue, not red fault or risk styling. Missing/partial observations are shown as open points, hatching or gaps, never filled in as zero change. Source strip sparklines show changes hidden by the aggregate.
 
 - Baseline is fixed to the first batch or explicitly declared expectations; missing baseline fields are never backfilled.
 - Two comparable captures can establish a change signal, not persistent structural drift. Structural/progressive drift requires the longitudinal classifier's five-reading rule; repeated identical Git revisions cannot inflate it. Git histories must advance to descendants; revisits or branch comparisons require separate ledgers.
 - Unknown coverage or interrupted cadence takes precedence over a green status. A rendered asset is a timestamped snapshot, not an always-current status. Periodic data beyond its intended cadence is marked stale **at generation**.
-- A report's JSON names exact source evidence and LIM2 observation IDs. An SVG is only a derived aggregate representation; no field values are included in it.
+- The private Markdown report identifies the changed selected fields and their values; public graphics retain aggregate counts only. A report's JSON names exact source evidence and LIM2 observation IDs. An SVG is only a derived aggregate representation; no field values are included in it.
 
 The commands generate `.lim/report/report.json`, `report.md` and `signal.svg`. The output is private by default. To show a reviewed aggregate in a README, copy only the SVG into a repository asset, use a relative image link, and link to whatever evidence you have approved for sharing.
 

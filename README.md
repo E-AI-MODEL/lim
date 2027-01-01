@@ -17,7 +17,7 @@ LIM is for developers, auditors and researchers who need reproducible evidence o
 
 ## Observe drift across your project
 
-<p align="center"><img src="assets/lim-drift-signal.svg" alt="LIM measured drift: baseline comparison across seven public Git revisions, source distances and coverage" width="100%"></p>
+<p align="center"><img src="assets/lim-drift-signal.svg" alt="LIM measured drift: baseline comparison across seven public Git revisions, per-source change counts and coverage" width="100%"></p>
 
 Real retrospective measurement across seven public LIM revisions: **2 of 12 comparable fields changed (16.7%)**. The revision-ordered line is not a live monitor or a claim of persistent drift. [Open the evidence](project-evidence/multi-public-revisions.json) · [Use this signal in your README](docs/MULTI_SOURCE.md#measured-change-signal).
 

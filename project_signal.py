@@ -1,19 +1,21 @@
-"""Static, self-contained evidence graphic for a reviewed report; no remote badge service."""
-from math import cos,sin,pi
+"""Readable, non-alarmist, self-contained view of verified baseline comparisons."""
 from html import escape
 from datetime import datetime,timezone,timedelta
+import json
 
-COLORS={"baseline":"#7896ad","unchanged":"#51c7bc","change_detected":"#f0b765",
-        "persistent_drift":"#ef7777","instability":"#be93e8","unknown":"#8391a9"}
-LABELS={"baseline":"BASELINE","unchanged":"UNCHANGED","change_detected":"CHANGE SIGNAL",
-        "persistent_drift":"PERSISTENT DRIFT","instability":"INSTABILITY","unknown":"INCOMPLETE"}
+# These are observations, not severity levels. Amber denotes insufficient evidence only.
+COLORS={"baseline":"#60758b","unchanged":"#60758b","change_detected":"#2573a9",
+        "persistent_drift":"#2573a9","instability":"#536ba7","unknown":"#986320"}
+LABELS={"baseline":"Baseline only","unchanged":"No change","change_detected":"Change observed",
+        "persistent_drift":"Retained change","instability":"Variable history","unknown":"Incomplete data"}
+INK="#162d42"; MUTED="#4f6477"; GRID="#d6e0e9"; BLUE="#2573a9"; BG="#ffffff"
 
 def esc(v):return escape(str(v),quote=True)
 
 def pct(v):return "—" if v is None else f"{100*v:.0f}%"
 
 def public_state(report,as_of=None):
-    """No absolute claims from a static image. Mark overdue cadence at generation."""
+    """Mark overdue cadence at generation; the asset is a timestamped snapshot."""
     stamp=datetime.fromisoformat(report["latest_at"])
     now=as_of or datetime.now(timezone.utc)
     cadence=report["frequency"]
@@ -25,101 +27,104 @@ def aggregate_at(sources,i):
     changed=sum(x["changed"] for x in points);known=sum(x["known"] for x in points);total=sum(x["total"] for x in points)
     return changed,known,total,any(x["gap"] or not x["captured"] for x in points)
 
+def changed_fields(report):
+    """Structured changes for private reports; callers must opt into public value disclosure."""
+    out=[]
+    for source in report["sources"]:
+        for row in source.get("fields",[]):
+            if row["comparison"]=="changed":
+                out.append({"source":source["id"],"field":row["field"],"baseline":row["baseline"],
+                            "observed":row["observed"],"pattern":row["window_pattern"]})
+    return out
+
+def _cell(value):
+    text=json.dumps(value,ensure_ascii=False,sort_keys=True)
+    if len(text)>240:text=text[:237]+"…"
+    # Private report still treats arbitrary selected field values as untrusted display text.
+    return escape(text,quote=False).replace("|","&#124;").replace("**","&#42;&#42;").replace("`","&#96;").replace("[","&#91;").replace("]","&#93;").replace("\n"," ")
+
 def report_markdown(report):
     out=[f'# LIM: {esc(report["project"])}',"",f'Latest batch: `{report["latest_at"]}` · {report["batches"]} batches.',"",
-        "![LIM measured drift; see table for exact values](signal.svg)","",
-        "| Source | Status | Changed / comparable | Coverage | Latest LIM2 |","|---|---|---:|---:|---|"]
+        "![LIM configuration changes; see counts and selected fields below](signal.svg)","",
+        "Changes are differences from a reviewed baseline, not a severity or quality rating.","",
+        "| Source | Observed state | Changed / comparable | Coverage | Latest LIM2 |","|---|---|---:|---:|---|"]
     for s in report["sources"]:
         x=s["timeline"][-1]
         lid=s["captures"][-1]["lim_id"] if x["captured"] else "not observed"
         out.append(f"| {s['id']} | {LABELS[s['status']]} | {x['changed']}/{x['known']} ({pct(x['distance'])}) | {x['known']}/{x['total']} | `{lid}` |")
-    out+=["","The chart counts changed comparable fields against the fixed baseline. Gray denotes missing/incomplete evidence; zero is not inferred. Full field values and evidence are in report.json.","",report["classification_scope"],""]
+    changes=changed_fields(report)
+    out+=["","## What changed (private report)",""]
+    if changes:
+        out+=["| Source / field | Baseline | Observed |","|---|---|---|"]
+        for row in changes:
+            out.append(f"| {_cell(row['source']+'/'+row['field'])} | {_cell(row['baseline'])} | {_cell(row['observed'])} |")
+    else:out.append("No differences in comparable selected fields were established.")
+    out+=["","Full values, including unknown fields and source evidence, are in report.json.","",report["classification_scope"],""]
     return "\n".join(out)
 
-def sector(cx,cy,r0,r1,a,b):
-    def xy(r,t):return f"{cx+r*cos(t):.2f},{cy+r*sin(t):.2f}"
-    arc=1 if b-a>pi else 0
-    return f"M{xy(r0,a)} L{xy(r1,a)} A{r1},{r1} 0 {arc} 1 {xy(r1,b)} L{xy(r0,b)} A{r0},{r0} 0 {arc} 0 {xy(r0,a)} Z"
+def _short(text,limit):
+    return text if len(text)<=limit else text[:limit-1]+"…"
 
 def signal_svg(report,*,as_of=None,example=False):
-    """Aggregate only: no field values, paths, identities of people or external loads."""
-    sources=report["sources"];n=len(sources);overdue,generated=public_state(report,as_of)
+    """Mobile-readable report overview. Aggregate counts only, no private values."""
+    sources=report["sources"];n=len(sources);overdue,_=public_state(report,as_of)
     latest=report["batches"]-1;changed,known,total,gap=aggregate_at(sources,latest)
     ratio=changed/known if known else None
+    incomplete=overdue or known<total or gap or any(s["status"]=="unknown" for s in sources)
     git_axis=report.get("axis")=="git_revision_order"
-    if overdue or known<total or gap or any(s["status"]=="unknown" for s in sources):verdict="INCOMPLETE EVIDENCE"
-    elif any(s["status"]=="persistent_drift" for s in sources):verdict="PERSISTENT DRIFT"
-    elif any(s["status"]=="instability" for s in sources):verdict="INSTABILITY"
-    elif any(s["status"]=="change_detected" for s in sources):verdict="CHANGE SIGNAL · NOT PERSISTENT DRIFT"
-    elif all(s["status"]=="baseline" for s in sources):verdict="BASELINE ONLY"
-    else:verdict="UNCHANGED"
-    h=510+((n+1)//2)*34
-    bg="#0c1421";ink="#edf5fc";muted="#a7b6c9";grid="#304556"
-    # The report may be private. Rendering is local; publishing the aggregate requires opt-in.
-    p=[f'<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="{h}" viewBox="0 0 1080 {h}" role="img" aria-labelledby="title detail">',
-      '<title id="title">LIM measured drift signal</title>',
-      f'<desc id="detail">{esc(report["project"])}; {changed} changed of {known} comparable fields; coverage {known} of {total}; last batch {esc(report["latest_at"])}. Gray means incomplete evidence. No semantic or runtime claim.</desc>',
-      f'<rect width="1080" height="{h}" rx="16" fill="{bg}"/>',
-      '<defs><pattern id="missing" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#192635"/><line x1="0" y1="0" x2="0" y2="6" stroke="#7990a6" stroke-width="2"/></pattern></defs>',
-      '<g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">',
-      f'<text x="40" y="46" fill="{ink}" font-size="26" font-weight="700">LIM / DRIFT SIGNAL</text>',
-      f'<text x="40" y="72" fill="{muted}" font-size="14">{("CONTROLLED EXAMPLE" if example else "PROJECT "+esc(report["project"][:45]))} · {n} SOURCES · {report["batches"]} BATCHES</text>',
-      f'<text x="1040" y="46" text-anchor="end" fill="{muted}" font-size="13">MEASURED {esc(report["latest_at"][:19])} UTC</text>',
-      f'<text x="1040" y="72" text-anchor="end" fill="{COLORS["unknown"] if overdue or known<total or gap else muted}" font-size="14">{("STALE AT RENDER" if overdue else "INCOMPLETE COVERAGE" if known<total or gap else "CAPTURE SNAPSHOT")}</text>',
-      f'<line x1="40" y1="91" x2="1040" y2="91" stroke="{grid}"/>',
-      f'<text x="40" y="122" fill="{muted}" font-size="14">01 / {("GIT REVISION ORDER" if git_axis else "MEASUREMENT ORDER")}</text>',
-      f'<text x="745" y="122" fill="{muted}" font-size="14">02 / SOURCE DISTANCE</text>',
-      f'<text x="95" y="145" fill="{ink}" font-size="13">{changed}/{known} CHANGED · {verdict}</text>']
-    cx,cy,r0,rmax=891,284,37,110
-    for v in (.25,.5,.75,1):
-        radius=r0+(rmax-r0)*v
-        p.append(f'<circle cx="{cx}" cy="{cy}" r="{radius:.1f}" fill="none" stroke="{grid}" stroke-dasharray="3 4"/>')
-        p.append(f'<text x="{cx+6}" y="{cy-radius+13:.1f}" font-size="10" fill="{muted}">{int(v*100)}</text>')
-    for i,s in enumerate(sources):
-        x=s["timeline"][-1];delta=2*pi/n;a=-pi/2+i*delta+min(.035,delta*.1);b=-pi/2+(i+1)*delta-min(.035,delta*.1)
-        color=COLORS[s["status"]];p.append(f'<path d="{sector(cx,cy,r0,rmax,a,b)}" fill="#172533" stroke="{grid}" stroke-width="1"/>')
-        if x["distance"] is not None:
-            rr=r0+max(2,(rmax-r0)*x["distance"])
-            p.append(f'<path d="{sector(cx,cy,r0,rr,a,b)}" fill="{color}" opacity=".92"/>')
-        if x["known"]<x["total"] or s["status"]=="unknown" or overdue:
-            p.append(f'<path d="{sector(cx,cy,rmax-9,rmax,a,b)}" fill="url(#missing)"/>')
-        t=(a+b)/2;lab=rmax+16
-        p.append(f'<text x="{cx+lab*cos(t):.1f}" y="{cy+lab*sin(t)+4:.1f}" text-anchor="middle" fill="{ink}" font-size="{9 if n>16 else 12}">{i+1:02d}</text>')
-    p += [f'<text x="{cx}" y="{cy+1}" text-anchor="middle" fill="{ink}" font-size="24" font-weight="700">{pct(ratio)}</text>',
-          f'<text x="{cx}" y="{cy+19}" text-anchor="middle" fill="{muted}" font-size="11">{changed}/{known} FIELDS</text>',
-          f'<text x="745" y="463" fill="{muted}" font-size="12">Radius = changed / comparable</text>']
-    left,right,top,bottom=95,700,164,421
-    for v in (0,.25,.5,.75,1):
+    # For long reports prioritize changed/incomplete sources, with explicit omitted count.
+    indexed=list(enumerate(sources,1))
+    indexed.sort(key=lambda t:(t[1]["status"] not in ("unknown","change_detected","persistent_drift","instability"),t[0]))
+    shown=indexed[:5];h=370+len(shown)*68+(34 if n>len(shown) else 0)+36
+    p=[f'<svg xmlns="http://www.w3.org/2000/svg" width="640" height="{h}" viewBox="0 0 640 {h}" role="img" aria-labelledby="title detail">',
+       '<title id="title">LIM configuration changes</title>',
+       f'<desc id="detail">{esc(report["project"])}. {changed} of {known} comparable fields differ from baseline, coverage {known}/{total}. A recorded change is not a fault or a severity score.</desc>',
+       f'<rect x="1" y="1" width="638" height="{h-2}" rx="16" stroke="#cfdce6" stroke-width="2" fill="{BG}"/>',
+       '<g font-family="system-ui, -apple-system, Segoe UI, sans-serif">',
+       f'<text x="26" y="40" fill="{INK}" font-size="24" font-weight="700">LIM · Configuration changes</text>',
+       f'<text x="26" y="72" fill="{MUTED}" font-size="19">{esc("Controlled example" if example else _short(report["project"],22))} · {report["batches"]} {"Git revisions" if git_axis else "measurements"} · {n} sources</text>',
+       f'<text x="26" y="128" fill="{INK}" font-size="44" font-weight="700">{changed} / {known}</text>',
+       f'<text x="614" y="111" text-anchor="end" fill="{INK}" font-size="23" font-weight="600">fields changed</text>',
+       f'<text x="614" y="137" text-anchor="end" fill="{MUTED}" font-size="18">Coverage {known}/{total} · {pct(ratio)}</text>',
+       f'<text x="26" y="166" fill="{COLORS["unknown"] if incomplete else MUTED}" font-size="19">{("STALE AT RENDER" if overdue else "Incomplete evidence" if incomplete else "Measured change, not a fault rating")}</text>',
+       f'<line x1="26" y1="182" x2="614" y2="182" stroke="{GRID}"/>',
+       f'<text x="26" y="210" fill="{INK}" font-size="21" font-weight="600">{("GIT REVISION ORDER" if git_axis else "MEASUREMENT ORDER")}</text>']
+    left,right,top,bottom=83,607,228,319
+    for v in (0,.5,1):
         y=bottom-v*(bottom-top)
-        p.append(f'<line x1="{left}" y1="{y:.1f}" x2="{right}" y2="{y:.1f}" stroke="{grid}" stroke-dasharray="3 4"/>')
-        p.append(f'<text x="{left-10}" y="{y+4:.1f}" text-anchor="end" fill="{muted}" font-size="11">{int(v*100)}%</text>')
+        p.append(f'<line x1="{left}" y1="{y:.1f}" x2="{right}" y2="{y:.1f}" stroke="{GRID}" stroke-width="1.5"/>')
+        p.append(f'<text x="{left-10}" y="{y+6:.1f}" text-anchor="end" fill="{MUTED}" font-size="17">{int(v*100)}%</text>')
     first=max(0,latest-23);lastpoint=None
     for i in range(first,latest+1):
         ch,kn,to,g=aggregate_at(sources,i)
         x=left+(right-left)*(i-first)/max(1,latest-first)
         if kn:
             y=bottom-(ch/kn)*(bottom-top);complete=kn==to and not g
-            if complete and lastpoint is not None:p.append(f'<line x1="{lastpoint[0]:.1f}" y1="{lastpoint[1]:.1f}" x2="{x:.1f}" y2="{y:.1f}" stroke="#61c5e0" stroke-width="2.5"/>')
-            p.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="5" fill="{("#61c5e0" if complete else bg)}" stroke="{("#61c5e0" if complete else muted)}" stroke-width="2"/>')
+            # A stepped connector indicates discrete revision comparisons, not interpolated measurements.
+            if complete and lastpoint is not None:p.append(f'<path d="M{lastpoint[0]:.1f},{lastpoint[1]:.1f} H{x:.1f} V{y:.1f}" fill="none" stroke="{BLUE}" stroke-width="3"/>')
+            p.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4.3" fill="{BLUE if complete else BG}" stroke="{BLUE if complete else COLORS["unknown"]}" stroke-width="2"/>')
             lastpoint=(x,y) if complete else None
         else:
-            p.append(f'<text x="{x:.1f}" y="{bottom+14}" fill="{muted}" font-size="12" text-anchor="middle">×</text>');lastpoint=None
+            p.append(f'<text x="{x:.1f}" y="{bottom+7}" fill="{COLORS["unknown"]}" font-size="18" text-anchor="middle">×</text>');lastpoint=None
         if i==first or i==latest:
-            p.append(f'<text x="{x:.1f}" y="{bottom+31}" text-anchor="{("start" if i==first else "end")}" fill="{muted}" font-size="11">{("REVISION" if git_axis else "BATCH")} {i+1}</text>')
-    p += [f'<text x="95" y="476" fill="{muted}" font-size="12">Open dots = partial · gaps not connected · coverage {known}/{total}</text>',
-          f'<line x1="40" y1="488" x2="1040" y2="488" stroke="{grid}"/>']
-    for i,s in enumerate(sources):
-        x=s["timeline"][-1];col=i%2;row=i//2;xx=40+col*508;yy=512+34*row
-        p += [f'<text x="{xx}" y="{yy}" fill="{COLORS[s["status"]]}" font-size="14" font-weight="700">{i+1:02d}</text>',
-              f'<text x="{xx+31}" y="{yy}" fill="{ink}" font-size="13">{esc(s["id"][:19])}</text>',
-              f'<text x="{xx+215}" y="{yy}" fill="{COLORS[s["status"]]}" font-size="11">{LABELS[s["status"]]}</text>',
-              f'<text x="{xx+485}" y="{yy}" text-anchor="end" fill="{ink}" font-size="12">{pct(x["distance"])} · {x["known"]}/{x["total"]}</text>']
-        points=s["timeline"][-12:];previous=None
-        for j,t in enumerate(points):
-            px=xx+340+j*7;py=yy-2-(t["distance"] or 0)*13
-            complete=t["distance"] is not None and t["known"]==t["total"] and not t["gap"] and t["captured"]
-            if complete and previous is not None:p.append(f'<line x1="{previous[0]:.1f}" y1="{previous[1]:.1f}" x2="{px:.1f}" y2="{py:.1f}" stroke="{COLORS[s["status"]]}" stroke-width="1.8"/>')
-            if t["distance"] is not None:p.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="1.8" fill="{COLORS[s["status"]] if complete else bg}" stroke="{muted}"/>')
-            previous=(px,py) if complete else None
+            p.append(f'<text x="{x:.1f}" y="{bottom+22}" text-anchor="{("start" if i==first else "end")}" fill="{MUTED}" font-size="17">{("Rev" if git_axis else "Obs")} {i+1}</text>')
+    p.append(f'<line x1="26" y1="356" x2="614" y2="356" stroke="{GRID}"/>')
+    for row,(index,source) in enumerate(shown):
+        x=source["timeline"][-1];yy=389+row*68
+        color=COLORS[source["status"]];label=LABELS[source["status"]]
+        p.extend([
+            f'<text x="26" y="{yy}" fill="{INK}" font-size="23" font-weight="600">{esc(_short(source["id"],26))}</text>',
+            f'<text x="614" y="{yy}" text-anchor="end" fill="{INK}" font-size="21" font-weight="600">{x["changed"]}/{x["known"]}</text>',
+            f'<text x="26" y="{yy+25}" fill="{color}" font-size="18">{label}</text>',
+            f'<rect x="410" y="{yy+10}" width="204" height="10" rx="5" fill="#e1e9ef"/>',
+            f'<rect x="410" y="{yy+10}" width="{204*(x["distance"] or 0):.2f}" height="10" rx="5" fill="{BLUE}"/>' if x["known"] else "",
+        ])
+        if x["known"]<x["total"]:p.append(f'<text x="614" y="{yy+43}" text-anchor="end" fill="{COLORS["unknown"]}" font-size="16">{x["known"]}/{x["total"]} comparable</text>')
+        p.append(f'<line x1="26" y1="{yy+41}" x2="614" y2="{yy+41}" stroke="{GRID}" opacity=".65"/>')
+    bottomtext=389+len(shown)*68
+    if n>len(shown):
+        p.append(f'<text x="26" y="{bottomtext}" fill="{MUTED}" font-size="18">Showing {len(shown)}/{n} sources · full report below</text>')
+        bottomtext+=30
+    p.append(f'<text x="26" y="{h-17}" fill="{MUTED}" font-size="16">Measured {esc(report["latest_at"][:10])} · {esc(report["latest_at"][11:19])} UTC</text>')
     p.append('</g></svg>')
     return "\n".join(p)+"\n"
