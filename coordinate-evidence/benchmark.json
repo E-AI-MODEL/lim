@@ -1,0 +1,165 @@
+{
+  "geometry": [
+    {
+      "baseline": {
+        "median_ms": 0.04739,
+        "p95_ms": 0.09078
+      },
+      "build_per_series": {
+        "median_ms": 0.09486,
+        "p95_ms": 0.14069
+      },
+      "cache_cold_inclusive": {
+        "median_ms": 0.1014,
+        "p95_ms": 0.15055
+      },
+      "cache_warm": {
+        "median_ms": 0.01427,
+        "p95_ms": 0.03608
+      },
+      "cluster_count": 235,
+      "database_bytes": 552960,
+      "dataset": "500 exporter projections",
+      "exact_nearest_parity": 100,
+      "max_cache_retained_shallow_bytes": 5021,
+      "observations": 500,
+      "timed_queries": 300
+    },
+    {
+      "baseline": {
+        "median_ms": 2.64593,
+        "p95_ms": 3.89558
+      },
+      "build_per_series": {
+        "median_ms": 7.31375,
+        "p95_ms": 7.31375
+      },
+      "cache_cold_inclusive": {
+        "median_ms": 4.40997,
+        "p95_ms": 6.01976
+      },
+      "cache_warm": {
+        "median_ms": 0.23807,
+        "p95_ms": 0.43226
+      },
+      "cluster_count": 1000,
+      "database_bytes": 4878336,
+      "dataset": "10000 synthetic scaling projections",
+      "exact_nearest_parity": 100,
+      "max_cache_retained_shallow_bytes": 296761,
+      "observations": 10000,
+      "timed_queries": 300
+    }
+  ],
+  "relevance": {
+    "baseline": {
+      "median_ms": 0.09029,
+      "p95_ms": 0.1422
+    },
+    "candidates_per_query": 24,
+    "conditioned_cache": {
+      "median_ms": 0.01627,
+      "p95_ms": 0.02253
+    },
+    "conditioned_cold_inclusive": {
+      "median_ms": 0.21032,
+      "p95_ms": 0.32977
+    },
+    "explicit_filter_reference": {
+      "median_ms": 0.09414,
+      "p95_ms": 0.13775
+    },
+    "explicit_filter_reference_parity": 100,
+    "label_sha256": "2a662ee1f3d2b5a476e04a211a89674d4beae3bba9bccec3b28fb746505ac0d0",
+    "labelled_relevance": {
+      "new": {
+        "easy": {
+          "empty": 0,
+          "known_irrelevant": 0,
+          "perfect_top5": 20,
+          "relevant": 100,
+          "unknown": 0
+        },
+        "hard": {
+          "empty": 0,
+          "known_irrelevant": 0,
+          "perfect_top5": 20,
+          "relevant": 100,
+          "unknown": 0
+        },
+        "mixed": {
+          "empty": 0,
+          "known_irrelevant": 0,
+          "perfect_top5": 20,
+          "relevant": 100,
+          "unknown": 0
+        },
+        "no_match": {
+          "empty": 100,
+          "known_irrelevant": 0,
+          "perfect_top5": 0,
+          "relevant": 0,
+          "unknown": 0
+        },
+        "query_missing": {
+          "empty": 100,
+          "known_irrelevant": 0,
+          "perfect_top5": 0,
+          "relevant": 0,
+          "unknown": 0
+        }
+      },
+      "old": {
+        "easy": {
+          "empty": 0,
+          "known_irrelevant": 0,
+          "perfect_top5": 15,
+          "relevant": 95,
+          "unknown": 5
+        },
+        "hard": {
+          "empty": 0,
+          "known_irrelevant": 84,
+          "perfect_top5": 0,
+          "relevant": 0,
+          "unknown": 16
+        },
+        "mixed": {
+          "empty": 0,
+          "known_irrelevant": 66,
+          "perfect_top5": 0,
+          "relevant": 26,
+          "unknown": 8
+        },
+        "no_match": {
+          "empty": 0,
+          "known_irrelevant": 84,
+          "perfect_top5": 0,
+          "relevant": 0,
+          "unknown": 16
+        },
+        "query_missing": {
+          "empty": 0,
+          "known_irrelevant": 0,
+          "perfect_top5": 0,
+          "relevant": 0,
+          "unknown": 100
+        }
+      }
+    },
+    "limitation": "Author-designed controlled relevance tasks: correct candidates satisfy an explicitly chosen requirement. Unknowns counted separately. This establishes constraint fidelity, not independent evidence of semantic relevance.",
+    "neutral_cache": {
+      "median_ms": 0.02371,
+      "p95_ms": 0.03864
+    },
+    "predictions_sha256": "b7bff6b377f4a127d29d63883655cc122b5437f351594a75e232cd01a69c3601",
+    "queries": 100,
+    "query_classes": [
+      "evidence/target",
+      "plan/target",
+      "preference",
+      "source/target",
+      "worker/source-6"
+    ]
+  }
+}

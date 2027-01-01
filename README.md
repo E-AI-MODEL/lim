@@ -43,3 +43,11 @@ python lim_vector.py --db lim.sqlite read LIM2.<system>.<method>.<fingerprint>.<
 ```
 
 [Measured space and lookup performance](vector-evidence/benchmark.json) uses the same normalized fields in the vector and text baselines. Tool-configuration observations only; no personal identifiers or claims about learning or internal model behavior.
+
+### Repeated coordinate queries (optional)
+
+[CoordinateIndex](COORDINATES.md) builds a bounded in-memory one-hot representation for one comparable series. It preserves the exact original ranking and optionally requires explicit known field equality. Use it for **repeated** queries; cold construction is slower than the existing single-query path. No global domain weights are imposed.
+
+```sh
+python coordinate_index.py --db lim.sqlite --series LIM2.<system>.<method> < coordinate-queries.jsonl
+```
