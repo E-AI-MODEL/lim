@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc"><title id="title">LIM multidimensional cluster retrieval</title><desc id="desc">Four actual releases form three exact states. Two older release states score one-third and zero against the query state. A zero-overlap state is not returned.</desc>
+<rect x="0" y="0" width="1200" height="420" rx="24" fill="#0c1824"/>
+<text x="38" y="39" font-family="system-ui,Arial,sans-serif" font-size="16" fill="#65e0cb" font-weight="750">LIM  /  MULTIDIMENSIONAL RETRIEVAL</text>
+<text x="38" y="79" font-family="system-ui,Arial,sans-serif" font-size="31" fill="#f1f8fb" font-weight="750">Four releases. Three distinct states.</text>
+<text x="39" y="108" font-family="system-ui,Arial,sans-serif" font-size="17" fill="#a5bac6" font-weight="400">Actual declared configurations of actions/upload-artifact · same scope and method</text>
+<rect x="38" y="127" width="1124" height="244" rx="16" fill="#142839" stroke="#294756"/>
+<text x="57" y="155" font-family="system-ui,Arial,sans-serif" font-size="13" fill="#68e0ca" font-weight="750">OBSERVATIONS</text>
+<text x="297" y="155" font-family="system-ui,Arial,sans-serif" font-size="13" fill="#68e0ca" font-weight="750">CATEGORICAL AXES (ONE-HOT)</text>
+<text x="966" y="155" font-family="system-ui,Arial,sans-serif" font-size="13" fill="#68e0ca" font-weight="750">JACCARD vs A</text>
+<text x="302" y="185" font-family="monospace" font-size="15" fill="#a5bac6" font-weight="500">node24</text>
+<text x="452" y="185" font-family="monospace" font-size="15" fill="#a5bac6" font-weight="500">node20</text>
+<text x="602" y="185" font-family="monospace" font-size="15" fill="#a5bac6" font-weight="500">upload/index.js</text>
+<text x="777" y="185" font-family="monospace" font-size="15" fill="#a5bac6" font-weight="500">index.js</text>
+<text x="57" y="225" font-family="system-ui,Arial,sans-serif" font-size="17" fill="#e5f2f7" font-weight="650">A · v7.0.2 / v7.0.1</text>
+<rect x="302" y="203" width="82" height="35" rx="7" fill="#1d4c50"/>
+<text x="336" y="226" font-family="monospace" font-size="17" fill="#80e5d3" font-weight="700">1</text>
+<rect x="452" y="203" width="82" height="35" rx="7" fill="#293747"/>
+<text x="486" y="226" font-family="monospace" font-size="17" fill="#9bb2bd" font-weight="700">0</text>
+<rect x="602" y="203" width="82" height="35" rx="7" fill="#1d4c50"/>
+<text x="636" y="226" font-family="monospace" font-size="17" fill="#80e5d3" font-weight="700">1</text>
+<rect x="777" y="203" width="82" height="35" rx="7" fill="#293747"/>
+<text x="811" y="226" font-family="monospace" font-size="17" fill="#9bb2bd" font-weight="700">0</text>
+<text x="966" y="226" font-family="system-ui,Arial,sans-serif" font-size="16" fill="#80e5d3" font-weight="650">1.000 · exact</text>
+<text x="57" y="276" font-family="system-ui,Arial,sans-serif" font-size="17" fill="#e5f2f7" font-weight="650">B · v5.0.0</text>
+<rect x="302" y="254" width="82" height="35" rx="7" fill="#293747"/>
+<text x="336" y="277" font-family="monospace" font-size="17" fill="#9bb2bd" font-weight="700">0</text>
+<rect x="452" y="254" width="82" height="35" rx="7" fill="#1d4c50"/>
+<text x="486" y="277" font-family="monospace" font-size="17" fill="#80e5d3" font-weight="700">1</text>
+<rect x="602" y="254" width="82" height="35" rx="7" fill="#1d4c50"/>
+<text x="636" y="277" font-family="monospace" font-size="17" fill="#80e5d3" font-weight="700">1</text>
+<rect x="777" y="254" width="82" height="35" rx="7" fill="#293747"/>
+<text x="811" y="277" font-family="monospace" font-size="17" fill="#9bb2bd" font-weight="700">0</text>
+<text x="966" y="277" font-family="system-ui,Arial,sans-serif" font-size="16" fill="#80e5d3" font-weight="650">0.333 · related</text>
+<text x="57" y="327" font-family="system-ui,Arial,sans-serif" font-size="17" fill="#e5f2f7" font-weight="650">C · v4.2.0</text>
+<rect x="302" y="305" width="82" height="35" rx="7" fill="#293747"/>
+<text x="336" y="328" font-family="monospace" font-size="17" fill="#9bb2bd" font-weight="700">0</text>
+<rect x="452" y="305" width="82" height="35" rx="7" fill="#1d4c50"/>
+<text x="486" y="328" font-family="monospace" font-size="17" fill="#80e5d3" font-weight="700">1</text>
+<rect x="602" y="305" width="82" height="35" rx="7" fill="#293747"/>
+<text x="636" y="328" font-family="monospace" font-size="17" fill="#9bb2bd" font-weight="700">0</text>
+<rect x="777" y="305" width="82" height="35" rx="7" fill="#1d4c50"/>
+<text x="811" y="328" font-family="monospace" font-size="17" fill="#80e5d3" font-weight="700">1</text>
+<text x="966" y="328" font-family="system-ui,Arial,sans-serif" font-size="16" fill="#e7b773" font-weight="650">0.000 · excluded</text>
+<text x="57" y="360" font-family="system-ui,Arial,sans-serif" font-size="15" fill="#a5bac6" font-weight="400">A stores one state vector with two distinct measurement receipts.</text>
+<text x="40" y="401" font-family="system-ui,Arial,sans-serif" font-size="16" fill="#a5bac6" font-weight="400">Axis IDs are categorical, not distances. Similarity = shared known features / union of known features.</text>
+</svg>

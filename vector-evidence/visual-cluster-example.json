@@ -1,0 +1,82 @@
+[
+  {
+    "document_key": "v7.0.2:cf430e030ddbb5b0abf93d22962f4752f3646cd9:action.yml",
+    "evidence_kind": "declared_release_configuration",
+    "fields": {
+      "declared/entrypoint/action": "dist/upload/index.js",
+      "declared/runtime/action": "node24"
+    },
+    "id": "4550841332de3272607b631c1828eba848f8da2d4f0fdc59af2f318ec9dd18f0",
+    "locator": "action.yml",
+    "method": "lim-ingest-v1:github-action-metadata-v1",
+    "observed_at": "2027-01-01T04:16:41.069948+00:00",
+    "record_sha256": "73a3ad84b9177e81ea6c9bccfc1142f6277e374b4d174ebfef9fb69d67569efa",
+    "revision": "cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+    "schema": "lim-ingest-v1",
+    "scope": "actions/upload-artifact",
+    "source_id": "upload-artifact-releases",
+    "source_sha256": "c5979822866a72362e609844b6ebe77d4b7e759af68cc1c2c425dcf51481fab4",
+    "source_time": null,
+    "source_version": "v7.0.2"
+  },
+  {
+    "document_key": "v7.0.1:043fb46d1a93c77aae656e7c1c64a875d1fc6a0a:action.yml",
+    "evidence_kind": "declared_release_configuration",
+    "fields": {
+      "declared/entrypoint/action": "dist/upload/index.js",
+      "declared/runtime/action": "node24"
+    },
+    "id": "363828a867e69823c51c09080f4e05f4cd9a74c942fd258ec778c798713473d6",
+    "locator": "action.yml",
+    "method": "lim-ingest-v1:github-action-metadata-v1",
+    "observed_at": "2027-01-01T04:16:42.580683+00:00",
+    "record_sha256": "ce6e30bbaaa27d1a77c3ea9a8c9ed6a3f6eddc2016c5350493a3b237f2e99ea1",
+    "revision": "043fb46d1a93c77aae656e7c1c64a875d1fc6a0a",
+    "schema": "lim-ingest-v1",
+    "scope": "actions/upload-artifact",
+    "source_id": "upload-artifact-releases",
+    "source_sha256": "c5979822866a72362e609844b6ebe77d4b7e759af68cc1c2c425dcf51481fab4",
+    "source_time": null,
+    "source_version": "v7.0.1"
+  },
+  {
+    "document_key": "v5.0.0:330a01c490aca151604b8cf639adc76d48f6c5d4:action.yml",
+    "evidence_kind": "declared_release_configuration",
+    "fields": {
+      "declared/entrypoint/action": "dist/upload/index.js",
+      "declared/runtime/action": "node20"
+    },
+    "id": "7e55a1fb9f0ce7fa6279a1153ae479db3173fd097fef4c35394c6079dfde65c2",
+    "locator": "action.yml",
+    "method": "lim-ingest-v1:github-action-metadata-v1",
+    "observed_at": "2027-01-01T04:16:47.519291+00:00",
+    "record_sha256": "0677a82c2ece833dd2f71964afe0e4315fe1cb3eec847acbd44cd86fc1f07393",
+    "revision": "330a01c490aca151604b8cf639adc76d48f6c5d4",
+    "schema": "lim-ingest-v1",
+    "scope": "actions/upload-artifact",
+    "source_id": "upload-artifact-releases",
+    "source_sha256": "29b21270ff44638a165ea12abb4481796770c629e513217af7b4df1aa3821177",
+    "source_time": null,
+    "source_version": "v5.0.0"
+  },
+  {
+    "document_key": "v4.2.0:694cdabd8bdb0f10b2cea11669e1bf5453eed0a6:action.yml",
+    "evidence_kind": "declared_release_configuration",
+    "fields": {
+      "declared/entrypoint/action": "dist/index.js",
+      "declared/runtime/action": "node20"
+    },
+    "id": "3c4a1d5c9fad76872ebbe98e1ae01e6268ae3a6296b4f98d30b5a2963c082849",
+    "locator": "action.yml",
+    "method": "lim-ingest-v1:github-action-metadata-v1",
+    "observed_at": "2027-01-01T04:21:28.702176+00:00",
+    "record_sha256": "eef5f11b4d4c0433e8fc5db1dc0c0937d6f16b45ce74bd406207c0b288ca839f",
+    "revision": "694cdabd8bdb0f10b2cea11669e1bf5453eed0a6",
+    "schema": "lim-ingest-v1",
+    "scope": "actions/upload-artifact",
+    "source_id": "upload-artifact-releases",
+    "source_sha256": "8bec4492af50ed71267a1174df2e4cc31d2307c7d67286e45528dc269fccd354",
+    "source_time": null,
+    "source_version": "v4.2.0"
+  }
+]

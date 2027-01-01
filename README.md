@@ -62,6 +62,18 @@ eai-lim ingest --archive ./local-archive collect
 
 A reviewed local enclosure can be ingested with the [local source contract](sources-local.example.json). Read [Ingestion](INGESTION.md) before introducing sources.
 
+## How vectorization works
+
+![From a real npm release record to its packed LIM vector](assets/lim-vectorization.svg)
+
+This example uses a real external [npm release observation](https://github.com/E-AI-MODEL/lim/blob/5c49850ddc551a4b92bb0f3b903c54c59f894643/archive/shards/000004-173cfa43d55b98fd.jsonl#L182). Each complete field/value pair receives a categorical dictionary token. The packed vector references that dictionary; original projected values and source receipts remain recoverable. The 20-byte state shown is not the total storage requirement. Token IDs are local to the index; the LIM2 state fingerprint is independent of them.
+
+![Four actual release observations, three exact clusters and their similarity](assets/lim-clusters.svg)
+
+The second figure compares four actual public Action release configurations, captured in the [bootstrap archive](https://github.com/E-AI-MODEL/lim/tree/a02158e76353100529726143c47714a1384c04c2/archive). Two measurements share one exact state; related states are ranked by known-field Jaccard similarity, not by numeric token distance. This is a declared-state example, not measured runtime drift.
+
+[Vector implementation and benchmarks](VECTOR.md) · [Coordinate index](COORDINATES.md) · [Reproduce both illustrations](scripts/render_vector_illustration.py)
+
 ## Evidence & performance
 
 | Measurement | Result |
