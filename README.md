@@ -61,7 +61,7 @@ Keep the ledger and reports private. Multi-source reports also generate a [compa
 
 A change can improve one criterion and leave another unresolved. A [versioned goal contract](docs/ALIGNMENT.md) specifies the expected value and the kind of evidence each criterion requires. LIM reports `met`, `not_met` or `unknown`. A missing runtime observation cannot satisfy a runtime criterion.
 
-**External pilot.** One observer changed and restored a setting in Teachable Machine, Google Translate and Bing Translator. The blinded scorer recognized all six visible transitions. It also accepted all three deliberately incorrect intermediate values because it only checked for a change and a return. A separate check added after inspection caught all three using explicit expected values. [Protocol, evidence gaps and replay instructions](docs/EXTERNAL_CONTROLS.md).
+**External pilot.** One observer changed and restored a setting in Teachable Machine, Google Translate and Bing Translator. The blinded scorer recognized all six visible transitions. It also accepted all three deliberately incorrect intermediate values because it only checked for a change and a return. The new [route check](docs/EXTERNAL_CONTROLS.md#verify-the-intended-route) compares each action and expected state. It caught all three substitutions on replay. [Protocol, evidence gaps and replay instructions](docs/EXTERNAL_CONTROLS.md).
 
 ## Public evidence
 
