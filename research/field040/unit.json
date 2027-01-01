@@ -1,0 +1,18 @@
+{
+  "schema": "lim-route-v1",
+  "id": "unit-v1",
+  "steps": [
+    {
+      "action": "select",
+      "state": "meter"
+    },
+    {
+      "action": "select",
+      "state": "kilometer"
+    },
+    {
+      "action": "select",
+      "state": "meter"
+    }
+  ]
+}
