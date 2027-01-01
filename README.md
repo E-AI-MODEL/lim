@@ -51,3 +51,7 @@ python lim_vector.py --db lim.sqlite read LIM2.<system>.<method>.<fingerprint>.<
 ```sh
 python coordinate_index.py --db lim.sqlite --series LIM2.<system>.<method> < coordinate-queries.jsonl
 ```
+
+### Semantic normalization (two independent routes)
+
+[Semantic adapter](SEMANTICS.md) maps reviewed source-contract fields into typed LIM concepts without a language model. It retains declared, observed, and visible-interface categories. The optional local MiniLM encoder proposes matches for unfamiliar terms, never admits an unreviewed mapping. The old vector, history and coordinate APIs remain unchanged.

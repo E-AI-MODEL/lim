@@ -1,0 +1,147 @@
+{
+  "accepted_unreviewed_mappings": 0,
+  "cases": 100,
+  "dataset": "author-written controlled labels, not independently authored or trained on",
+  "lexical": {
+    "conflict": {
+      "abstentions": 10,
+      "correct_top1_candidates": 0,
+      "correct_top3": 0,
+      "count": 10,
+      "wrong_candidates": 0
+    },
+    "missing_context": {
+      "abstentions": 10,
+      "correct_top1_candidates": 0,
+      "correct_top3": 0,
+      "count": 10,
+      "wrong_candidates": 0
+    },
+    "negative": {
+      "abstentions": 16,
+      "correct_top1_candidates": 0,
+      "correct_top3": 0,
+      "count": 22,
+      "wrong_candidates": 6
+    },
+    "novel": {
+      "abstentions": 12,
+      "correct_top1_candidates": 25,
+      "correct_top3": 37,
+      "count": 38,
+      "wrong_candidates": 1
+    },
+    "registered": {
+      "abstentions": 15,
+      "correct_top1_candidates": 5,
+      "correct_top3": 19,
+      "count": 20,
+      "wrong_candidates": 0
+    }
+  },
+  "minilm_after_registry": {
+    "conflict": {
+      "abstentions": 10,
+      "correct_top1_candidates": 0,
+      "correct_top3": 0,
+      "count": 10,
+      "wrong_candidates": 0
+    },
+    "missing_context": {
+      "abstentions": 10,
+      "correct_top1_candidates": 0,
+      "correct_top3": 0,
+      "count": 10,
+      "wrong_candidates": 0
+    },
+    "negative": {
+      "abstentions": 13,
+      "correct_top1_candidates": 0,
+      "correct_top3": 0,
+      "count": 22,
+      "wrong_candidates": 9
+    },
+    "novel": {
+      "abstentions": 2,
+      "correct_top1_candidates": 36,
+      "correct_top3": 38,
+      "count": 38,
+      "wrong_candidates": 0
+    },
+    "registered": {
+      "abstentions": 20,
+      "correct_top1_candidates": 0,
+      "correct_top3": 0,
+      "count": 20,
+      "wrong_candidates": 0
+    }
+  },
+  "minilm_standalone": {
+    "conflict": {
+      "abstentions": 10,
+      "correct_top1_candidates": 0,
+      "correct_top3": 0,
+      "count": 10,
+      "wrong_candidates": 0
+    },
+    "missing_context": {
+      "abstentions": 10,
+      "correct_top1_candidates": 0,
+      "correct_top3": 0,
+      "count": 10,
+      "wrong_candidates": 0
+    },
+    "negative": {
+      "abstentions": 13,
+      "correct_top1_candidates": 0,
+      "correct_top3": 0,
+      "count": 22,
+      "wrong_candidates": 9
+    },
+    "novel": {
+      "abstentions": 2,
+      "correct_top1_candidates": 36,
+      "correct_top3": 38,
+      "count": 38,
+      "wrong_candidates": 0
+    },
+    "registered": {
+      "abstentions": 4,
+      "correct_top1_candidates": 16,
+      "correct_top3": 18,
+      "count": 20,
+      "wrong_candidates": 0
+    }
+  },
+  "model": "sentence-transformers/all-MiniLM-L6-v2@855bcf54d21334332f75db10bdd48970ff0ef547",
+  "registered_mapping": {
+    "correct_mappings": 20,
+    "unmapped_or_incompatible": 80,
+    "wrong_mappings": 0
+  },
+  "thresholds": {
+    "cosine": 0.4,
+    "lexical_jaccard": 0.2,
+    "lexical_margin": 0.05,
+    "margin": 0.04
+  },
+  "timing": {
+    "deterministic": {
+      "median_ms": 0.00035099999999999997,
+      "p95_ms": 0.002404
+    },
+    "integrated_route": {
+      "median_ms": 1.5314245,
+      "p95_ms": 2.1901
+    },
+    "lexical": {
+      "median_ms": 0.0259345,
+      "p95_ms": 0.08439
+    },
+    "minilm": {
+      "median_ms": 1.5571685,
+      "p95_ms": 2.17156
+    },
+    "model_init_seconds": 0.5286181310075335
+  }
+}
