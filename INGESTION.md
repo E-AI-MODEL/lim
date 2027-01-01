@@ -71,3 +71,12 @@ The workflow `.github/workflows/lim-collect.yml` runs on the repository's main b
 The published bootstrap is a verified 734-record archive: 86 external GitHub Action configurations, 600 external npm package configurations and 48 EAIwork receipts, collected in 152 successful requests across three accepted rounds; an additional six-request replay added zero records. Three shards and their chained manifest were verified; replay into SQLite recovered all 734 records. See [bootstrap evidence](ingestion-evidence/live-bootstrap.json).
 
 The independent synthetic test exercised 100,000 locally generated records in 400 shards: append 6.125 s, verification 1.870 s, index rebuild 11.596 s, and duplicate replay 7.638 s with all 100,000 duplicates rejected. Archive 65,884,580 bytes; index 42,520,576 bytes. These figures are local and hardware-dependent; no synthetic records were published. See [raw benchmark](ingestion-evidence/scale.json).
+
+| Measurement | Result |
+|---|---:|
+| Synthetic intake scale | 100,000 records |
+| Append throughput | 16,325 records/s |
+| Verified SQLite rebuild | 11.596 s |
+| Duplicate replay | 100,000 rejected |
+
+Synthetic throughput is not a count of public observations, nor a cross-hardware performance promise.

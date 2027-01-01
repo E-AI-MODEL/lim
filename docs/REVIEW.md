@@ -12,11 +12,35 @@ Start with a question that a record can answer. Keep the revision, selected fiel
 | CI workflow | 0, 0, 0, 0, 0, 0, 1 |
 | Collection workflow | 0, 0, 0, 0, 0, 0, 0 |
 
-The final batch differs on 2 of 12 fields. A reviewer can locate the two affected sources and inspect their revisions. The record ends at the change. Persistence is still open. [Compare your own releases](../README.md#1-github-release).
+The final batch differs on 2 of 12 fields. A reviewer can locate the two affected sources and inspect their revisions. The record ends at the change. Persistence is still open. [Compare your own releases](PROJECT.md#a-github-release-comparison).
+
+### An external example
+
+Compare two releases of [Requests](https://github.com/psf/requests), a project that LIM's authors do not control.
+
+```bash
+git clone https://github.com/psf/requests.git
+cd requests
+eai-lim project init --detect
+eai-lim project init --approve
+eai-lim project release --previous v2.31.0 --current v2.32.3
+cat .lim/report/report.md
+```
+
+Run on 2027-01-01, the report shows:
+
+| Finding | Evidence in the two tags |
+|---|---|
+| One workflow file added | `close-issues.yml` runs on the `issues` event |
+| Action references changed in four workflows | Version tags such as `actions/checkout@v2` became full commit hashes |
+| One CI job added | `no_chardet` in `run-tests.yml` |
+| Python package fields not established | `pyproject.toml` has no `[project]` table in either tag |
+
+Detection reads the current checkout. Workflows that were added to Requests after v2.32.3 therefore appear as "File not in these versions".
 
 ## Does the declared control match the expectation?
 
-Run the [audit example](../README.md#3-audit-evidence). This excerpt comes from the synthetic controls template.
+Run the [audit example](PROJECT.md#c-audit-evidence). This excerpt comes from the synthetic controls template.
 
 | Field | Baseline | Current | Comparison | Previous | Window pattern |
 |---|---|---|---|---|---|
