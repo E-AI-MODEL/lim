@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="104" viewBox="0 0 960 104" role="img" aria-labelledby="t">
+<title id="t">LIM · Observable system drift</title>
+<defs><linearGradient id="bg"><stop stop-color="#081521"/><stop offset="1" stop-color="#153443"/></linearGradient>
+<pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#6993a4" opacity=".35"/></pattern></defs>
+<rect width="960" height="104" rx="14" fill="url(#bg)"/>
+<rect x="520" width="428" height="104" fill="url(#grid)"/>
+<g font-family="DejaVu Sans,Arial,sans-serif"><text x="28" y="71" font-size="54" font-weight="bold" letter-spacing="-2" fill="#f3fbff">LIM</text>
+<path d="M166 29v46" stroke="#52818d"/>
+<text x="192" y="61" font-size="25" fill="#d2e8ee">Observable system drift</text></g>
+<path d="M556 71H918" stroke="#89a5b4" stroke-dasharray="4 6"/>
+<g stroke="#60e1c9" stroke-width="3" fill="#102937"><path d="M556 71H664L719 35H910"/>
+<circle cx="556" cy="71" r="5"/><circle cx="610" cy="71" r="5"/><circle cx="664" cy="71" r="5"/><circle cx="719" cy="35" r="5"/><circle cx="783" cy="35" r="5"/><circle cx="847" cy="35" r="5"/><circle cx="910" cy="35" r="6" fill="#60e1c9"/></g></svg>

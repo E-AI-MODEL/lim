@@ -70,7 +70,7 @@ The primary line plots `changed / comparable baseline fields` per batch; it is n
 
 ### Add the compact badge to your README
 
-Multi-source reports include a 20 px high `badge.svg` and a separate detailed `signal.svg`. Copy the reviewed badge from `.lim/report/` to `assets/lim-badge.svg` and link to an approved report or release. Keep the ledger and private reports out of Git.
+Multi-source reports include an 18 px high `badge.svg` and a separate detailed `signal.svg`. Copy the reviewed badge from `.lim/report/` to `assets/lim-badge.svg` and link to an approved report or release. Keep the ledger and private reports out of Git.
 
 [![LIM change snapshot](../assets/lim-badge.svg)](../assets/lim-drift-signal.svg)
 
@@ -78,7 +78,7 @@ Multi-source reports include a 20 px high `badge.svg` and a separate detailed `s
 [![LIM change snapshot](assets/lim-badge.svg)](https://github.com/OWNER/REPO/releases)
 ```
 
-Replace the link target with your public evidence URL. The badge shows changed fields divided by comparable fields at capture time. Baseline, incomplete and stale states replace the count when applicable.
+Replace the link target with your public evidence URL. The badge (Δ) shows changed fields divided by comparable fields at capture time. Baseline, incomplete and stale states replace the count when applicable.
 
 For automatic updates, adapt the [release workflow](../.github/examples/lim-signal-on-release.yml). Create a separate `lim-signal` branch, pin a reviewed LIM commit with badge support and set `LIM_PUBLISH_SIGNAL=true`. This example publishes only `badge.svg` at `https://raw.githubusercontent.com/OWNER/REPO/lim-signal/badge.svg`. Old charts on that branch will no longer refresh. Release comparisons cover two revisions.
 
