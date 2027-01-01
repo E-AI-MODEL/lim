@@ -1,0 +1,18 @@
+{
+  "schema": "lim-route-v1",
+  "id": "activation-v1",
+  "steps": [
+    {
+      "action": "select",
+      "state": "relu"
+    },
+    {
+      "action": "select",
+      "state": "tanh"
+    },
+    {
+      "action": "select",
+      "state": "relu"
+    }
+  ]
+}
