@@ -1,0 +1,43 @@
+name: LIM release observation
+description: Compare declared configuration at two reachable Git revisions and export verifiable LIM reports.
+inputs:
+  config:
+    description: Relative path to reviewed lim.yaml in the checked-out project.
+    required: false
+    default: lim.yaml
+  current:
+    description: Exact current Git ref (usually the published release tag).
+    required: true
+  previous:
+    description: Optional previous Git tag/ref; defaults to nearest reachable v* tag.
+    required: false
+    default: ''
+outputs:
+  report-dir:
+    description: Folder containing report.json and report.md.
+    value: ${{ steps.lim.outputs.report-dir }}
+runs:
+  using: composite
+  steps:
+    - name: Capture and compare without executing repository code
+      id: lim
+      shell: bash
+      env:
+        LIM_CONFIG: ${{ inputs.config }}
+        LIM_CURRENT: ${{ inputs.current }}
+        LIM_PREVIOUS: ${{ inputs.previous }}
+      run: |
+        set -euo pipefail
+        cd "$GITHUB_ACTION_PATH"
+        venv="$(mktemp -d "$RUNNER_TEMP/lim-venv-XXXXXX")"
+        trap 'rm -rf "$venv"' EXIT
+        python3 -I -m venv "$venv"
+        "$venv/bin/python" -I -m pip install --disable-pip-version-check --no-cache-dir 'PyYAML==6.0.3'
+        export PYTHONPATH="$GITHUB_ACTION_PATH"
+        config="$("$venv/bin/python" -c 'from pathlib import Path; import os; w=Path(os.environ["GITHUB_WORKSPACE"]).resolve(); p=(w/os.environ["LIM_CONFIG"]).resolve(strict=True); assert p.is_relative_to(w) and p.is_file() and "\n" not in str(p) and "\r" not in str(p);print(p)')"
+        id="lim-release-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+        args=(project release --config "$config" --current "$LIM_CURRENT" --ledger ".lim/$id.jsonl" --out ".lim/$id")
+        if [[ -n "$LIM_PREVIOUS" ]]; then args+=(--previous "$LIM_PREVIOUS"); fi
+        "$venv/bin/python" -m eai_lim "${args[@]}"
+        path="$(dirname "$config")/.lim/$id"
+        printf 'report-dir=%s\n' "$path" >> "$GITHUB_OUTPUT"

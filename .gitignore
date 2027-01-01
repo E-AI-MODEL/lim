@@ -18,3 +18,4 @@ series-evidence/inputs.jsonl
 series-evidence/predictions.jsonl
 vector-evidence/*.log
 semantic-evidence/run.log
+.lim/

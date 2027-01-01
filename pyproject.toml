@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "eai-lim"
-version = "0.1.0"
+version = "0.2.0"
 description = "Deterministic, evidence-bound observation indexing and longitudinal drift analysis."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -17,6 +17,7 @@ classifiers = [
 ]
 
 [project.optional-dependencies]
+config = ["PyYAML==6.0.3"]
 encoder = ["numpy>=1.26,<3", "onnxruntime==1.22.1", "tokenizers==0.21.4"]
 
 [project.scripts]
@@ -28,7 +29,7 @@ Documentation = "https://github.com/E-AI-MODEL/lim/blob/main/docs/index.md"
 
 [tool.setuptools]
 packages = ["eai_lim"]
-py-modules = ["lim", "drift", "structural", "longitudinal", "observed_panel", "lim_vector", "coordinate_index", "semantic_registry", "semantic_adapter", "minilm_suggest", "ingestion", "public_panel"]
+py-modules = ["lim", "drift", "structural", "longitudinal", "observed_panel", "lim_vector", "coordinate_index", "semantic_registry", "semantic_adapter", "minilm_suggest", "ingestion", "public_panel", "project_config", "project_adapters", "project_store", "project_report"]
 
 [tool.setuptools.package-data]
-eai_lim = ["sources.json"]
+eai_lim = ["sources.json", "semantic-registry-v1.json", "templates/*/*"]

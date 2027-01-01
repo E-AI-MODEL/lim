@@ -20,7 +20,41 @@ jobs:
       - name: Install public CLI in a clean environment
         run: |
           python3 -m venv "$RUNNER_TEMP/lim-venv"
-          "$RUNNER_TEMP/lim-venv/bin/python" -m pip install --no-cache-dir "setuptools==80.9.0" "wheel==0.45.1"
+          "$RUNNER_TEMP/lim-venv/bin/python" -m pip install --no-cache-dir "setuptools==80.9.0" "wheel==0.45.1" "PyYAML==6.0.3"
           "$RUNNER_TEMP/lim-venv/bin/python" -m pip install --no-build-isolation --no-deps .
           "$RUNNER_TEMP/lim-venv/bin/eai-lim" --version
           "$RUNNER_TEMP/lim-venv/bin/eai-lim" ingest --help
+
+          "$RUNNER_TEMP/lim-venv/bin/python" -m unittest -q
+          "$RUNNER_TEMP/lim-venv/bin/eai-lim" project --help
+      - name: Prepare disposable release fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir lim-action-fixture
+          python3 -m eai_lim project init --template github-release --directory lim-action-fixture
+          cd lim-action-fixture
+          git init -q
+          git config user.name "LIM fixture"
+          git config user.email "fixture@example.invalid"
+          printf '%s\n' '{"engines":{"node":">=20"},"dependencies":{},"private":true}' > package.json
+          git add package.json
+          git commit -qm first
+          git tag v1.0.0
+          printf '%s\n' '{"engines":{"node":">=24"},"dependencies":{},"private":true}' > package.json
+          git add package.json
+          git commit -qm second
+          git tag v1.1.0
+      - name: Exercise public composite release Action
+        uses: ./
+        id: lim-action
+        with:
+          config: lim-action-fixture/lim.yaml
+          current: v1.1.0
+          previous: v1.0.0
+      - name: Verify the actual generated report
+        shell: bash
+        env:
+          LIM_REPORT: ${{ steps.lim-action.outputs.report-dir }}
+        run: |
+          python3 -c 'import json,os,pathlib; p=pathlib.Path(os.environ["LIM_REPORT"]); r=json.loads((p/"report.json").read_text()); assert r["observations"]==2 and r["summary"]["changed"]==1 and p.joinpath("report.md").is_file()'

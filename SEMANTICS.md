@@ -14,7 +14,7 @@ source contract + structured evidence
 
 ## Route 1 — deterministic semantic adapter
 
-The versioned registry contains 19 canonical concepts and 20 reviewed field bindings covering five source contracts. All are domain-neutral, apart from the specialized visible training controls in the public example. A mapping is scoped to its source contract and exact field path. For example, EAIwork's declared input binding is not evidence that the worker actually consumed that input, GitHub's declared runtime is not an observed worker, and an interface release label is not a verified software version. Distinct incompatible concepts are not merged merely because their words are similar.
+The [versioned registry artifact](eai_lim/semantic-registry-v1.json) is consumed directly by the implementation. It contains 19 canonical concepts and 20 reviewed field bindings covering five source contracts. All are domain-neutral, apart from the specialized visible training controls in the public example. A mapping is scoped to its source contract and exact field path. For example, EAIwork's declared input binding is not evidence that the worker actually consumed that input, GitHub's declared runtime is not an observed worker, and an interface release label is not a verified software version. Distinct incompatible concepts are not merged merely because their words are similar.
 
 | Source contract | Reviewed scope |
 |---|---|

@@ -1,0 +1,8 @@
+{
+  "source": "synthetic-boundary-test",
+  "states": 4100,
+  "cache_rejection": "series exceeds coordinate cache bound",
+  "exact_unfiltered_parity": true,
+  "explicit_required_filter_parity": true,
+  "fallback_median_ms": 8.822073999908753
+}

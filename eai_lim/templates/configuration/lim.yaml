@@ -1,0 +1,9 @@
+schema: lim-project-v1
+project: example-configuration
+source:
+  adapter: file
+  path: settings.json
+registry: registry.json
+frequency: manual
+baseline:
+  mode: first_capture

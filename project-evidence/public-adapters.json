@@ -1,0 +1,32 @@
+{
+  "npm": {
+    "capture_revision": "8.21.0",
+    "elapsed_seconds": 1.844,
+    "mode": "actual public metadata acquisition; one baseline, no drift claim",
+    "observations": 1,
+    "package": "ajv",
+    "source_sha256": "fc962b5140bec12e99cb13e1b73b498b1bb1efec595c4584845aed902d002d08",
+    "summary": {
+      "baseline_established": 2,
+      "changed": 0,
+      "not_in_baseline": 0,
+      "unchanged": 0,
+      "unknown": 2
+    }
+  },
+  "pypi": {
+    "capture_revision": "2.34.2",
+    "elapsed_seconds": 2.284,
+    "mode": "actual public metadata acquisition; one baseline, no drift claim",
+    "observations": 1,
+    "package": "requests",
+    "source_sha256": "bcfc6a202592e4e90f5a28ff002694eaa7c58ba741b76077f432b8bee1480111",
+    "summary": {
+      "baseline_established": 4,
+      "changed": 0,
+      "not_in_baseline": 0,
+      "unchanged": 0,
+      "unknown": 0
+    }
+  }
+}

@@ -11,19 +11,81 @@
 
 ## What LIM does
 
-LIM records how a system is configured or observed, makes comparable states searchable, and distinguishes persistent change from temporary variation. It is domain-independent. No language model is required for ingestion, indexing or comparison.
+LIM is for developers, auditors and researchers who need reproducible evidence of what a system **changed, retained or could not establish**. Instead of updating dependencies (Dependabot/Renovate) or reconciling declared infrastructure (Terraform/Argo CD), LIM compares observed records across domains, even when it cannot control the source. It is not a remediation engine, hidden-runtime proof, compliance certificate or semantic language-model search.
 
-Use it to establish a reproducible history across software versions, workflow receipts, visible system states or other explicitly defined observation contracts.
+**Choose a starting point.** [Your GitHub release](#1-github-release) · [Configuration](#2-configuration-drift) · [Audit evidence](#3-audit-evidence) · [Public research archive](#public-source-pipeline)
+
+## Quickstart
+
+Python 3.11+; install once:
+
+```bash
+git clone https://github.com/E-AI-MODEL/lim.git
+cd lim
+python -m pip install '.[config]'
+```
+
+Want to see all three reports first, without changing your own repository?
+
+```bash
+bash examples/run-quickstarts.sh
+```
+
+That runs three explicitly synthetic local demonstrations, printing paths to working JSON and Markdown reports.
+
+### 1. GitHub release
+
+In an existing Git checkout with `package.json`, use your own reachable release tags:
+
+```bash
+eai-lim project init --template github-release
+eai-lim project release --current v1.1.0 --previous v1.0.0
+cat .lim/report/report.md
+```
+
+Or [copy the release Action workflow](.github/examples/lim-on-release.yml). Full Git history and tags are required.
+
+### 2. Configuration drift
+
+```bash
+eai-lim project init --template configuration --directory my-config
+cd my-config
+eai-lim project capture
+printf '%s\n' '{"features":{"enabled":false},"logging":{"level":"info"},"retentionDays":30}' >settings.json
+eai-lim project capture
+eai-lim project report
+cat .lim/report/report.md
+```
+
+### 3. Audit evidence
+
+```bash
+eai-lim project init --template audit --directory audit-demo
+cd audit-demo
+eai-lim project capture
+eai-lim project report
+cat .lim/report/report.md
+```
+
+Compare explicit expectations with selected declared controls; no certification of actual control enforcement. The report includes the source digest, configuration fingerprint and LIM2 observation identity; the vector index is rebuilt in memory from the single project ledger. Two comparable captures signal changes, not confirmed structural drift.
+
+### Configure without Python
+
+```yaml
+schema: lim-project-v1
+project: my-app
+source:
+  adapter: file
+  path: settings.json
+registry: registry.json
+frequency: daily
+baseline:
+  mode: first_capture
+```
+
+The [project guide](docs/PROJECT.md) covers shareable typed registries, five reference adapters (local, Git, npm, PyPI, OCI descriptor), optional explicit aliases, private evidence storage, verification, release workflow and cadence. No arbitrary host or executable adapter is accepted. Frequency describes intended cadence; an external scheduler is required for periodic capture, or use the provided release Action.
 
 ![Evidence chain and analysis architecture](assets/lim-pipeline.svg)
-
-| Capability | Implementation |
-|---|---|
-| Collect | Bounded public source adapters; source-bound typed records |
-| Preserve | Content-addressed JSONL shards and chained manifest |
-| Retrieve | LIM2 identifiers, exact history, similar state clusters |
-| Compare | Structural drift, progressive drift, instability and unknown states |
-| Extend | Explicit semantic registry; optional local encoder for mapping suggestions |
 
 ## Public source pipeline
 
@@ -35,35 +97,6 @@ Release configurations describe declared state; receipts report events. Neither 
 
 **Beyond software.** The [repeat panel](PANEL.md) connects USGS earthquake revisions, NOAA water-station metadata and US Treasury debt records. Each observation is scoped to the same entity, with repeated daily or hourly capture, checked against the previous comparable record. Real first-run and controlled benchmark evidence are separate. The [public archive](https://github.com/E-AI-MODEL/lim/tree/data/observations/archive) is the authoritative live count.
 
-## Quickstart
-
-Python 3.11 or later. Core dependencies: standard library.
-
-```bash
-git clone https://github.com/E-AI-MODEL/lim.git
-cd lim
-python -m pip install .
-eai-lim --help
-python -m unittest
-```
-
-Rebuild a local searchable index from the public archive:
-
-```bash
-git clone --branch data/observations --single-branch https://github.com/E-AI-MODEL/lim.git ../lim-data
-eai-lim ingest --archive ../lim-data/archive verify
-eai-lim ingest --archive ../lim-data/archive rebuild --db lim.sqlite
-eai-lim vector --db lim.sqlite --help
-```
-
-Collect into an independent local archive:
-
-```bash
-eai-lim ingest --archive ./local-archive collect
-```
-
-A reviewed local enclosure can be ingested with the [local source contract](sources-local.example.json). Read [Ingestion](INGESTION.md) before introducing sources.
-
 ## How vectorization works
 
 ![From a real npm release record to its packed LIM vector](assets/lim-vectorization.svg)
@@ -72,7 +105,7 @@ This example uses a real external [npm release observation](https://github.com/E
 
 ![Four actual release observations, three exact clusters and their similarity](assets/lim-clusters.svg)
 
-The second figure compares four actual public Action release configurations, captured in the [bootstrap archive](https://github.com/E-AI-MODEL/lim/tree/a02158e76353100529726143c47714a1384c04c2/archive). Two measurements share one exact state; related states are ranked by known-field Jaccard similarity, not by numeric token distance. This is a declared-state example, not measured runtime drift.
+The second figure compares four actual public Action release configurations, captured in the [bootstrap archive](https://github.com/E-AI-MODEL/lim/tree/a02158e76353100529726143c47714a1384c04c2/archive). Two measurements share one exact state; related states are ranked by known-field Jaccard similarity, not by numeric token distance. Different strings such as node16 and nodejs-16 remain different unless an explicitly reviewed mapping makes them equivalent. This is a declared-state example, not measured runtime drift.
 
 [Vector implementation and benchmarks](VECTOR.md) · [Coordinate index](COORDINATES.md) · [Reproduce both illustrations](scripts/render_vector_illustration.py)
 
@@ -91,7 +124,8 @@ The second figure compares four actual public Action release configurations, cap
 
 | Path | Purpose |
 |---|---|
-| `eai_lim/` | Public Python interface and CLI |
+| `eai_lim/` | Public Python interface, templates and CLI |
+| `project_*.py`, `registries/` | Declarative project adapters, evidence and reporting |
 | `ingestion.py`, `sources.json` | Intake, archive, source contracts |
 | `lim_vector.py`, `coordinate_index.py` | Storage and retrieval |
 | `semantic_registry.py`, `semantic_adapter.py` | Deterministic field mapping |
@@ -106,6 +140,6 @@ Published research entry points and paths are preserved for reproducibility. The
 
 ## Read the research
 
-[Drift classification](SERIES.md) · [Earlier longitudinal experiment](LONGITUDINAL.md) · [Vector IDs and retrieval](VECTOR.md) · [Multidimensional indexing](COORDINATES.md) · [Semantic mapping](SEMANTICS.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+[Drift classification](SERIES.md) · [Earlier longitudinal experiment](LONGITUDINAL.md) · [Vector IDs and retrieval](VECTOR.md) · [Multidimensional indexing](COORDINATES.md) · [Semantic mapping](SEMANTICS.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Product roadmap](docs/ROADMAP.md)
 
 LIM's results are scoped to observations and their collection method. Identical outputs cannot establish identical hidden processes. New semantic mappings need review; the optional encoder never changes authoritative fields on its own.

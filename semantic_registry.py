@@ -7,50 +7,15 @@ import json
 from longitudinal import digest
 from lim import project
 
-VERSION="lim-semantic-v1"
-# concept -> (layer, value kind, human meaning). Names are domain independent.
-CONCEPTS={
- "dependency_set":("declared","string_set","Prerequisite tasks or jobs that the current task is declared to depend on"),
- "execution_preference":("declared","string","Preferred place of processing, for example local or cloud; not actual execution"),
- "runner_selector":("declared","selector","Requested runner host or operating system selection constraints"),
- "task_kind":("declared","string","Type or kind of work a task is configured to perform"),
- "task_effect":("declared","string","Declared effect of a task, such as a local or external operation"),
- "input_binding":("declared","string","Declared source of a task input, such as inline input or earlier task output"),
- "evidence_links":("declared","string_set","Identifiers of supporting evidence atoms linked to a task"),
- "runtime":("declared","string","Configured execution runtime or language runtime for an action"),
- "entrypoint":("declared","string","Configured file path used as the action program entry point"),
- "action_reference":("declared","string","Declared action or reusable component reference, including its selected version or revision"),
- "timeout_minutes":("declared","positive_integer","Maximum configured execution time limit in minutes"),
- "worker_binding":("observed","worker_set","Completed worker identities paired with their versions and adapter identities"),
- "service_name":("observed","string","Reported logical service component name, not a particular worker or runtime instance"),
- "service_version":("observed","string","Reported version of the service software, not a declared action revision"),
- "deployment_environment":("observed","string","Reported environment tier where the service is deployed"),
- "release_label":("visible","string","Release identifier visibly displayed by an interface, not verified deployed code"),
- "training_epochs":("visible","positive_integer","Visible configured number of complete passes through training examples"),
- "training_batch_size":("visible","positive_integer","Visible number of examples in a training batch"),
- "training_learning_rate":("visible","positive_number","Visible optimizer learning rate or update step size")
-}
-# The contract/version is required. Paths are explicit, not substring matches.
-CONTRACTS={
- "eaiwork-trace-v1":{
-   "task.dependsOn":"dependency_set","mission.executionPreference":"execution_preference",
-   "task.taskKind":"task_kind","task.effect":"task_effect","task.inputSource":"input_binding",
-   "task.evidenceAtomIds":"evidence_links","task.completedWorkerBindings":"worker_binding"},
- "github-action-metadata-v1":{"runs.using":"runtime","runs.main":"entrypoint"},
- "github-workflow-v1":{"job.needs":"dependency_set","job.runs-on":"runner_selector",
-   "step.uses":"action_reference","job.timeout-minutes":"timeout_minutes"},
- "teachable-machine-panel-v1":{"epochs":"training_epochs","batch_size":"training_batch_size",
-   "learning_rate":"training_learning_rate","rendered_release":"release_label"},
- "otel-resource-v1":{"service.name":"service_name","service.version":"service_version",
-    "deployment.environment.name":"deployment_environment"}
-}
-SOURCES={
- "eaiwork-trace-v1":"https://github.com/E-AI-MODEL/EAIwork-/blob/2d9467552ca3ad32b03cf112ccb1f7cbb7f287e6/packages/operations/src/trace.ts",
- "github-action-metadata-v1":"https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax",
- "github-workflow-v1":"https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax",
- "teachable-machine-panel-v1":"https://github.com/E-AI-MODEL/lim/blob/a422f12534c990b65945f75e28d1c94841f8d5ef/series-evidence/teachable-machine.json",
- "otel-resource-v1":"https://opentelemetry.io/docs/specs/semconv/resource/service/"
-}
+# Canonical, versioned registry artifact; code consumes the identical reviewed bindings.
+from pathlib import Path
+reg=json.loads((Path(__file__).parent/"eai_lim"/"semantic-registry-v1.json").read_text())
+VERSION=reg["version"]
+if VERSION!="lim-semantic-v1":raise ValueError("unexpected registry version")
+CONCEPTS={k:tuple(v) for k,v in reg["concepts"].items()}
+CONTRACTS=reg["contracts"]
+SOURCES=reg["sources"]
+if any(x not in CONCEPTS for m in CONTRACTS.values() for x in m.values()) or set(CONTRACTS)!=set(SOURCES):raise ValueError("invalid canonical registry")
 # No data values from arbitrary unregistered fields are retained.
 def valid(kind,value):
     if kind=="string":

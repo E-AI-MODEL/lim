@@ -18,3 +18,7 @@ The repository deliberately retains the original research module entrypoints and
 The data branch is append-only. An observation hash authenticates integrity relative to known bytes, not the truth of a claim. A projected vector is lossy relative to raw source contents. A source receipt states what is observed. A versioned semantic adapter states what a field means. A comparison policy states what may be compared. None of these layers assert alignment until an independently defined expectation is available and the actual evidence supports it.
 
 An optional MiniLM candidate generator and the coordinate cache have no authority over the source registry, evidence or workflow. They are explicitly selected, not silently enabled.
+
+## User-owned projects
+
+The [project interface](PROJECT.md) is deliberately separate from the public collector. `lim.yaml` selects one static adapter and a versioned field registry; the project ledger binds capture identity, source SHA-256 and exact configuration. A report replays the ledger into the existing LIM2 core and exports JSON and Markdown using a transient verified packed vector index. The release Action reads committed structured data, without executing the observed repository. No project observation is sent into the shared public archive.

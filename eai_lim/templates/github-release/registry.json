@@ -1,0 +1,10 @@
+{
+  "schema": "lim-field-registry-v1",
+  "version": "npm-manifest-v1",
+  "adapter": "git",
+  "fields": [
+    {"id":"node-runtime-range","path":["engines","node"],"type":"string","layer":"declared"},
+    {"id":"dependencies","path":["dependencies"],"type":"string_map","layer":"declared"},
+    {"id":"private-package","path":["private"],"type":"boolean","layer":"declared"}
+  ]
+}
