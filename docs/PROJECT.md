@@ -65,7 +65,7 @@ Replace the example tags with your own reachable commits/tags. The fields defaul
 
 ### B. Configuration drift
 
-The configuration template includes a sample source and three typed fields. Change one value, then capture/report again. Use `--ledger` and `--out` for independent series or output folders, and `project verify` for integrity and vector replay.
+The configuration template includes a sample source and three typed fields. Change one value, then capture/report again. Use `--ledger` and `--out` for independent series or output folders, and `project verify` for integrity and vector replay. `project verify` gives exit code 2 for a damaged, missing or empty ledger.
 
 ### C. Audit evidence
 

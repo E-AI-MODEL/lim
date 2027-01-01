@@ -79,7 +79,7 @@ LIM also has experimental checks for steps recorded by hand in a user interface.
 
 - **Use it:** [Project guide](docs/PROJECT.md) · [Several sources](docs/MULTI_SOURCE.md) · [Worked reviews](docs/REVIEW.md) · [GitHub Action](.github/examples/lim-on-release.yml)
 - **Understand it:** [Architecture and repository map](docs/architecture.md) · [Vector index](VECTOR.md) · [Drift classes](SERIES.md) · [All documentation](docs/index.md)
-- **Take part:** [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Roadmap](docs/ROADMAP.md)
+- **Take part:** [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Roadmap](docs/ROADMAP.md) · [Changelog](CHANGELOG.md)
 
 LIM's results cover the selected observations and how they were collected. They do not prove what a running system does.
 
