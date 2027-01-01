@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/lim-banner.svg" alt="LIM — observable system drift" width="100%"></p>
+# LIM
 
 <p align="center">
   <a href="https://github.com/E-AI-MODEL/lim/actions/workflows/ci.yml"><img src="https://github.com/E-AI-MODEL/lim/actions/workflows/ci.yml/badge.svg" alt="LIM tests"></a>
@@ -8,15 +8,25 @@
   <img src="https://img.shields.io/badge/Core-LLM--free-107c72" alt="LLM-free">
 </p>
 
-<p align="center"><a href="#quickstart">Quickstart</a> · <a href="docs/index.md">Documentation</a> · <a href="https://github.com/E-AI-MODEL/lim/tree/data/observations/archive">Public observations</a> · <a href="INGESTION.md">Collection &amp; evidence</a> · <a href="SERIES.md">Drift research</a></p>
+**Compare what changed across releases and check whether the evidence supports a stated goal.**
 
-## What LIM does
+LIM is a Python CLI for engineers and reviewers. Select fields from configuration files, release manifests or observation records. LIM compares them against a baseline and links each finding to its source. The comparison runs locally without a language model.
 
-**A feature flag switched from `true` to `false`. What else changed?** LIM compares the fields you select and produces a Markdown report linked to the source records. In this example the logging level and retention period stayed the same. Whether the running service picked up the change remains unknown.
+[Quickstart](#quickstart) · [Project guide](docs/PROJECT.md) · [Goal criteria](docs/ALIGNMENT.md) · [Public evidence](#public-evidence) · [Documentation](docs/index.md)
+
+## A release review in three questions
+
+| Question | Finding | Evidence |
+|---|---|---|
+| What changed? | In the seventh revision of LIM, 2 of 12 comparable fields differed from the first revision. | [Seven Git revisions](project-evidence/multi-public-revisions.json) |
+| Where? | One Python package field and one CI field changed. The four collection workflow fields stayed the same. | [Review the timeline](docs/REVIEW.md) |
+| Did the change persist? | Unknown. The series ends at the first observed difference. | [How LIM classifies drift](SERIES.md) |
+
+The badge above summarizes this historical comparison. It does not measure project health.
 
 ## Quickstart
 
-Try this five-minute example with Python 3.11+ in a fresh virtual environment.
+Use Python 3.11+ in a fresh virtual environment. Install from the current checkout for the demo and mapping review commands.
 
 ```bash
 git clone https://github.com/E-AI-MODEL/lim.git
@@ -25,7 +35,7 @@ python -m pip install '.[config]'
 eai-lim demo
 ```
 
-The demo captures a synthetic configuration twice in a temporary directory, prints the report and removes its files. No API key, model or project setup is required.
+The demo changes a synthetic feature flag, prints a Markdown report and removes its temporary files. Here is an excerpt.
 
 | Field | Baseline | Current | Comparison | Previous | Window pattern |
 |---|---|---|---|---|---|
@@ -33,42 +43,42 @@ The demo captures a synthetic configuration twice in a temporary directory, prin
 | "declared/logging-level" | "info" | "info" | "unchanged" | "unchanged" | "stable" |
 | "declared/retention-days" | 30 | 30 | "unchanged" | "unchanged" | "stable" |
 
-Two captures give a signal. To check persistence, repeat the observation under comparable conditions.
-
-**For your own project**, choose a source, the fields to compare and a baseline. LIM handles the observation IDs and ledger. Search, semantic mappings and research panels are optional.
-
-[Compare releases](#1-github-release) · [Track a configuration](#2-configuration-drift) · [Review audit evidence](docs/REVIEW.md) · [Explore public records](#public-source-pipeline)
-
-## Why LIM exists
-
-LIM helps engineers and auditors answer a review question with records they can check again. Dependabot proposes dependency updates. Terraform compares infrastructure with its desired state. LIM can follow selected declarations across releases and sources, including systems you cannot change. Its comparisons are deterministic and require no LLM.
-
-LIM leaves remediation to the operator. A report cannot certify compliance or establish hidden runtime behavior.
-
-![Evidence chain and analysis architecture](assets/lim-pipeline.svg)
+The flag changed in a file. Verifying that a running service used the new setting requires an execution record.
 
 ## Start with your own repository
 
-[Install the CLI](#quickstart) first, then in your existing Git checkout:
+From the root of a Git checkout with supported manifests and a full tag history, run `eai-lim project init --detect`. Open `lim.proposed.json` and review the sources and fields. After review, use two reachable tags from your project in chronological order.
 
 ```bash
-eai-lim project init --detect
-# Review the proposed source and field selections first.
 eai-lim project init --approve
-eai-lim project release --current v1.1.0 --previous v1.0.0
+eai-lim project release --previous v1.0.0 --current v1.1.0
+cat .lim/report/report.md
 ```
 
-LIM detects known local manifests and proposes a config, without automatically admitting sources or reading their contents. One project can compare multiple reviewed sources using one chained ledger. [Multi-source setup and examples](docs/MULTI_SOURCE.md).
+Keep the ledger and reports private. Multi-source reports also generate a [compact README badge and a detailed chart](docs/MULTI_SOURCE.md#measured-change-signal). Review aggregate data before publishing it.
 
-## Does the arrangement still support the goal?
+## Goal alignment
 
-A retained change is not necessarily a problem. [Goal alignment](docs/ALIGNMENT.md) evaluates explicit, versioned criteria against verified observations, separately from drift:
+A change can improve one criterion and leave another unresolved. A [versioned goal contract](docs/ALIGNMENT.md) specifies the expected value and the kind of evidence each criterion requires. LIM reports `met`, `not_met` or `unknown`. A missing runtime observation cannot satisfy a runtime criterion.
 
-- met, unmet or unknown per criterion;
-- evidence type and exact LIM2 identity where available;
-- improved or regressed criterion relative to the baseline, without rewriting the ledger.
+**External pilot.** One observer changed and restored a setting in Teachable Machine, Google Translate and Bing Translator. The blinded scorer recognized all six visible transitions. It also accepted all three deliberately incorrect intermediate values because it only checked for a change and a return. A separate check added after inspection caught all three using explicit expected values. [Protocol, evidence gaps and replay instructions](docs/EXTERNAL_CONTROLS.md).
 
-An unmeasured runtime criterion stays unknown rather than turning a configuration check into proof of success.
+## Public evidence
+
+| Collection | What you can inspect |
+|---|---|
+| [Observation archive](https://github.com/E-AI-MODEL/lim/tree/data/observations/archive) | The [initial collection](ingestion-evidence/live-bootstrap.json) includes 86 GitHub Action configurations, 600 npm package versions and 48 EAIwork receipts. |
+| [Public data series](PANEL.md) | Repeated observations of USGS earthquake records, NOAA station metadata and US Treasury data. |
+| [Collection method](INGESTION.md) | [Reviewed sources](sources.json), provenance checks and [collector runs](https://github.com/E-AI-MODEL/lim/actions/workflows/lim-collect.yml). |
+
+## Guides and reference
+
+- [Compare several sources](docs/MULTI_SOURCE.md) · [Review audit evidence](docs/REVIEW.md) · [Review proposed mappings](docs/EXTERNAL_CONTROLS.md#review-a-mapping)
+- [Architecture](docs/architecture.md) · [Evidence chain](assets/lim-pipeline.svg) · [Roadmap](docs/ROADMAP.md)
+- [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+
+<details>
+<summary>Worked examples for releases, configuration and audit</summary>
 
 ## Project examples
 
@@ -132,15 +142,10 @@ baseline:
 
 The [project guide](docs/PROJECT.md) covers shareable typed registries, five reference adapters (local, Git, npm, PyPI, OCI descriptor), optional explicit aliases, private evidence storage, verification, release workflow and cadence. No arbitrary host or executable adapter is accepted. Frequency describes intended cadence; an external scheduler is required for periodic capture, or use the provided release Action.
 
-## Public source pipeline
+</details>
 
-Use the [public archive](https://github.com/E-AI-MODEL/lim/tree/data/observations/archive) to inspect observations from external projects before collecting your own. The first verified archive contains **734 real records**: **686 from external sources** (86 GitHub Action release configurations, 600 npm package-version configurations) and 48 public EAIwork receipts. The archive is separate from application code. The hourly collector processes reviewed sources only; it does not execute remote code or store prompts, raw receipt payloads or personal identifiers.
-
-See the [initial evidence](ingestion-evidence/live-bootstrap.json), [source registry](sources.json), [archive](https://github.com/E-AI-MODEL/lim/tree/data/observations/archive) and [collector runs](https://github.com/E-AI-MODEL/lim/actions/workflows/lim-collect.yml).
-
-Release configurations describe declared state; receipts report events. Neither is by itself proof of observed runtime behavior.
-
-**Beyond software.** The [repeat panel](PANEL.md) connects USGS earthquake revisions, NOAA water-station metadata and US Treasury debt records. Each observation is scoped to the same entity, with repeated daily or hourly capture, checked against the previous comparable record. Real first-run and controlled benchmark evidence are separate. The [public archive](https://github.com/E-AI-MODEL/lim/tree/data/observations/archive) is the authoritative live count.
+<details>
+<summary>Vector search and performance measurements</summary>
 
 ## How vectorization works
 
@@ -165,6 +170,11 @@ The second figure compares four actual public Action release configurations, cap
 
 [Measured run and full conditions](ingestion-evidence/scale.json). Synthetic throughput is not a count of public observations, nor a cross-hardware performance promise. [Vector benchmark](VECTOR.md) and [coordinate benchmark](COORDINATES.md) distinguish cold index construction from repeated warm queries.
 
+</details>
+
+<details>
+<summary>Repository map and research references</summary>
+
 ## Repository map
 
 | Path | Purpose |
@@ -188,3 +198,6 @@ Published research entry points and paths are preserved for reproducibility. The
 [Drift classification](SERIES.md) · [Earlier longitudinal experiment](LONGITUDINAL.md) · [Vector IDs and retrieval](VECTOR.md) · [Multidimensional indexing](COORDINATES.md) · [Semantic mapping](SEMANTICS.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Product roadmap](docs/ROADMAP.md)
 
 LIM's results are scoped to observations and their collection method. Identical outputs cannot establish identical hidden processes. New semantic mappings need review; the optional encoder never changes authoritative fields on its own.
+
+</details>
+
