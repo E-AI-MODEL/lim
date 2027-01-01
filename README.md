@@ -3,6 +3,7 @@
 <p align="center">
   <a href="https://github.com/E-AI-MODEL/lim/actions/workflows/ci.yml"><img src="https://github.com/E-AI-MODEL/lim/actions/workflows/ci.yml/badge.svg" alt="LIM tests"></a>
   <a href="https://github.com/E-AI-MODEL/lim/actions/workflows/lim-collect.yml"><img src="https://github.com/E-AI-MODEL/lim/actions/workflows/lim-collect.yml/badge.svg" alt="Public intake"></a>
+  <a href="docs/MULTI_SOURCE.md#measured-change-signal"><img src="assets/lim-badge.svg" alt="LIM snapshot across seven revisions: 2 of 12 fields changed" height="20"></a>
   <img src="https://img.shields.io/badge/Python-3.11%2B-286879" alt="Python 3.11+">
   <img src="https://img.shields.io/badge/Core-LLM--free-107c72" alt="LLM-free">
 </p>
@@ -46,13 +47,7 @@ LIM leaves remediation to the operator. A report cannot certify compliance or es
 
 ![Evidence chain and analysis architecture](assets/lim-pipeline.svg)
 
-## Observe drift across your project
-
-<p align="center"><img src="assets/lim-drift-signal.svg" alt="LIM measured drift: baseline comparison across seven public Git revisions, per-source change counts and coverage" width="100%"></p>
-
-Real retrospective measurement across seven public LIM revisions: **2 of 12 comparable fields changed (16.7%)**. The revision-ordered line is not a live monitor or a claim of persistent drift. [Open the evidence](project-evidence/multi-public-revisions.json) · [Use this signal in your README](docs/MULTI_SOURCE.md#measured-change-signal).
-
-### Start with your own repository
+## Start with your own repository
 
 [Install the CLI](#quickstart) first, then in your existing Git checkout:
 

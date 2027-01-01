@@ -19,7 +19,7 @@ jobs:
           ref: ${{ github.event.release.tag_name || github.ref }}
           fetch-depth: 0
           persist-credentials: false
-      # Replace REVIEWED_LIM_COMMIT with the reviewed 40-character commit (or v0.3.0 tag after release).
+      # Replace REVIEWED_LIM_COMMIT with the reviewed 40-character commit with badge support.
       - uses: E-AI-MODEL/lim@REVIEWED_LIM_COMMIT
         id: lim
         with:
@@ -32,12 +32,12 @@ jobs:
           REPORT_DIR: ${{ steps.lim.outputs.report-dir }}
         run: |
           set -euo pipefail
-          test -s "$REPORT_DIR/signal.svg"
+          test -s "$REPORT_DIR/badge.svg"
           gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/lim-signal" --jq .ref
           ls_path="repos/$GITHUB_REPOSITORY/contents"
           # List the root once; an absent file is not an API failure.
-          old="$(gh api "$ls_path?ref=lim-signal" --jq '.[] | select(.path=="signal.svg") | .sha')"
-          content="$(base64 -w0 "$REPORT_DIR/signal.svg")"
+          old="$(gh api "$ls_path?ref=lim-signal" --jq '.[] | select(.path=="badge.svg") | .sha')"
+          content="$(base64 -w0 "$REPORT_DIR/badge.svg")"
           args=(-X PUT -f branch=lim-signal -f message="Update LIM measured release signal" -f content="$content")
           if [[ -n "$old" ]]; then args+=(-f sha="$old"); fi
-          gh api "$ls_path/signal.svg" "${args[@]}" --jq .commit.sha
+          gh api "$ls_path/badge.svg" "${args[@]}" --jq .commit.sha

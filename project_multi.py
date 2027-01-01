@@ -229,10 +229,11 @@ def generate_multi(path,ledger,out,goals=None):
         contract,goal_sha=load_goals(root,goals)
         result["alignment"]=evaluate_alignment(c,h,rows,result,contract,goal_sha)
     dest=relative_path(root,out,exist=False);dest.mkdir(parents=True,exist_ok=True)
-    from project_signal import report_markdown,signal_svg
+    from project_signal import report_markdown,signal_svg,badge_svg
     write_atomic(dest/"report.json",json.dumps(result,indent=2,ensure_ascii=False,sort_keys=True)+"\n")
     write_atomic(dest/"report.md",report_markdown(result))
     write_atomic(dest/"signal.svg",signal_svg(result))
+    write_atomic(dest/"badge.svg",badge_svg(result))
     return result
 
 def release_multi(path,ledger,out,current,previous=None,goals=None):

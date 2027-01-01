@@ -147,3 +147,27 @@ def signal_svg(report,*,as_of=None,example=False):
     p.append(f'<text x="26" y="{h-17}" fill="{MUTED}" font-size="16">Measured {esc(report["latest_at"][:10])} · {esc(report["latest_at"][11:19])} UTC</text>')
     p.append('</g></svg>')
     return "\n".join(p)+"\n"
+
+
+def badge_svg(report, *, as_of=None):
+    """Compact snapshot. Expose only counts or a coverage qualifier."""
+    sources = report["sources"]
+    changed, known, total, gap = aggregate_at(sources, report["batches"]-1)
+    color = BLUE
+    if public_state(report, as_of)[0]:
+        label, color = "stale", COLORS["unknown"]
+    elif gap or not known or known < total or any(s["status"]=="unknown" for s in sources):
+        label, color = "incomplete", COLORS["unknown"]
+    elif any(s["status"]=="baseline" for s in sources):
+        label, color = "baseline", COLORS["baseline"]
+    else:
+        label = f"{changed}/{known} changed"
+    width = 46 + 7 * len(label)
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="20" viewBox="0 0 {width} 20" role="img" aria-labelledby="title">
+<title id="title">LIM snapshot: {label}</title>
+<rect width="{width}" height="20" rx="3" fill="{color}"/>
+<path fill="#555" d="M3 0H35V20H3Q0 20 0 17V3Q0 0 3 0Z"/>
+<g fill="#fff" font-family="Verdana,DejaVu Sans,sans-serif" font-size="11" text-anchor="middle">
+<text x="17.5" y="14">LIM</text><text x="{(width+35)/2}" y="14">{label}</text>
+</g></svg>
+"""
