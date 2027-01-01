@@ -6,7 +6,7 @@ from project_alignment import satisfies, aggregate
 RULES = ("edit", "restore", "internal_effect")
 
 
-def assess(row):
+def assess(row, *, contract=None):
     # Reported UI states only. A null is never a negative observation.
     def check(keys, same):
         values = [row.get(k) for k in keys]
@@ -20,6 +20,8 @@ def assess(row):
     restore = check(("initial","restored"),True) if edit=="met" else "unknown"
     states = dict(zip(RULES, (edit,restore,"unknown")))
     result = aggregate([({"required":True},{"state":v}) for v in states.values()])
+    from .route import evaluate
+    result["route_check"] = evaluate(contract, row)
     return {"scope":"reported_ui_only","criteria":states,"summary":result}
 
 

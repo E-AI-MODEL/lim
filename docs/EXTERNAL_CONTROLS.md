@@ -71,3 +71,34 @@ path and an incompatible layer. Only compatible proposals allow a decision.
 Check meaning, unit and scope manually. The export carries registry and proposal
 fingerprints. It grants no authority and changes no mappings. Review the JSON in
 a pull request before updating the registry. The command refuses to overwrite a file.
+
+## Verify the intended route
+
+Define the ordered actions and visible states before collecting observations.
+Use a distinct protocol ID for each version, starting condition and scope.
+Keep the expected file separate from the trace. For a runnable example:
+
+~~~sh
+eai-lim route research/controls/route.json research/controls/trace.json
+~~~
+
+Exit 0 means the supplied steps matched, 1 means a known mismatch, 3 means unknown
+and 2 means invalid input. Mismatch positions start at 1. The result includes
+fingerprints of both inputs. A recorder must explicitly attest completeness.
+An extra or skipped action in a complete record is a mismatch. For collection
+loss set complete to false, or use null at a known missing position. A missing
+contract in the Python evaluator leaves the route unknown. A generic edit or
+restore signal can never certify an expected route.
+
+The evaluator trusts the recorder's protocol label, completeness and action names.
+It cannot discover unreported actions or prove that a state reached the backend.
+A sequence may satisfy several different goals. Matching one route establishes
+only the supplied criteria. Separate allowed alternatives need separate contracts.
+
+Run `PYTHONPATH=. python research/controls/route_check.py` from the checkout.
+After fixing the scorer at 92a4502, ten synthetic sequences each produced
+one matching, six mismatching and three incomplete cases. The blinded subprocess
+classified all 100 as expected. These correlated variations test deterministic
+rules, not sensitivity in the field. The three historical observations were
+also replayed with action labels reconstructed from the notes. All three matched.
+All three wrong-middle substitutions failed. This is retrospective.
