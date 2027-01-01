@@ -40,7 +40,7 @@ sources:
           layer: declared
 ```
 
-Every source has an explicit, unique ID, adapter, versioned registry and optional baseline. The entire effective contract (including adapter versions) is hashed. Any change to that contract requires a new comparison series, not a silent reinterpretation of past records. Each batch binds all Git-backed sources to one exact revision; external or local captures have individual acquisition timestamps and source digests. Source failures are recorded as unavailable, without fabricated hashes or vector IDs. Each successfully captured source keeps its own LIM2 identity and field mapping in the same chained batch ledger. Verification replays those records using the unchanged vector engine.
+Every source has an explicit, unique ID, adapter, versioned registry and optional baseline. The entire effective contract (including adapter versions) is hashed. Any change to that contract requires a new comparison series, not a silent reinterpretation of past records. Each batch binds all Git-backed sources to one exact revision, resolving file paths relative to the configuration directory (including nested projects); external or local captures have individual acquisition timestamps and source digests. Source failures are recorded as unavailable, without fabricated hashes or vector IDs. Each successfully captured source keeps its own LIM2 identity and field mapping in the same chained batch ledger. Verification replays those records using the unchanged vector engine.
 
 The original file, Git JSON/YAML, npm, PyPI, and OCI descriptor adapters are supported. Two new built-in adapters, Git manifest and local manifest, use conservative, reviewed projections:
 
@@ -64,7 +64,7 @@ This is a retrospective **real measurement** on seven exact public LIM revisions
 The primary line plots `changed / comparable baseline fields` per batch; it is not a learned score, geometric distance of hash digits or probability. The radar-like radial bars show the same ratio per source, with an explicit count and coverage. Missing/partial observations are shown as open points, hatching or gaps, never filled in as zero change. Source strip sparklines show changes hidden by the aggregate.
 
 - Baseline is fixed to the first batch or explicitly declared expectations; missing baseline fields are never backfilled.
-- Two comparable captures can establish a change signal, not persistent structural drift. Structural/progressive drift requires the longitudinal classifier's five-reading rule; repeated identical Git revisions cannot inflate it.
+- Two comparable captures can establish a change signal, not persistent structural drift. Structural/progressive drift requires the longitudinal classifier's five-reading rule; repeated identical Git revisions cannot inflate it. Git histories must advance to descendants; revisits or branch comparisons require separate ledgers.
 - Unknown coverage or interrupted cadence takes precedence over a green status. A rendered asset is a timestamped snapshot, not an always-current status. Periodic data beyond its intended cadence is marked stale **at generation**.
 - A report's JSON names exact source evidence and LIM2 observation IDs. An SVG is only a derived aggregate representation; no field values are included in it.
 

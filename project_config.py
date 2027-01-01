@@ -46,8 +46,10 @@ def parse(raw,*,yaml_allowed=False,yaml12=False):
     # reject aliases, anchors, explicit tags and duplicate keys before construction.
     try:import yaml
     except ImportError as e:raise ValueError("YAML requires pip install '.[config]' (JSON is also valid configuration)") from e
-    for tok in yaml.scan(text,Loader=yaml.SafeLoader):
-        if isinstance(tok,(yaml.tokens.AliasToken,yaml.tokens.AnchorToken,yaml.tokens.TagToken)):raise ValueError("YAML aliases, anchors and explicit tags are not supported")
+    try:
+        for tok in yaml.scan(text,Loader=yaml.SafeLoader):
+            if isinstance(tok,(yaml.tokens.AliasToken,yaml.tokens.AnchorToken,yaml.tokens.TagToken)):raise ValueError("YAML aliases, anchors and explicit tags are not supported")
+    except yaml.YAMLError as e:raise ValueError("invalid YAML syntax") from e
     class Loader(yaml.SafeLoader):pass
     def mapping(loader,node):
         return pairs([(loader.construct_object(k,deep=True),loader.construct_object(v,deep=True)) for k,v in node.value])
@@ -55,7 +57,8 @@ def parse(raw,*,yaml_allowed=False,yaml12=False):
     # Strict timestamps remain strings; no YAML-specific Python date types.
     Loader.yaml_implicit_resolvers={k:[(t,r) for t,r in rows if t!="tag:yaml.org,2002:timestamp" and (not yaml12 or t!="tag:yaml.org,2002:bool")] for k,rows in yaml.SafeLoader.yaml_implicit_resolvers.items()}
     if yaml12:Loader.add_implicit_resolver("tag:yaml.org,2002:bool",re.compile(r"^(?:true|True|TRUE|false|False|FALSE)$"),list("tTfF"))
-    return yaml.load(text,Loader=Loader)
+    try:return yaml.load(text,Loader=Loader)
+    except yaml.YAMLError as e:raise ValueError("invalid YAML syntax") from e
 
 def strict_keys(obj,required,allowed=None):
     if not isinstance(obj,dict) or not required<=set(obj) or set(obj)-(allowed or required):raise ValueError("incomplete or unexpected configuration keys")

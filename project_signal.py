@@ -46,6 +46,13 @@ def signal_svg(report,*,as_of=None,example=False):
     sources=report["sources"];n=len(sources);overdue,generated=public_state(report,as_of)
     latest=report["batches"]-1;changed,known,total,gap=aggregate_at(sources,latest)
     ratio=changed/known if known else None
+    git_axis=report.get("axis")=="git_revision_order"
+    if overdue or known<total or gap or any(s["status"]=="unknown" for s in sources):verdict="INCOMPLETE EVIDENCE"
+    elif any(s["status"]=="persistent_drift" for s in sources):verdict="PERSISTENT DRIFT"
+    elif any(s["status"]=="instability" for s in sources):verdict="INSTABILITY"
+    elif any(s["status"]=="change_detected" for s in sources):verdict="CHANGE SIGNAL · NOT PERSISTENT DRIFT"
+    elif all(s["status"]=="baseline" for s in sources):verdict="BASELINE ONLY"
+    else:verdict="UNCHANGED"
     h=510+((n+1)//2)*34
     bg="#0c1421";ink="#edf5fc";muted="#a7b6c9";grid="#304556"
     # The report may be private. Rendering is local; publishing the aggregate requires opt-in.
@@ -60,8 +67,9 @@ def signal_svg(report,*,as_of=None,example=False):
       f'<text x="1040" y="46" text-anchor="end" fill="{muted}" font-size="13">MEASURED {esc(report["latest_at"][:19])} UTC</text>',
       f'<text x="1040" y="72" text-anchor="end" fill="{COLORS["unknown"] if overdue or known<total or gap else muted}" font-size="14">{("STALE AT RENDER" if overdue else "INCOMPLETE COVERAGE" if known<total or gap else "CAPTURE SNAPSHOT")}</text>',
       f'<line x1="40" y1="91" x2="1040" y2="91" stroke="{grid}"/>',
-      f'<text x="40" y="122" fill="{muted}" font-size="14">01 / MEASURED CHANGE OVER TIME</text>',
-      f'<text x="745" y="122" fill="{muted}" font-size="14">02 / SOURCE DISTANCE</text>']
+      f'<text x="40" y="122" fill="{muted}" font-size="14">01 / {("GIT REVISION ORDER" if git_axis else "MEASUREMENT ORDER")}</text>',
+      f'<text x="745" y="122" fill="{muted}" font-size="14">02 / SOURCE DISTANCE</text>',
+      f'<text x="95" y="145" fill="{ink}" font-size="13">{changed}/{known} CHANGED · {verdict}</text>']
     cx,cy,r0,rmax=891,284,37,110
     for v in (.25,.5,.75,1):
         radius=r0+(rmax-r0)*v
@@ -97,7 +105,7 @@ def signal_svg(report,*,as_of=None,example=False):
         else:
             p.append(f'<text x="{x:.1f}" y="{bottom+14}" fill="{muted}" font-size="12" text-anchor="middle">×</text>');lastpoint=None
         if i==first or i==latest:
-            p.append(f'<text x="{x:.1f}" y="{bottom+31}" text-anchor="{("start" if i==first else "end")}" fill="{muted}" font-size="11">BATCH {i+1}</text>')
+            p.append(f'<text x="{x:.1f}" y="{bottom+31}" text-anchor="{("start" if i==first else "end")}" fill="{muted}" font-size="11">{("REVISION" if git_axis else "BATCH")} {i+1}</text>')
     p += [f'<text x="95" y="476" fill="{muted}" font-size="12">Open dots = partial · gaps not connected · coverage {known}/{total}</text>',
           f'<line x1="40" y1="488" x2="1040" y2="488" stroke="{grid}"/>']
     for i,s in enumerate(sources):
