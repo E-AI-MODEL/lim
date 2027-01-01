@@ -11,9 +11,40 @@
 
 ## What LIM does
 
-LIM is for developers, auditors and researchers who need reproducible evidence of what a system **changed, retained or could not establish**. Instead of updating dependencies (Dependabot/Renovate) or reconciling declared infrastructure (Terraform/Argo CD), LIM compares observed records across domains, even when it cannot control the source. It is not a remediation engine, hidden-runtime proof, compliance certificate or semantic language-model search.
+**A feature flag switched from `true` to `false`. What else changed?** LIM compares the fields you select and produces a Markdown report linked to the source records. In this example the logging level and retention period stayed the same. Whether the running service picked up the change remains unknown.
 
-**Choose a starting point.** [Your GitHub release](#1-github-release) · [Configuration](#2-configuration-drift) · [Audit evidence](#3-audit-evidence) · [Public research archive](#public-source-pipeline)
+## Quickstart
+
+Try this five-minute example with Python 3.11+ in a fresh virtual environment.
+
+```bash
+git clone https://github.com/E-AI-MODEL/lim.git
+cd lim
+python -m pip install '.[config]'
+eai-lim demo
+```
+
+The demo captures a synthetic configuration twice in a temporary directory, prints the report and removes its files. No API key, model or project setup is required.
+
+| Field | Baseline | Current | Comparison | Previous | Window pattern |
+|---|---|---|---|---|---|
+| "declared/feature-enabled" | true | false | "changed" | "changed" | "signal" |
+| "declared/logging-level" | "info" | "info" | "unchanged" | "unchanged" | "stable" |
+| "declared/retention-days" | 30 | 30 | "unchanged" | "unchanged" | "stable" |
+
+Two captures give a signal. To check persistence, repeat the observation under comparable conditions.
+
+**For your own project**, choose a source, the fields to compare and a baseline. LIM handles the observation IDs and ledger. Search, semantic mappings and research panels are optional.
+
+[Compare releases](#1-github-release) · [Track a configuration](#2-configuration-drift) · [Review audit evidence](docs/REVIEW.md) · [Explore public records](#public-source-pipeline)
+
+## Why LIM exists
+
+LIM helps engineers and auditors answer a review question with records they can check again. Dependabot proposes dependency updates. Terraform compares infrastructure with its desired state. LIM can follow selected declarations across releases and sources, including systems you cannot change. Its comparisons are deterministic and require no LLM.
+
+LIM leaves remediation to the operator. A report cannot certify compliance or establish hidden runtime behavior.
+
+![Evidence chain and analysis architecture](assets/lim-pipeline.svg)
 
 ## Observe drift across your project
 
@@ -44,17 +75,9 @@ A retained change is not necessarily a problem. [Goal alignment](docs/ALIGNMENT.
 
 An unmeasured runtime criterion stays unknown rather than turning a configuration check into proof of success.
 
-## Quickstart
+## Project examples
 
-Python 3.11+; install once:
-
-```bash
-git clone https://github.com/E-AI-MODEL/lim.git
-cd lim
-python -m pip install '.[config]'
-```
-
-Want to see all three reports first, without changing your own repository?
+Run all three synthetic examples from the LIM checkout after installation:
 
 ```bash
 bash examples/run-quickstarts.sh
@@ -114,11 +137,9 @@ baseline:
 
 The [project guide](docs/PROJECT.md) covers shareable typed registries, five reference adapters (local, Git, npm, PyPI, OCI descriptor), optional explicit aliases, private evidence storage, verification, release workflow and cadence. No arbitrary host or executable adapter is accepted. Frequency describes intended cadence; an external scheduler is required for periodic capture, or use the provided release Action.
 
-![Evidence chain and analysis architecture](assets/lim-pipeline.svg)
-
 ## Public source pipeline
 
-The first verified archive contains **734 real records**: **686 from external sources** (86 GitHub Action release configurations, 600 npm package-version configurations) and 48 public EAIwork receipts. The archive is separate from application code. The hourly collector processes reviewed sources only; it does not execute remote code or store prompts, raw receipt payloads or personal identifiers.
+Use the [public archive](https://github.com/E-AI-MODEL/lim/tree/data/observations/archive) to inspect observations from external projects before collecting your own. The first verified archive contains **734 real records**: **686 from external sources** (86 GitHub Action release configurations, 600 npm package-version configurations) and 48 public EAIwork receipts. The archive is separate from application code. The hourly collector processes reviewed sources only; it does not execute remote code or store prompts, raw receipt payloads or personal identifiers.
 
 See the [initial evidence](ingestion-evidence/live-bootstrap.json), [source registry](sources.json), [archive](https://github.com/E-AI-MODEL/lim/tree/data/observations/archive) and [collector runs](https://github.com/E-AI-MODEL/lim/actions/workflows/lim-collect.yml).
 
