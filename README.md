@@ -1,9 +1,9 @@
-# LIM
+<p align="center"><img src="assets/lim-mini.svg" alt="LIM · Observable system drift" width="100%"></p>
 
 <p align="center">
   <a href="https://github.com/E-AI-MODEL/lim/actions/workflows/ci.yml"><img src="https://github.com/E-AI-MODEL/lim/actions/workflows/ci.yml/badge.svg" alt="LIM tests"></a>
   <a href="https://github.com/E-AI-MODEL/lim/actions/workflows/lim-collect.yml"><img src="https://github.com/E-AI-MODEL/lim/actions/workflows/lim-collect.yml/badge.svg" alt="Public intake"></a>
-  <a href="docs/MULTI_SOURCE.md#measured-change-signal"><img src="assets/lim-badge.svg" alt="LIM snapshot across seven revisions: 2 of 12 fields changed" height="20"></a>
+  <a href="docs/MULTI_SOURCE.md#measured-change-signal"><img src="assets/lim-badge.svg" alt="LIM snapshot across seven revisions: 2 of 12 fields changed" height="18"></a>
   <img src="https://img.shields.io/badge/Python-3.11%2B-286879" alt="Python 3.11+">
   <img src="https://img.shields.io/badge/Core-LLM--free-107c72" alt="LLM-free">
 </p>
@@ -14,6 +14,8 @@ LIM is a Python CLI for engineers and reviewers. Select fields from configuratio
 
 [Quickstart](#quickstart) · [Project guide](docs/PROJECT.md) · [Goal criteria](docs/ALIGNMENT.md) · [Public evidence](#public-evidence) · [Documentation](docs/index.md)
 
+[![How LIM turns source records into comparable observations](assets/lim-pipeline.svg)](docs/architecture.md)
+
 ## A release review in three questions
 
 | Question | Finding | Evidence |
@@ -22,7 +24,7 @@ LIM is a Python CLI for engineers and reviewers. Select fields from configuratio
 | Where? | One Python package field and one CI field changed. The four collection workflow fields stayed the same. | [Review the timeline](docs/REVIEW.md) |
 | Did the change persist? | Unknown. The series ends at the first observed difference. | [How LIM classifies drift](SERIES.md) |
 
-The badge above summarizes this historical comparison. It does not measure project health.
+The badge **Δ 2/12** counts changed fields in this historical comparison. [View the full chart](assets/lim-drift-signal.svg).
 
 ## Quickstart
 
@@ -70,6 +72,20 @@ A change can improve one criterion and leave another unresolved. A [versioned go
 | [Observation archive](https://github.com/E-AI-MODEL/lim/tree/data/observations/archive) | The [initial collection](ingestion-evidence/live-bootstrap.json) includes 86 GitHub Action configurations, 600 npm package versions and 48 EAIwork receipts. |
 | [Public data series](PANEL.md) | Repeated observations of USGS earthquake records, NOAA station metadata and US Treasury data. |
 | [Collection method](INGESTION.md) | [Reviewed sources](sources.json), provenance checks and [collector runs](https://github.com/E-AI-MODEL/lim/actions/workflows/lim-collect.yml). |
+
+## How vectorization works
+
+[![From an npm release to its LIM vector](assets/lim-vectorization.svg)](assets/lim-vectorization.svg)
+
+This example uses a real external [npm release observation](https://github.com/E-AI-MODEL/lim/blob/5c49850ddc551a4b92bb0f3b903c54c59f894643/archive/shards/000004-173cfa43d55b98fd.jsonl#L182). Each complete field/value pair receives a categorical dictionary token. The packed vector references that dictionary; original projected values and source receipts remain recoverable. The 20-byte state shown is not the total storage requirement. Token IDs are local to the index; the LIM2 state fingerprint is independent of them.
+
+## Comparing release configurations
+
+[![Four releases and three distinct states](assets/lim-clusters.svg)](assets/lim-clusters.svg)
+
+The second figure compares four actual public Action release configurations, captured in the [bootstrap archive](https://github.com/E-AI-MODEL/lim/tree/a02158e76353100529726143c47714a1384c04c2/archive). Two measurements share one exact state; related states are ranked by known-field Jaccard similarity, not by numeric token distance. Different strings such as node16 and nodejs-16 remain different unless an explicitly reviewed mapping makes them equivalent. This is a declared-state example, not measured runtime drift.
+
+[Vector implementation and benchmarks](VECTOR.md) · [Coordinate index](COORDINATES.md) · [Reproduce both illustrations](scripts/render_vector_illustration.py)
 
 ## Guides and reference
 
@@ -145,19 +161,7 @@ The [project guide](docs/PROJECT.md) covers shareable typed registries, five ref
 </details>
 
 <details>
-<summary>Vector search and performance measurements</summary>
-
-## How vectorization works
-
-![From a real npm release record to its packed LIM vector](assets/lim-vectorization.svg)
-
-This example uses a real external [npm release observation](https://github.com/E-AI-MODEL/lim/blob/5c49850ddc551a4b92bb0f3b903c54c59f894643/archive/shards/000004-173cfa43d55b98fd.jsonl#L182). Each complete field/value pair receives a categorical dictionary token. The packed vector references that dictionary; original projected values and source receipts remain recoverable. The 20-byte state shown is not the total storage requirement. Token IDs are local to the index; the LIM2 state fingerprint is independent of them.
-
-![Four actual release observations, three exact clusters and their similarity](assets/lim-clusters.svg)
-
-The second figure compares four actual public Action release configurations, captured in the [bootstrap archive](https://github.com/E-AI-MODEL/lim/tree/a02158e76353100529726143c47714a1384c04c2/archive). Two measurements share one exact state; related states are ranked by known-field Jaccard similarity, not by numeric token distance. Different strings such as node16 and nodejs-16 remain different unless an explicitly reviewed mapping makes them equivalent. This is a declared-state example, not measured runtime drift.
-
-[Vector implementation and benchmarks](VECTOR.md) · [Coordinate index](COORDINATES.md) · [Reproduce both illustrations](scripts/render_vector_illustration.py)
+<summary>Performance measurements</summary>
 
 ## Evidence & performance
 
@@ -200,4 +204,3 @@ Published research entry points and paths are preserved for reproducibility. The
 LIM's results are scoped to observations and their collection method. Identical outputs cannot establish identical hidden processes. New semantic mappings need review; the optional encoder never changes authoritative fields on its own.
 
 </details>
-
