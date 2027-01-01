@@ -16,7 +16,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       # Review the release first. For a fixed version, replace the tag with its full commit hash.
-      - uses: E-AI-MODEL/lim@v0.5.1
+      - uses: E-AI-MODEL/lim@v0.6.0
         id: lim
         with:
           current: ${{ github.event.release.tag_name }}
