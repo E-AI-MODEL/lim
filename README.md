@@ -65,6 +65,10 @@ A change can improve one criterion and leave another unresolved. A [versioned go
 
 **External pilot.** One observer changed and restored a setting in Teachable Machine, Google Translate and Bing Translator. The blinded scorer recognized all six visible transitions. It also accepted all three deliberately incorrect intermediate values because it only checked for a change and a return. The new [route check](docs/EXTERNAL_CONTROLS.md#verify-the-intended-route) compares each action and expected state. It caught all three substitutions on replay. [Protocol, evidence gaps and replay instructions](docs/EXTERNAL_CONTROLS.md).
 
+## Observation quality
+
+Use `eai-lim observe` to check a delivered event stream against a receipt kept at capture. LIM separates movements from confirmed selections and reports unknown when evidence is incomplete. In the [0.5 field trial](research/field050/), the raw slider false alarm disappeared, but three of nine routes remained unresolved. Events lost before the first receipt can still cause false alarms and missed detours.
+
 ## Public evidence
 
 | Collection | What you can inspect |
