@@ -1,0 +1,145 @@
+{
+  "methodology": "Synthetic data; warm-cache in-process medians and p95, identical normalized fields; no report prose reconstruction. Exact retrieval verifies identical fingerprints and receipts for all three methods. SQLite file sizes include indices; gzip is archival, not a random-access query engine. Expanded data deliberately repeats 1000 configurations. Timings are local and hardware-dependent.",
+  "original_trace_jsonl_bytes": 2176500,
+  "original_trace_jsonl_gzip_bytes": 45203,
+  "results": [
+    {
+      "dataset": "500 exporter projections",
+      "distinct_feature_tokens": 95,
+      "exact_clusters": 235,
+      "exact_lookup": {
+        "indexed_text": {
+          "median_ms": 0.03392,
+          "p95_ms": 0.06189,
+          "queries": 150
+        },
+        "text_file_scan": {
+          "median_ms": 0.36192,
+          "p95_ms": 0.79303,
+          "queries": 150
+        },
+        "vector": {
+          "median_ms": 0.0888,
+          "p95_ms": 0.16623,
+          "queries": 150
+        }
+      },
+      "exact_parity": 50,
+      "history_parity": 100,
+      "nearest_parity": 40,
+      "partial_cluster_lookup": {
+        "indexed_text": {
+          "median_ms": 0.00502,
+          "p95_ms": 0.00714,
+          "queries": 120
+        },
+        "text_file_scan": {
+          "median_ms": 0.62767,
+          "p95_ms": 0.90462,
+          "queries": 120
+        },
+        "vector": {
+          "median_ms": 0.02548,
+          "p95_ms": 0.08587,
+          "queries": 120
+        }
+      },
+      "records": 500,
+      "series": 100,
+      "similar_clusters": {
+        "indexed_text_scan": {
+          "median_ms": 0.25002,
+          "p95_ms": 0.52797,
+          "queries": 120
+        },
+        "vector": {
+          "median_ms": 0.04526,
+          "p95_ms": 0.17065,
+          "queries": 120
+        }
+      },
+      "size_bytes": {
+        "gzip_normalized_jsonl": 93285,
+        "gzip_readable_text": 93572,
+        "normalized_indexed_text_database": 1445888,
+        "normalized_jsonl": 983105,
+        "readable_text_reports": 1006345,
+        "vector_database": 536576
+      },
+      "text_export_and_index_seconds": 0.174,
+      "vector_ingest_seconds": 0.208
+    },
+    {
+      "dataset": "10000 synthetic scaling projections",
+      "distinct_feature_tokens": 68,
+      "exact_clusters": 1000,
+      "exact_lookup": {
+        "indexed_text": {
+          "median_ms": 0.03319,
+          "p95_ms": 0.06398,
+          "queries": 150
+        },
+        "text_file_scan": {
+          "median_ms": 8.42623,
+          "p95_ms": 13.97153,
+          "queries": 150
+        },
+        "vector": {
+          "median_ms": 0.09124,
+          "p95_ms": 0.16315,
+          "queries": 150
+        }
+      },
+      "exact_parity": 50,
+      "history_parity": 0,
+      "nearest_parity": 40,
+      "partial_cluster_lookup": {
+        "indexed_text": {
+          "median_ms": 0.0117,
+          "p95_ms": 0.03954,
+          "queries": 120
+        },
+        "text_file_scan": {
+          "median_ms": 12.27244,
+          "p95_ms": 15.3625,
+          "queries": 120
+        },
+        "vector": {
+          "median_ms": 1.63886,
+          "p95_ms": 2.56562,
+          "queries": 120
+        }
+      },
+      "records": 10000,
+      "series": 1,
+      "similar_clusters": {
+        "indexed_text_scan": {
+          "median_ms": 63.25058,
+          "p95_ms": 67.35486,
+          "queries": 120
+        },
+        "vector": {
+          "median_ms": 2.44674,
+          "p95_ms": 3.12883,
+          "queries": 120
+        }
+      },
+      "size_bytes": {
+        "gzip_normalized_jsonl": 2004678,
+        "gzip_readable_text": 2001489,
+        "normalized_indexed_text_database": 17580032,
+        "normalized_jsonl": 19750000,
+        "readable_text_reports": 20270000,
+        "vector_database": 4472832
+      },
+      "text_export_and_index_seconds": 3.003,
+      "vector_ingest_seconds": 2.673
+    }
+  ],
+  "system": {
+    "logical_cpus": 9,
+    "machine": "x86_64",
+    "python": "3.12.16",
+    "sqlite": "3.55.0"
+  }
+}
