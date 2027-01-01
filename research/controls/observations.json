@@ -1,0 +1,5 @@
+[
+ {"tool":"Teachable Machine","url":"https://teachablemachine.withgoogle.com/train/image","session":"2027-01-01-image","action":"Advanced, edit epochs, blur, Reset Defaults","context":"2.4.19#e1ad96. Train Model disabled before and after. No samples.","values":["50","75","50"]},
+ {"tool":"Google Translate","url":"https://translate.google.com/","session":"2027-01-01-gt","action":"Choose Spanish, swap twice","context":"Swap disabled with Detect language, available after selection. No text.","values":["es:en","en:es","es:en"]},
+ {"tool":"Bing Translator","url":"https://www.bing.com/translator","session":"2027-01-01-bing","action":"Choose Spanish, swap twice","context":"Initially Auto-detect to English. No text.","values":["es:en","en:es","es:en"]}
+]
