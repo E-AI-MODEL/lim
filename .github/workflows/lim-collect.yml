@@ -1,0 +1,74 @@
+name: LIM public structured observations
+"on":
+  workflow_dispatch:
+  schedule:
+    - cron: '17 * * * *'
+permissions:
+  contents: write
+concurrency:
+  group: lim-data-observations
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - name: Checkout reviewed code
+        uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8
+        with:
+          ref: ${{ github.sha }}
+          path: lim-code
+          persist-credentials: false
+      - name: Checkout dedicated data branch
+        uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8
+        with:
+          ref: data/observations
+          path: lim-data
+          persist-credentials: true
+      - name: Test ingestion and collect approved public sources
+        working-directory: lim-code
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 -m unittest
+          python3 ingestion.py --archive ../lim-data/archive collect > "$RUNNER_TEMP/lim-collection.json"
+          python3 ingestion.py --archive ../lim-data/archive verify
+          python3 ingestion.py --archive ../lim-data/archive rebuild --db "$RUNNER_TEMP/lim-index.sqlite"
+      - name: Commit only verified append-only observation shards
+        working-directory: lim-data
+        run: |
+          set -euo pipefail
+          test "$(git branch --show-current)" = "data/observations"
+          git add -- archive/manifest.jsonl archive/shards/
+          if git diff --cached --quiet; then
+            echo "No new public observations."
+            exit 0
+          fi
+          git diff --cached --name-only | python3 -c 'import re,sys; p=[s.strip() for s in sys.stdin]; assert p and all(x=="archive/manifest.jsonl" or re.fullmatch(r"archive/shards/\d{6}-[0-9a-f]{16}\.jsonl",x) for x in p)'
+          # Existing shard blobs are immutable; manifest can only be appended.
+          git diff --cached --name-status | python3 -c 'import sys; p=[s.rstrip("\n").split("\t") for s in sys.stdin]; assert all((a=="A" and b.startswith("archive/shards/")) or (a in ("A","M") and b=="archive/manifest.jsonl") for a,b in p)'
+          git config user.name "lim-data[bot]"
+          git config user.email "lim-data[bot]@users.noreply.github.com"
+          git commit -m "LIM public observation collection"
+          git push origin HEAD:refs/heads/data/observations
+      - name: Report coverage including failed sources
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json,os,pathlib
+          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"lim-collection.json"
+          if not p.exists():
+              print("Collection did not complete.")
+              raise SystemExit(1)
+          x=json.loads(p.read_text())
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as out:
+              print("## LIM public collection",file=out)
+              print(f"Accepted {x['added']} new observations from {x['requests']} HTTP requests.",file=out)
+              for src in x["sources"]:
+                  print(f"- {src['source_id']}: {src['new_records']} records, {src['skipped_documents']} skipped, {src['failed_documents']} failed",file=out)
+          print(json.dumps(x,indent=2))
+          if any(src["failed_documents"] for src in x["sources"]):
+              raise SystemExit("Partial collection; see source counts. Valid observations, if any, were preserved.")
+          PY
