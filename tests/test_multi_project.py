@@ -7,7 +7,7 @@ import subprocess
 from datetime import datetime,timezone,timedelta
 from xml.etree import ElementTree
 from eai_lim.project import capture,generate_report,release
-from project_multi import draft_config,load_multi,verified_batches,report_multi
+from project_multi import draft_config,approve_config,load_multi,verified_batches,report_multi
 from project_manifests import detected,project_manifest
 from project_signal import signal_svg,public_state
 
@@ -24,7 +24,7 @@ def create_files(root):
     workflow.write_text('on: [push, pull_request]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: echo DO_NOT_RETAIN\n')
 
 def approve(root,mode="file"):
-    p=draft_config(root,mode);dest=root/"lim.yaml";dest.write_text(p.read_text());return dest
+    draft_config(root,mode);return approve_config(root)
 
 @unittest.skipUnless(importlib.util.find_spec("yaml"),"YAML manifest tests require the config extra")
 class MultiTests(unittest.TestCase):
@@ -35,6 +35,9 @@ class MultiTests(unittest.TestCase):
             a=draft_config(root)
             self.assertTrue(a.exists());self.assertFalse((root/"lim.yaml").exists());self.assertFalse((root/".lim").exists())
             with self.assertRaises(FileExistsError):draft_config(root)
+            approve_config(root)
+            self.assertIn(".lim/",(root/".gitignore").read_text())
+            with self.assertRaises(ValueError):approve_config(root)
     def test_six_manifests_deterministic_change_and_svg(self):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d);create_files(root);p=approve(root)

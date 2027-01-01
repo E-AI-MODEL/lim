@@ -9,8 +9,7 @@ In an existing Git checkout, install LIM from a reviewed release, then:
 ```bash
 eai-lim project init --detect
 # Inspect lim.proposed.json. Remove sources or fields you do not want.
-cp lim.proposed.json lim.yaml
-printf '\n.lim/\nlim.proposed.json\n' >> .gitignore
+eai-lim project init --approve
 eai-lim project release --current v1.1.0 --previous v1.0.0
 ```
 

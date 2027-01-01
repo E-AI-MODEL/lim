@@ -28,7 +28,7 @@ Real retrospective measurement across seven public LIM revisions: **2 of 12 comp
 ```bash
 eai-lim project init --detect
 # Review the proposed source and field selections first.
-cp lim.proposed.json lim.yaml
+eai-lim project init --approve
 eai-lim project release --current v1.1.0 --previous v1.0.0
 ```
 

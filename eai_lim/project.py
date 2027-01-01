@@ -9,7 +9,7 @@ from project_adapters import get_adapter,prior_tag,commit,GitAdapter
 from project_store import append,capture_record,verify_ledger,replay
 from project_report import make_report,markdown
 from project_config import parse,bounded_read,MAX_CONFIG
-from project_multi import load_multi, capture_multi, generate_multi, release_multi, verified_batches, report_multi, draft_config
+from project_multi import load_multi, capture_multi, generate_multi, release_multi, verified_batches, report_multi, draft_config, approve_config
 
 def is_multi(path):
     return parse(bounded_read(Path(path),MAX_CONFIG),yaml_allowed=True).get('schema')=='lim-project-v2'
@@ -78,7 +78,7 @@ def release(path,ledger,out,current,previous=None):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     sub=p.add_subparsers(dest="command",required=True)
-    i=sub.add_parser("init");group=i.add_mutually_exclusive_group(required=True);group.add_argument("--template",choices=("github-release","configuration","audit"));group.add_argument("--detect",action="store_true");i.add_argument("--directory",default=".");i.add_argument("--local",action="store_true",help="Propose local manifest sources instead of committed Git sources")
+    i=sub.add_parser("init");group=i.add_mutually_exclusive_group(required=True);group.add_argument("--template",choices=("github-release","configuration","audit"));group.add_argument("--detect",action="store_true");group.add_argument("--approve",action="store_true");i.add_argument("--directory",default=".");i.add_argument("--local",action="store_true",help="Propose local manifest sources instead of committed Git sources")
     for cmd in ("capture","report","verify","release"):
         x=sub.add_parser(cmd);x.add_argument("--config",default="lim.yaml");x.add_argument("--ledger",default=".lim/observations.jsonl")
         if cmd=="capture":x.add_argument("--ref")
@@ -88,8 +88,10 @@ def main():
     try:
         if args.command=="init":
             if args.detect:
-                print("Review proposed sources, then copy to lim.yaml:",draft_config(args.directory,"file" if args.local else "git"))
+                print("Review proposed sources, then run project init --approve:",draft_config(args.directory,"file" if args.local else "git"))
                 # Explicit approval is a separate operator action; no captures or overwrite.
+            elif args.approve:
+                print("Approved configuration:",approve_config(args.directory))
             else:
                 init(args.template,args.directory);print("Created project template in "+args.directory)
         elif args.command=="capture":

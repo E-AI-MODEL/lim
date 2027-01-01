@@ -237,3 +237,22 @@ def draft_config(root,mode="git"):
     path=root/"lim.proposed.json"
     with path.open("x",encoding="utf-8") as f:json.dump(proposed,f,indent=2,sort_keys=True);f.write("\n")
     return path
+
+def approve_config(root):
+    """Explicit human approval of the reviewed draft, with private paths ignored."""
+    root=Path(root).resolve()
+    proposal=root/"lim.proposed.json"
+    if proposal.is_symlink():raise ValueError("refusing symlink proposal")
+    _,reviewed,_=load_multi(proposal)  # validates source contracts without fetching or reading them
+    reviewed={**reviewed,"sources":[{k:v for k,v in entry.items() if k!="adapter_version"} for entry in reviewed["sources"]]}
+    dest=root/"lim.yaml";ignore=root/".gitignore"
+    if dest.exists() or dest.is_symlink():raise ValueError("lim.yaml already exists")
+    if ignore.is_symlink():raise ValueError("refusing symlink .gitignore")
+    prior=ignore.read_text() if ignore.exists() else ""
+    if len(prior)>64000:raise ValueError("oversized .gitignore")
+    # Write ignore rules first so even an interrupted approval cannot expose .lim.
+    missing=[x for x in (".lim/","lim.proposed.json") if x not in prior.splitlines()]
+    if missing:
+        with ignore.open("a",encoding="utf-8") as f:f.write(("\n" if prior and not prior.endswith("\n") else "")+"\n".join(missing)+"\n")
+    with dest.open("x",encoding="utf-8") as f:json.dump(reviewed,f,indent=2,sort_keys=True);f.write("\n")
+    return dest

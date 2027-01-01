@@ -65,7 +65,10 @@ jobs:
         run: |
           cd lim-action-fixture
           PYTHONPATH="$GITHUB_WORKSPACE" python3 -m eai_lim project init --detect
-          cp lim.proposed.json lim.multi.yaml
+          mv lim.yaml lim.original.yaml
+          PYTHONPATH="$GITHUB_WORKSPACE" python3 -m eai_lim project init --approve
+          mv lim.yaml lim.multi.yaml
+          mv lim.original.yaml lim.yaml
       - name: Exercise multi-source composite release Action
         uses: ./
         id: lim-multi
