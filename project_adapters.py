@@ -38,7 +38,7 @@ def structured_path(value):
     return value
 
 def repo_path(value):
-    if not isinstance(value,str) or not re.fullmatch(r"[A-Za-z0-9_.@/-]{1,300}",value) or value.startswith(("-","/")) or any(p in ("",".","..") for p in value.split("/")):
+    if not isinstance(value,str) or not re.fullmatch(r"[A-Za-z0-9_.@/ -]{1,300}",value) or value.startswith(("-","/")) or any(p in ("",".","..") or p!=p.strip() for p in value.split("/")):
         raise ValueError("invalid relative Git object path")
     if any(p.lower() in (".git","secrets","credentials","id_rsa","id_ed25519") or p.lower().startswith(".env") or p.lower().endswith((".pem",".key")) for p in value.split("/")):raise ValueError("refusing sensitive path")
     return value

@@ -177,7 +177,7 @@ class ManifestAdapter:
             raw=bounded_read(relative_path(root,path));revision=digest(raw);kind="declared_local_configuration"
         return Capture(project_manifest(raw,source["format"]),digest(raw),revision,self.mode+":"+path,kind)
 
-def detected(root,mode="git"):
+def detected(root,mode="git",skipped=None):
     """Read known filenames only. Does not read file contents or activate sources."""
     root=Path(root).resolve(); candidates=[]
     paths=[(root/p,fmt) for p,fmt in FILENAMES.items()]
@@ -188,6 +188,11 @@ def detected(root,mode="git"):
     for path,fmt in paths:
         if path.is_file() and not path.is_symlink() and path.resolve().is_relative_to(root):
             p=path.relative_to(root).as_posix()
+            try:repo_path(p)
+            except ValueError:
+                # One unusual filename must not block the other sources.
+                if skipped is not None:skipped.append(p)
+                continue
             ident=fmt if fmt!="workflow" else "workflow-"+re.sub(r"[^A-Za-z0-9_.-]","-",path.stem)[:40]
             if any(x["id"]==ident for x in candidates):ident=ident[:50]+"-"+digest(p.encode())[:10]
             adapter=mode+"-manifest";src={"adapter":adapter,"path":p,"format":fmt}

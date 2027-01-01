@@ -8,7 +8,7 @@ import tempfile
 from project_config import (MAX_CONFIG,bounded_read,parse,strict_keys,name,registry,relative_path,
                             field_key,typed,project_fields,canonical,hash_json)
 from project_adapters import get_adapter,commit,release_commit,prior_tag,git,git_absent,Capture,git_project_path
-from project_store import capture_record, replay, now, ZERO, MAX_LEDGER, MAX_RECORDS
+from project_store import capture_record, replay, acquire, now, ZERO, MAX_LEDGER, MAX_RECORDS
 from project_report import pair
 from longitudinal import classify_history
 from project_manifests import detected,inventory,valid_inventory
@@ -129,7 +129,7 @@ def _unique(items):
 
 def capture_multi(path,ledger,ref=None):
     root,c,h=load_multi(path);p=relative_path(root,ledger,exist=False);p.parent.mkdir(parents=True,exist_ok=True)
-    lock=p.with_suffix(p.suffix+".lock");fd=os.open(lock,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600);os.close(fd);tmp=None
+    lock=p.with_suffix(p.suffix+".lock");acquire(lock);tmp=None
     try:
         rows=verified_batches(p,c,h)
         if len(rows)>=MAX_RECORDS:raise ValueError("batch record cap")
@@ -294,9 +294,9 @@ def release_multi(path,ledger,out,current,previous=None,goals=None):
     capture_multi(path,ledger,current)
     return generate_multi(path,ledger,out,goals)
 
-def draft_config(root,mode="git"):
+def draft_config(root,mode="git",skipped=None):
     root=Path(root).resolve()
-    entries=detected(root,mode)
+    entries=detected(root,mode,skipped)
     if not entries:raise ValueError("no supported manifest filenames found")
     if len(entries)>MAX_SOURCES:raise ValueError("too many candidates; select a bounded subset")
     proposed={"schema":SCHEMA,"project":re.sub(r"[^A-Za-z0-9_.-]+","-",root.name).strip("-.")[:63] or "project","frequency":"release" if mode=="git" else "manual","sources":entries}
