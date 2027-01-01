@@ -38,11 +38,13 @@ jobs:
           git config user.name "LIM fixture"
           git config user.email "fixture@example.invalid"
           printf '%s\n' '{"engines":{"node":">=20"},"dependencies":{},"private":true}' > package.json
-          git add package.json
+          printf "%s\n" "FROM python:3.11" "USER 1000" > Dockerfile
+          git add package.json Dockerfile
           git commit -qm first
           git tag v1.0.0
           printf '%s\n' '{"engines":{"node":">=24"},"dependencies":{},"private":true}' > package.json
-          git add package.json
+          printf "%s\n" "FROM python:3.12" "USER 1000" > Dockerfile
+          git add package.json Dockerfile
           git commit -qm second
           git tag v1.1.0
       - name: Exercise public composite release Action
@@ -58,3 +60,22 @@ jobs:
           LIM_REPORT: ${{ steps.lim-action.outputs.report-dir }}
         run: |
           python3 -c 'import json,os,pathlib; p=pathlib.Path(os.environ["LIM_REPORT"]); r=json.loads((p/"report.json").read_text()); assert r["observations"]==2 and r["summary"]["changed"]==1 and p.joinpath("report.md").is_file()'
+      - name: Propose and approve disposable multi-source fixture
+        shell: bash
+        run: |
+          cd lim-action-fixture
+          PYTHONPATH="$GITHUB_WORKSPACE" python3 -m eai_lim project init --detect
+          cp lim.proposed.json lim.multi.yaml
+      - name: Exercise multi-source composite release Action
+        uses: ./
+        id: lim-multi
+        with:
+          config: lim-action-fixture/lim.multi.yaml
+          current: v1.1.0
+          previous: v1.0.0
+      - name: Verify measured multi-source signal
+        shell: bash
+        env:
+          LIM_REPORT: ${{ steps.lim-multi.outputs.report-dir }}
+        run: |
+          python3 -c 'import json,os,pathlib; p=pathlib.Path(os.environ["LIM_REPORT"]); r=json.loads((p/"report.json").read_text()); assert r["batches"]==2 and len(r["sources"])==2 and all(x["timeline"][-1]["changed"]==1 for x in r["sources"]); assert p.joinpath("signal.svg").is_file()'

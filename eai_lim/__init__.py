@@ -4,5 +4,5 @@ from coordinate_index import CoordinateIndex
 from semantic_adapter import project,index_projection
 from ingestion import Archive
 
-__version__="0.2.0"
+__version__="0.3.0"
 __all__=["VectorStore","CoordinateIndex","project","index_projection","Archive","__version__"]

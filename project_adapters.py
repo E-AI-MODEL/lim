@@ -151,6 +151,10 @@ class OCIAdapter(FileAdapter):
 ADAPTERS={"file":FileAdapter(),"git":GitAdapter(),"npm":PackageAdapter("npm"),"pypi":PackageAdapter("pypi"),"oci":OCIAdapter()}
 
 def get_adapter(source):
-    a=ADAPTERS.get(source.get("adapter"))
+    kind=source.get("adapter")
+    if kind in ("git-manifest","file-manifest"):
+        from project_manifests import ManifestAdapter
+        a=ManifestAdapter(kind.split("-")[0])
+    else:a=ADAPTERS.get(kind)
     if a is None:raise ValueError("unregistered adapter; no arbitrary host or executable adapters")
     a.validate(source);return a

@@ -35,7 +35,8 @@ runs:
         "$venv/bin/python" -I -m pip install --disable-pip-version-check --no-cache-dir 'PyYAML==6.0.3'
         export PYTHONPATH="$GITHUB_ACTION_PATH"
         config="$("$venv/bin/python" -c 'from pathlib import Path; import os; w=Path(os.environ["GITHUB_WORKSPACE"]).resolve(); p=(w/os.environ["LIM_CONFIG"]).resolve(strict=True); assert p.is_relative_to(w) and p.is_file() and "\n" not in str(p) and "\r" not in str(p);print(p)')"
-        id="lim-release-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+        slot="$(printf %s "$config" | sha256sum | cut -c1-12)"
+        id="lim-release-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-$slot"
         args=(project release --config "$config" --current "$LIM_CURRENT" --ledger ".lim/$id.jsonl" --out ".lim/$id")
         if [[ -n "$LIM_PREVIOUS" ]]; then args+=(--previous "$LIM_PREVIOUS"); fi
         "$venv/bin/python" -m eai_lim "${args[@]}"
