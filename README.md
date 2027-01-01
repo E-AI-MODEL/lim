@@ -82,3 +82,7 @@ LIM also has experimental checks for steps recorded by hand in a user interface.
 - **Take part:** [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Roadmap](docs/ROADMAP.md)
 
 LIM's results cover the selected observations and how they were collected. They do not prove what a running system does.
+
+## License
+
+LIM is available under the [Apache License 2.0](LICENSE). Records from third parties in the observation archive and evidence folders remain subject to their publishers' terms.
