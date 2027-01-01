@@ -1,6 +1,6 @@
 {
   "version": "lim-source-registry-v1",
-  "policy": "Public non-personal structured configuration and operational receipts only. No raw inputs, outputs, credentials, personal identifiers, or arbitrary page collection. Source-specific projection, immutable source revision and hash required.",
+  "policy": "Public non-personal structured configuration, published factual records and operational receipts only. Explicit source/field allowlists; no raw inputs, outputs, credentials, personal identifiers or arbitrary collection.",
   "sources": [
     {
       "id": "checkout-releases",
@@ -101,6 +101,42 @@
       "version_limit": 100,
       "contract": "npm-package-metadata-v1",
       "evidence_kind": "declared_package_configuration"
+    },
+    {
+      "id": "usgs-earthquakes",
+      "kind": "public_snapshot",
+      "repo": "usgs/earthquakes",
+      "contract": "usgs-event-revision-v1",
+      "evidence_kind": "reported_event_snapshot",
+      "cadence": "hour",
+      "max_rows": 150,
+      "credit": "U.S. Geological Survey \u2014 USGS-origin network events (net=us), numerical metadata only",
+      "terms": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+      "docs": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php"
+    },
+    {
+      "id": "noaa-water-stations",
+      "kind": "public_snapshot",
+      "repo": "noaa/water-stations",
+      "contract": "noaa-station-configuration-v1",
+      "evidence_kind": "declared_station_snapshot",
+      "cadence": "day",
+      "max_rows": 500,
+      "credit": "NOAA Center for Operational Oceanographic Products and Services (CO-OPS), station metadata",
+      "terms": "https://oceanservice.noaa.gov/disclaimer.html",
+      "docs": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/"
+    },
+    {
+      "id": "treasury-debt",
+      "kind": "public_snapshot",
+      "repo": "us-treasury/debt-to-penny",
+      "contract": "treasury-debt-record-v1",
+      "evidence_kind": "reported_accounting_snapshot",
+      "cadence": "day",
+      "max_rows": 100,
+      "credit": "U.S. Department of the Treasury, Bureau of the Fiscal Service \u2014 Debt to the Penny",
+      "terms": "https://fiscaldata.treasury.gov/about-us/",
+      "docs": "https://fiscaldata.treasury.gov/api-documentation/"
     }
   ]
 }

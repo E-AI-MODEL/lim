@@ -1,0 +1,53 @@
+{
+  "base_data_commit": "5c49850ddc551a4b92bb0f3b903c54c59f894643",
+  "baseline_records": 1236,
+  "examples": [],
+  "indexed_records": 1647,
+  "meaning": "Observed changes in published fields; no cause, runtime, scientific anomaly or process drift inferred.",
+  "new_external_records": 411,
+  "source_failures": 0,
+  "source_requests": 3,
+  "sources": {
+    "noaa-water-stations": {
+      "changed_pairs": 0,
+      "comparable_pairs": 0,
+      "entities": 302,
+      "fully_observed_series_ge5": 0,
+      "gap_pairs": 0,
+      "known_field_changes": 0,
+      "observations": 302,
+      "repeat_entities": 0,
+      "unchanged_pairs": 0,
+      "unknown_field_pairs": 0,
+      "unknown_pairs": 0
+    },
+    "treasury-debt": {
+      "changed_pairs": 0,
+      "comparable_pairs": 0,
+      "entities": 100,
+      "fully_observed_series_ge5": 0,
+      "gap_pairs": 0,
+      "known_field_changes": 0,
+      "observations": 100,
+      "repeat_entities": 0,
+      "unchanged_pairs": 0,
+      "unknown_field_pairs": 0,
+      "unknown_pairs": 0
+    },
+    "usgs-earthquakes": {
+      "changed_pairs": 0,
+      "comparable_pairs": 0,
+      "entities": 9,
+      "fully_observed_series_ge5": 0,
+      "gap_pairs": 0,
+      "known_field_changes": 0,
+      "observations": 9,
+      "repeat_entities": 0,
+      "unchanged_pairs": 0,
+      "unknown_field_pairs": 0,
+      "unknown_pairs": 0
+    }
+  },
+  "test": "actual live source intake into verified local copy; not an independent time series yet",
+  "verified_records": 1647
+}

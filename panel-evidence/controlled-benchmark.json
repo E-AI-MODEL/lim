@@ -1,0 +1,83 @@
+{
+  "methodology": "300 controlled synthetic pairs, 20 per scenario per family, labels set before comparison; three real archived seed records. Not independent human labeling, actual external drift or scientific validation.",
+  "results": {
+    "noaa-water-stations": {
+      "categories": {
+        "changed": {
+          "passed": 20,
+          "total": 20
+        },
+        "gap": {
+          "passed": 20,
+          "total": 20
+        },
+        "same": {
+          "passed": 20,
+          "total": 20
+        },
+        "unknown": {
+          "passed": 20,
+          "total": 20
+        },
+        "unrelated": {
+          "passed": 20,
+          "total": 20
+        }
+      },
+      "false_positive_changes": 0,
+      "missed_known_changes": 0
+    },
+    "treasury-debt": {
+      "categories": {
+        "changed": {
+          "passed": 20,
+          "total": 20
+        },
+        "gap": {
+          "passed": 20,
+          "total": 20
+        },
+        "same": {
+          "passed": 20,
+          "total": 20
+        },
+        "unknown": {
+          "passed": 20,
+          "total": 20
+        },
+        "unrelated": {
+          "passed": 20,
+          "total": 20
+        }
+      },
+      "false_positive_changes": 0,
+      "missed_known_changes": 0
+    },
+    "usgs-earthquakes": {
+      "categories": {
+        "changed": {
+          "passed": 20,
+          "total": 20
+        },
+        "gap": {
+          "passed": 20,
+          "total": 20
+        },
+        "same": {
+          "passed": 20,
+          "total": 20
+        },
+        "unknown": {
+          "passed": 20,
+          "total": 20
+        },
+        "unrelated": {
+          "passed": 20,
+          "total": 20
+        }
+      },
+      "false_positive_changes": 0,
+      "missed_known_changes": 0
+    }
+  }
+}

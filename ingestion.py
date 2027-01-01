@@ -18,9 +18,10 @@ import urllib.request
 from lim_vector import canonical,VectorStore
 from semantic_adapter import project
 from semantic_registry import valid,CONTRACTS,CONCEPTS
+from public_panel import PANEL_HOSTS,validate_source,validate_fields,panel_collect,bucket,panel_report
 
 VERSION="lim-ingest-v1"
-MAX_HTTP=90
+MAX_HTTP=100
 MAX_BYTES=2_000_000
 MAX_SHARD_RECORDS=250
 MAX_ARCHIVE_RECORDS=250_000
@@ -60,6 +61,8 @@ def input_registry(path):
         if not safe_id(sid) or sid in sources or not REPO.fullmatch(repo):raise ValueError("invalid source")
         if s["kind"]=="npm_package_releases":
             if s["contract"]!="npm-package-metadata-v1" or not PACKAGE.fullmatch(s["package"]) or s["repo"]!="npm/"+s["package"] or not 1<=s["version_limit"]<=200:raise ValueError("invalid npm package source")
+        elif s["kind"]=="public_snapshot":
+            validate_source(s)
         elif s["kind"]=="local_semantic":
             if s["contract"] not in CONTRACTS or s.get("public_nonpersonal") is not True:raise ValueError("unapproved local source")
         elif s["kind"]=="github_action_releases":
@@ -84,12 +87,12 @@ class PublicGitHub:
         self.count=0;self.limit=max_requests;self.delay=delay
     def fetch(self,url):
         parsed=urllib.parse.urlsplit(url)
-        if parsed.scheme!="https" or parsed.netloc not in ("api.github.com","raw.githubusercontent.com","registry.npmjs.org") or parsed.username or parsed.password:
+        if parsed.scheme!="https" or parsed.netloc not in ("api.github.com","raw.githubusercontent.com","registry.npmjs.org",*PANEL_HOSTS) or parsed.username or parsed.password:
             raise ValueError("only approved HTTPS transport")
         if self.count>=self.limit:raise ValueError("request cap reached")
         self.count+=1
         if self.count>1:time.sleep(self.delay)
-        headers={"User-Agent":"EAI-LIM-public-observation/1.0","Accept":"application/vnd.github+json" if parsed.netloc=="api.github.com" else ("application/vnd.npm.install-v1+json" if parsed.netloc=="registry.npmjs.org" else "text/plain")}
+        headers={"User-Agent":"EAI-LIM-public-observation/1.0 (https://github.com/E-AI-MODEL/lim)","Accept":"application/vnd.github+json" if parsed.netloc=="api.github.com" else ("application/vnd.npm.install-v1+json" if parsed.netloc=="registry.npmjs.org" else ("application/json" if parsed.netloc in PANEL_HOSTS else "text/plain"))}
         # Existing workflow token only on GitHub API; never to raw content hosts.
         if parsed.netloc=="api.github.com" and os.environ.get("GH_TOKEN"):
             headers["Authorization"]="Bearer "+os.environ["GH_TOKEN"]
@@ -172,8 +175,11 @@ def receipt_projection(r):
     return fields
 
 
+def source_scope(source,locator):
+    return source["repo"]+":"+locator if source["kind"]=="public_snapshot" else source["repo"]
+
 def record(source,*,revision,locator,document_key,raw_sha,fields,observed_at,source_time=None,source_version=None):
-    out={"schema":VERSION,"source_id":source["id"],"scope":source["repo"],
+    out={"schema":VERSION,"source_id":source["id"],"scope":source_scope(source,locator),
          "method":VERSION+":"+source["contract"],"evidence_kind":source["evidence_kind"],
          "revision":revision,"locator":locator,"document_key":document_key,
          "source_sha256":raw_sha,"observed_at":observed_at,"source_time":source_time,
@@ -190,7 +196,7 @@ def validate_record(r,sources):
         raise ValueError("invalid record schema")
     if r["schema"]!=VERSION or r["source_id"] not in sources:raise ValueError("unregistered source")
     source=sources[r["source_id"]]
-    if (r["scope"],r["method"],r["evidence_kind"])!=(source["repo"],VERSION+":"+source["contract"],source["evidence_kind"]):raise ValueError("source contract mismatch")
+    if (r["scope"],r["method"],r["evidence_kind"])!=(source_scope(source,r["locator"]),VERSION+":"+source["contract"],source["evidence_kind"]):raise ValueError("source contract mismatch")
     if not all(safe_id(r[x]) for x in ["locator","document_key"]):raise ValueError("bad provenance locator")
     if not SHA1.fullmatch(r["revision"]) or not SHA256.fullmatch(r["source_sha256"]):raise ValueError("invalid source digest")
     if not isinstance(r["observed_at"],str):raise ValueError("missing observation time")
@@ -219,6 +225,10 @@ def validate_record(r,sources):
                 if not isinstance(value,list) or any(not isinstance(x,list) or len(x)!=2 or not all(isinstance(y,str) for y in x) for x in value):raise ValueError("unapproved dependency field")
                 meta[k]=dict(value)
         if canonical(npm_projection(meta))!=canonical(fields):raise ValueError("invalid npm field values")
+    elif source["kind"]=="public_snapshot":
+        validate_source(source);validate_fields(source,r["locator"],fields)
+        if r["document_key"]!="snapshot:"+bucket(source,r["observed_at"])+":"+r["locator"] or r["revision"]!=r["source_sha256"][:40] or r["source_version"] is not None:
+            raise ValueError("invalid panel provenance")
     elif source["kind"]=="local_semantic":
         allowed=set(CONTRACTS[source["contract"]].values())
         if not fields:raise ValueError("empty semantic projection")
@@ -247,7 +257,10 @@ def collect(sources,seen_documents,client):
             errors[name]=errors.get(name,0)+1
             return getattr(exc,"code",None) in (401,403,429) or (not isinstance(exc,ValueError) and sum(errors.values())>=2)
         try:
-            if s["kind"]=="github_action_releases":
+            if s["kind"]=="public_snapshot":
+                batch,skipped=panel_collect(s,seen_documents,client,record,sha,utc)
+                records.extend(batch);accepted+=len(batch)
+            elif s["kind"]=="github_action_releases":
                 attempted=0;stop=False
                 for page in range(1,s.get("tag_pages",1)+1):
                     if stop or attempted>=s["tag_limit"]:break
@@ -448,7 +461,7 @@ def local_records(source,lines):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--registry",default=str(Path(__file__).with_name("sources.json") if Path(__file__).with_name("sources.json").exists() else Path(__file__).parent / "eai_lim" / "sources.json"));p.add_argument("--archive",required=True)
-    p.add_argument("command",choices=["collect","verify","rebuild","ingest-jsonl"]);p.add_argument("--db");p.add_argument("--source")
+    p.add_argument("command",choices=["collect","verify","rebuild","ingest-jsonl","panel-report"]);p.add_argument("--db");p.add_argument("--source")
     args=p.parse_args();sources=input_registry(args.registry);archive=Archive(args.archive,sources)
     if args.command=="collect":
         if args.source and args.source not in sources:p.error("unknown --source")
@@ -459,6 +472,7 @@ def main():
         import sys
         if args.source not in sources:p.error("--source must be an approved local source")
         print(json.dumps(archive.append(local_records(sources[args.source],sys.stdin)),sort_keys=True))
+    elif args.command=="panel-report": print(json.dumps(panel_report(archive.records()),indent=2,sort_keys=True))
     elif args.command=="verify": print(json.dumps({"verified_records":sum(1 for _ in archive.records()),"shards":len(archive.entries())}))
     else:
         if not args.db:p.error("--db required")

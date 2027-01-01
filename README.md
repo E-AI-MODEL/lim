@@ -33,6 +33,8 @@ See the [initial evidence](ingestion-evidence/live-bootstrap.json), [source regi
 
 Release configurations describe declared state; receipts report events. Neither is by itself proof of observed runtime behavior.
 
+**Beyond software.** The [repeat panel](PANEL.md) connects USGS earthquake revisions, NOAA water-station metadata and US Treasury debt records. Each observation is scoped to the same entity, with repeated daily or hourly capture, checked against the previous comparable record. Real first-run and controlled benchmark evidence are separate. The [public archive](https://github.com/E-AI-MODEL/lim/tree/data/observations/archive) is the authoritative live count.
+
 ## Quickstart
 
 Python 3.11 or later. Core dependencies: standard library.

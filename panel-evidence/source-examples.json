@@ -1,0 +1,74 @@
+{
+  "noaa-water-stations": {
+    "document_key": "snapshot:2027-01-01:1611400",
+    "evidence_kind": "declared_station_snapshot",
+    "fields": {
+      "declared/forecast": false,
+      "declared/greatlakes": false,
+      "declared/latitude_deg": 21.9544,
+      "declared/longitude_deg": -159.3561,
+      "declared/nonNavigational": false,
+      "declared/observedst": false,
+      "declared/outlook": true,
+      "declared/stormsurge": false,
+      "declared/tidal": true
+    },
+    "id": "59ed457084e72c866f5df4f6bda1ab20ec423e9448ffaa936fbff5bdbcdb578f",
+    "locator": "1611400",
+    "method": "lim-ingest-v1:noaa-station-configuration-v1",
+    "observed_at": "2027-01-01T05:27:11.895752+00:00",
+    "record_sha256": "eb91607c9c5a61a8fcb23b715250837316ab985cd3a7cdbc38e4d4f9a4a474ed",
+    "revision": "8003e8e404295e3445c619cd79b9c3133fe28ee5",
+    "schema": "lim-ingest-v1",
+    "scope": "noaa/water-stations:1611400",
+    "source_id": "noaa-water-stations",
+    "source_sha256": "8003e8e404295e3445c619cd79b9c3133fe28ee5643b74587e3ce0aa91f1d8ff",
+    "source_time": null,
+    "source_version": null
+  },
+  "treasury-debt": {
+    "document_key": "snapshot:2027-01-01:2026-08-06",
+    "evidence_kind": "reported_accounting_snapshot",
+    "fields": {
+      "reported/intragovernmental_usd": "7741352576823.62",
+      "reported/public_held_usd": "32148910864804.21",
+      "reported/total_debt_usd": "39890263441627.83"
+    },
+    "id": "f2bb22574a5155008e700ba9a7a284decc20271f726a77fe80a021caf65e951d",
+    "locator": "2026-08-06",
+    "method": "lim-ingest-v1:treasury-debt-record-v1",
+    "observed_at": "2027-01-01T05:27:13.719219+00:00",
+    "record_sha256": "5052d2526d207e8ab3402ffa3d4a7ce2b6b558223b695247985b817dd65b0530",
+    "revision": "5505d48610b2ecd8c7934161f22602f6f5497d73",
+    "schema": "lim-ingest-v1",
+    "scope": "us-treasury/debt-to-penny:2026-08-06",
+    "source_id": "treasury-debt",
+    "source_sha256": "5505d48610b2ecd8c7934161f22602f6f5497d73fb5469c12e0fef7071f6f847",
+    "source_time": null,
+    "source_version": null
+  },
+  "usgs-earthquakes": {
+    "document_key": "snapshot:2027-01-01T05:us7000u9jm",
+    "evidence_kind": "reported_event_snapshot",
+    "fields": {
+      "reported/depth_km": 121.73,
+      "reported/latitude_deg": 37.6731,
+      "reported/longitude_deg": 23.2284,
+      "reported/magnitude": 4.3,
+      "reported/magnitude_type": "mb",
+      "reported/status": "reviewed"
+    },
+    "id": "fbdfd55849c28fc998f7f2a7ba667d961503c9f214a2e89fce225252bf44cd12",
+    "locator": "us7000u9jm",
+    "method": "lim-ingest-v1:usgs-event-revision-v1",
+    "observed_at": "2027-01-01T05:27:09.010392+00:00",
+    "record_sha256": "6d88794ac8aa8ef69b28f94183f36da40ea0ad47400afa2eddb13e0c26e7ff7f",
+    "revision": "afb9600c5617e9029ebe45319f3779b3e1d2de3d",
+    "schema": "lim-ingest-v1",
+    "scope": "usgs/earthquakes:us7000u9jm",
+    "source_id": "usgs-earthquakes",
+    "source_sha256": "afb9600c5617e9029ebe45319f3779b3e1d2de3d8a9cab69bfd5ca9a15475427",
+    "source_time": "2026-12-31T06:41:43.040000+00:00",
+    "source_version": null
+  }
+}

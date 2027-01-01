@@ -6,6 +6,7 @@ Begin with [the README](../README.md) or inspect the live [observation archive](
 |---|---|
 | Architecture and data boundaries | [Architecture](architecture.md) |
 | Collector, provenance and archive | [Ingestion](../INGESTION.md) |
+| Cross-domain observation and revision panels | [Public repeat panels](../PANEL.md) |
 | Exact search, vector IDs and similarity | [Vector index](../VECTOR.md) |
 | Optimized multidimensional queries | [Coordinate index](../COORDINATES.md) |
 | Semantic registry and optional MiniLM | [Semantic normalization](../SEMANTICS.md) |
